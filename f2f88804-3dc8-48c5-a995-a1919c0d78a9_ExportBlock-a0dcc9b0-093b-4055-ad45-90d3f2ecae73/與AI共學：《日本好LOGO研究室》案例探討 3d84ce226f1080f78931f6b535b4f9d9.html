@@ -1,0 +1,823 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>與AI共學：《日本好LOGO研究室》案例探討</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3d84ce22-6f10-80f7-8931-f6b535b4f9d9" class="page sans"><header><img class="page-cover-image" src="kininal_51938b3d-7eec-4c68-b4b9-c974a9cdbec3_rw_1920.jpg.webp" style="object-position:center 34.08%"/><h1 class="page-title" dir="auto"><strong>與AI共學：《日本好LOGO研究室》案例探討</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="3d84ce22-6f10-803d-b71d-f3c873e7794e" class="" dir="auto">案例：日本水果蛋糕店KININAL</p><hr id="3d84ce22-6f10-808e-828d-e13c30e138e6" dir="auto"/><h1 id="3d84ce22-6f10-80ef-af7a-d1b979add7c5" class="" dir="auto">01｜案例介紹</h1><h2 id="3d84ce22-6f10-8012-9d67-ece54e9cb6da" class="" dir="auto">案例基本資料</h2><ul id="3d84ce22-6f10-80aa-b5e2-e72e1ebaf6c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌名稱：KININAL</li></ul><ul id="3d84ce22-6f10-8004-aff7-c609b4daeebc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌類型：水果蛋糕品牌</li></ul><ul id="3d84ce22-6f10-80c1-b8f9-d3ee06dc39a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">所在地：日本富山縣魚津市魚津埋沒林博物館入口處</li></ul><ul id="3d84ce22-6f10-80d1-a067-cfe3b9673417" class="bulleted-list" dir="auto"><li style="list-style-type:disc">成立時間：2018年</li></ul><ul id="3d84ce22-6f10-80f9-af08-dccfc29231c0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設計公司：NOSIGNER</li></ul><hr id="3d84ce22-6f10-8098-9e7b-f080ffc84213" dir="auto"/><h2 id="3d84ce22-6f10-80c0-8f8a-e1893e821fbf" class="" dir="auto">品牌背景與設計目的</h2><h3 id="3d84ce22-6f10-80b5-8d2b-ef53420d28dc" class="" dir="auto">1.成立背景</h3><p id="3d84ce22-6f10-8070-bd82-ec7c2196eef9" class="" dir="auto">KININAL 位於日本富山縣魚津市的埋沒林博物館入口。該博物館具有特殊的自然與歷史特色，但過去參觀人數較少，因此設計團隊希望透過新的品牌與店鋪，重新吸引人們前往。</p><p id="3d84ce22-6f10-807d-ae2d-c2edfd4b34b0" class="" dir="auto">KININAL 的成立同時結合了兩項在地資源：</p><ol type="1" id="3d84ce22-6f10-802b-b3ec-c9c0e27a51e3" class="numbered-list" start="1" dir="auto"><li>魚津埋沒林博物館的觀光資源</li></ol><ol type="1" id="3d84ce22-6f10-8009-a052-d664d835d37d" class="numbered-list" start="2" dir="auto"><li>富山地區的水果栽培與地方產業</li></ol><p id="3d84ce22-6f10-8016-a0ba-cf64b31beea3" class="" dir="auto">因此，KININAL 並不只是單純的蛋糕店，而是將：</p><p id="3d84ce22-6f10-8093-bb59-db7fee445d4c" class="" dir="auto"><strong>地方觀光 × 在地水果 × 甜點創新 × 品牌設計</strong></p><p id="3d84ce22-6f10-80a2-b06c-d0206cca7adb" class="" dir="auto">整合在一起的案例。</p><h3 id="3d84ce22-6f10-8095-a5e0-c10e6068edda" class="" dir="auto">2. 設計目的</h3><ul id="3d84ce22-6f10-806e-9e3d-dd3bd86228e5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓原本較少人參觀的博物館重新受到注意</li></ul><ul id="3d84ce22-6f10-8039-82f1-ce711c48d9f0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將當地水果產業轉化為具體的商品特色</li></ul><ul id="3d84ce22-6f10-8035-90d1-ff7ade00bde1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">創造與一般蛋糕不同的產品形式</li></ul><ul id="3d84ce22-6f10-8083-9c1b-d45122440399" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過視覺反差引發消費者好奇</li></ul><ul id="3d84ce22-6f10-80d9-8a7e-ed5b264aa1fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立具有辨識度的品牌形象</li></ul><hr id="3d84ce22-6f10-8031-be93-e1a30ae4a77e" dir="auto"/><h2 id="3d84ce22-6f10-806c-9177-c0a7e5d6b83c" class="" dir="auto">品牌名稱與核心概念</h2><h3 id="3d84ce22-6f10-800e-96b3-ed507bd53913" class="" dir="auto">1. KININAL 的雙重語意</h3><p id="3d84ce22-6f10-80e5-adb0-eebacb64715e" class="" dir="auto">「KININAL」在日文中具有雙重語意：</p><p id="3d84ce22-6f10-80a0-b3b9-d4cb19ae66b1" class="" dir="auto"><strong>木になるもの</strong></p><p id="3d84ce22-6f10-80e7-a599-d8e0d3ea7b96" class="" dir="auto">意指「長在樹上的東西」，也就是水果。</p><p id="3d84ce22-6f10-80a1-bdda-eeb2f7088437" class="" dir="auto"><strong>気になるもの</strong></p><p id="3d84ce22-6f10-8036-bf04-d3ef08c63bc7" class="" dir="auto">意指「令人好奇、讓人在意的事物」。</p><p id="3d84ce22-6f10-80c9-b0c1-c9f3e838e70a" class="" dir="auto">因此，KININAL 同時連結了：</p><ul id="3d84ce22-6f10-8068-bd14-d588b14152fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">水果</li></ul><ul id="3d84ce22-6f10-8080-b4de-eee19884c1cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">樹木</li></ul><ul id="3d84ce22-6f10-8049-b241-d1d49f99a89e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">自然</li></ul><ul id="3d84ce22-6f10-8081-849e-f35d81a7c16e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">好奇心</li></ul><p id="3d84ce22-6f10-809c-8d94-fc3a016a08bf" class="" dir="auto">這使品牌名稱不只是店名，也成為整個設計概念的核心。</p><h3 id="3d84ce22-6f10-8037-8262-e85503b6cb5b" class="" dir="auto">2. 品牌概念的轉化</h3><p id="3d84ce22-6f10-807f-979d-dc337a73d331" class="" dir="auto">KININAL 將「好奇」轉化成實際的消費體驗：</p><blockquote id="3d84ce22-6f10-802a-ae74-fbd448209199" class="" dir="auto"><strong>看起來像水果 → 發現其實是蛋糕 → 產生驚喜 → 想進一步了解與分享</strong></blockquote><p id="3d84ce22-6f10-8047-aff8-cf978de08a98" class="" dir="auto">例如：</p><p id="3d84ce22-6f10-80dd-b2a4-ceecc873d544" class="" dir="auto">看起來像奇異果，實際上是蛋糕</p><p id="3d84ce22-6f10-80ef-8494-de37174cccbd" class="" dir="auto">因此，KININAL 的產品並不是只強調「水果口味」，而是強調：</p><blockquote id="3d84ce22-6f10-80e9-9835-e621c0605658" class="" dir="auto"><strong>水果的外觀與蛋糕的內容之間所形成的反差。</strong></blockquote><hr id="3d84ce22-6f10-80bb-bc28-e2f67a5b5aeb" dir="auto"/><h2 id="3d84ce22-6f10-8044-9e5b-c47d4eae8c4f" class="" dir="auto">Logo 設計分析</h2><h3 id="3d84ce22-6f10-8007-9884-f21f4f0598a0" class="" dir="auto">1. Symbol／圖形符號</h3><p id="3d84ce22-6f10-8026-a295-d3459374fefd" class="" dir="auto">KININAL 的符號採取非常簡潔、幾何化的形式。</p><p id="3d84ce22-6f10-80f0-b70f-f092be55fecd" class="" dir="auto">它不是把「蛋糕」畫出來，也沒有直接使用草莓、桃子等水果圖案。</p><p id="3d84ce22-6f10-8015-82c0-fad204e0a602" class="" dir="auto">這其實是一個很重要的設計選擇：</p><blockquote id="3d84ce22-6f10-8070-84e4-d18dfabbd876" class="" dir="auto"><strong>不直接畫水果，而是建立一個具有品牌辨識度的抽象符號。</strong></blockquote><p id="3d84ce22-6f10-8047-97eb-e604bc3a4d3b" class="" dir="auto">這樣可以避免品牌被某一種水果限制。</p><h3 id="3d84ce22-6f10-806d-8168-f8aa00fa661a" class="" dir="auto">2. LOGOTYPE／字標</h3><p id="3d84ce22-6f10-80fc-bfad-ec4c235a96db" class="" dir="auto">NOSIGNER 為 KININAL 使用名為 <strong>SIMPLA</strong> 的原創字體。</p><p id="3d84ce22-6f10-8026-a59f-facc4fdf4d86" class="" dir="auto">設計者特別讓字體具有幾何感，並以中央對齊的方式處理，甚至調整字母「I」的位置，使整體保持平衡。</p><p id="3d84ce22-6f10-800e-be6a-f57236b0ae56" class="" dir="auto">所以這裡可以分析：</p><blockquote id="3d84ce22-6f10-809d-a2c1-de7d188a3799" class="" dir="auto">圖形是極簡、幾何的，因此字體也不能過於裝飾化，而必須維持相同的視覺語言。</blockquote><p id="3d84ce22-6f10-8071-a0e6-d75823e63af9" class="" dir="auto">也就是：</p><p id="3d84ce22-6f10-8007-8192-f81bbb4796dc" class="" dir="auto"><strong>Symbol</strong></p><p id="3d84ce22-6f10-8042-b12d-d87da59faa0e" class="" dir="auto">＋</p><p id="3d84ce22-6f10-8076-925c-c65a9d85dfb5" class="" dir="auto"><strong>SIMPLA</strong></p><p id="3d84ce22-6f10-80d8-9866-df4d57d5561c" class="" dir="auto">↓</p><p id="3d84ce22-6f10-80d9-bafd-d5fd60f15036" class="" dir="auto">形成一致的品牌識別。</p><h3 id="3d84ce22-6f10-80d9-8a49-e49706487cd1" class="" dir="auto">3. 色彩分析</h3><p id="3d84ce22-6f10-80ae-af54-e317b3e4de84" class="" dir="auto">KININAL 使用綠色作為主要品牌色，可能產生以下聯想：</p><ul id="3d84ce22-6f10-80dd-b0d2-c51210f74772" class="bulleted-list" dir="auto"><li style="list-style-type:disc">樹木</li></ul><ul id="3d84ce22-6f10-808c-970d-fffa8d513776" class="bulleted-list" dir="auto"><li style="list-style-type:disc">葉片</li></ul><ul id="3d84ce22-6f10-800b-bbae-f50f91768fb2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">水果外皮</li></ul><ul id="3d84ce22-6f10-803f-b55b-fe5a292a1d2e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">自然</li></ul><ul id="3d84ce22-6f10-80e8-ad8e-cb6dedb1c967" class="bulleted-list" dir="auto"><li style="list-style-type:disc">新鮮</li></ul><ul id="3d84ce22-6f10-80a0-ba26-dc9505242f7b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">農業</li></ul><ul id="3d84ce22-6f10-8086-a231-d07ef4ae7676" class="bulleted-list" dir="auto"><li style="list-style-type:disc">在地水果產業</li></ul><p id="3d84ce22-6f10-8053-b797-fbef0bd87c84" class="" dir="auto">綠色能夠將品牌與「水果從樹上生長」的概念連結起來，也呼應 KININAL 名稱中的「木になるもの」。</p><p id="3d84ce22-6f10-80cb-8edc-c826ef3ea8cc" class="" dir="auto">綠色與 KININAL 的極簡設計相互配合，能傳達：</p><ul id="3d84ce22-6f10-8066-890b-d0264a8ab4e5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">清爽</li></ul><ul id="3d84ce22-6f10-80b1-98a7-c0559b072d4f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">自然</li></ul><ul id="3d84ce22-6f10-80ab-8f4f-e21f4fbde67c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">乾淨</li></ul><ul id="3d84ce22-6f10-808b-b4f5-f4ccdb5d5cd1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">安靜</li></ul><ul id="3d84ce22-6f10-808f-b288-cc02b8f376c4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">理性</li></ul><ul id="3d84ce22-6f10-80c9-a9f7-e76a42c8a805" class="bulleted-list" dir="auto"><li style="list-style-type:disc">具有設計感</li></ul><ul id="3d84ce22-6f10-805e-80dd-cb5f11757385" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不過度甜膩</li></ul><p id="3d84ce22-6f10-8007-bfd6-c9680e8915f6" class="" dir="auto">相較於紅色、橘色或多彩色，綠色能讓品牌避免看起來過於一般化的甜點品牌。</p><hr id="3d84ce22-6f10-801d-a04c-e054ddb2d635" dir="auto"/><h2 id="3d84ce22-6f10-8069-acec-e581041026ef" class="" dir="auto">包裝設計分析</h2><h3 id="3d84ce22-6f10-80b3-8e35-cb0c9cf86edf" class="" dir="auto">1. 「水果標本」概念</h3><p id="3d84ce22-6f10-8063-b27c-fcad58205e0f" class="" dir="auto">KININAL 的包裝以「水果標本」為主題。</p><p id="3d84ce22-6f10-80a4-b510-de2cf39c89f6" class="" dir="auto">透明薄膜上印有：</p><ul id="3d84ce22-6f10-8064-b4ea-cb3f5d086852" class="bulleted-list" dir="auto"><li style="list-style-type:disc">水果名稱</li></ul><ul id="3d84ce22-6f10-8058-966a-f29c7cf0219f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">水果學名</li></ul><ul id="3d84ce22-6f10-80e0-91ec-d15d04661749" class="bulleted-list" dir="auto"><li style="list-style-type:disc">相關文字資訊</li></ul><p id="3d84ce22-6f10-80e2-886e-d4ea830804ce" class="" dir="auto">使包裝看起來像立體水果圖鑑或研究標本。</p><h3 id="3d84ce22-6f10-803c-a77b-ffeeb1d89cbc" class="" dir="auto">2. 透明包裝的功能</h3><p id="3d84ce22-6f10-80f3-b8bf-f06d8b9eb90f" class="" dir="auto">透明包裝具有幾種功能：</p><h3 id="3d84ce22-6f10-80a1-aa96-c2783fe8027a" class="" dir="auto">展示產品</h3><p id="3d84ce22-6f10-8076-9a79-dbf64e5abd17" class="" dir="auto">讓消費者看到水果造型蛋糕。</p><h3 id="3d84ce22-6f10-8072-bb40-c17d75b0617b" class="" dir="auto">製造神秘感</h3><p id="3d84ce22-6f10-806a-9d5c-f83adfefc55b" class="" dir="auto">產品雖然可見，但仍受到透明材質與模糊效果的遮掩。</p><h3 id="3d84ce22-6f10-804f-9126-e0faf626d2d5" class="" dir="auto">強化水果標本概念</h3><p id="3d84ce22-6f10-80ac-b740-f21ee758f37b" class="" dir="auto">透明容器讓蛋糕看起來像被保存與展示的水果標本。</p><h3 id="3d84ce22-6f10-808e-833f-ce3d7e55d95c" class="" dir="auto">促進拍照與分享</h3><p id="3d84ce22-6f10-8074-ad78-ecbcd709d5e5" class="" dir="auto">特殊的包裝形式容易成為社群媒體上的視覺焦點。</p><h3 id="3d84ce22-6f10-80df-9738-c568a9ae61c8" class="" dir="auto">3. 半透明購物袋與問號效果</h3><p id="3d84ce22-6f10-8055-a92a-c72ac8709be4" class="" dir="auto">KININAL 的購物袋採用半透明材質，讓裡面的產品若隱若現。</p><p id="3d84ce22-6f10-80e6-8ed2-ec345682e222" class="" dir="auto">當 Logo 符號放在產品前方時，會產生類似問號的視覺效果，使人產生：</p><blockquote id="3d84ce22-6f10-807d-a51c-d4b504220f3c" class="" dir="auto">「裡面到底是什麼？」<br/>「這是水果還是蛋糕？」</blockquote><p id="3d84ce22-6f10-8033-944e-c4607b73341c" class="" dir="auto">這種設計將品牌名稱中的「気になる」具體轉化為視覺經驗。</p><h3 id="3d84ce22-6f10-8082-bd32-ce04703d5de9" class="" dir="auto">4. 包裝的實用性</h3><p id="3d84ce22-6f10-80f8-be44-c8daa1a295d8" class="" dir="auto">包裝盒採用相同尺寸的盒蓋，使蛋糕能夠堆疊。</p><p id="3d84ce22-6f10-80be-99c4-ed90b187512c" class="" dir="auto">這樣的設計同時具有：</p><ul id="3d84ce22-6f10-8041-8465-c023318bc551" class="bulleted-list" dir="auto"><li style="list-style-type:disc">方便攜帶</li></ul><ul id="3d84ce22-6f10-8041-bbb0-f202029e2c39" class="bulleted-list" dir="auto"><li style="list-style-type:disc">節省陳列空間</li></ul><ul id="3d84ce22-6f10-8011-bb94-e7bdfc96413b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">增加展示美感</li></ul><ul id="3d84ce22-6f10-80ef-81fd-d0c2b97c2b46" class="bulleted-list" dir="auto"><li style="list-style-type:disc">形成整齊的視覺效果</li></ul><ul id="3d84ce22-6f10-800d-946a-efc6d437bb97" class="bulleted-list" dir="auto"><li style="list-style-type:disc">提升包裝的整體一致性</li></ul><p id="3d84ce22-6f10-800a-9f62-cdcaaa7018e6" class="" dir="auto">因此，KININAL 的包裝不只是外觀設計，也兼顧了實用功能。</p><hr id="3d84ce22-6f10-804e-9a65-cdbd1c54727e" dir="auto"/><h2 id="3d84ce22-6f10-80b1-9026-eba35e3e3118" class="" dir="auto">產品設計分析</h2><h3 id="3d84ce22-6f10-80bd-a27b-f7e7d1039485" class="" dir="auto">1. 水果外觀與蛋糕內容的反差</h3><p id="3d84ce22-6f10-8071-a587-d4afab83519b" class="" dir="auto">KININAL 的核心產品設計是：</p><blockquote id="3d84ce22-6f10-8093-ad78-c615ec0a5748" class="" dir="auto">讓蛋糕看起來完全像真正的水果。</blockquote><p id="3d84ce22-6f10-802c-8609-c61b9d1cb411" class="" dir="auto">例如：</p><ul id="3d84ce22-6f10-8024-8f28-f3a369461750" class="bulleted-list" dir="auto"><li style="list-style-type:disc">奇異果造型蛋糕</li></ul><ul id="3d84ce22-6f10-80fb-a368-ccd3c74e823c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">無花果造型蛋糕</li></ul><p id="3d84ce22-6f10-8064-a158-f9dcf2eccae7" class="" dir="auto">消費者在看到產品時，首先接收到的是「水果」的視覺訊息，但實際切開後才發現內部是蛋糕與奶油。</p><h3 id="3d84ce22-6f10-80fa-892d-e83d9a7768e2" class="" dir="auto">2. 產品本身就是品牌識別</h3><p id="3d84ce22-6f10-8022-ada0-dd0735b84dce" class="" dir="auto">一般品牌可能透過 Logo 說明商品特色，但 KININAL 的產品本身就具有高度辨識度。</p><p id="3d84ce22-6f10-804e-9001-e3a9e6217346" class="" dir="auto">因此可以說：</p><blockquote id="3d84ce22-6f10-8051-b949-ef6480df9e47" class="" dir="auto">KININAL 的 Logo 負責識別品牌，而水果造型蛋糕負責讓品牌被記住。</blockquote><p id="3d84ce22-6f10-8038-948b-de3ca0b5c632" class="" dir="auto">產品具有：</p><ul id="3d84ce22-6f10-8053-87a9-ea3edcce6d8f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">強烈視覺反差</li></ul><ul id="3d84ce22-6f10-800f-a997-eb6830f057aa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">高辨識度</li></ul><ul id="3d84ce22-6f10-807d-b7b4-df4bdc57ce55" class="bulleted-list" dir="auto"><li style="list-style-type:disc">拍照價值</li></ul><ul id="3d84ce22-6f10-805d-8809-d94d6afae60b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">話題性</li></ul><ul id="3d84ce22-6f10-8072-a695-ebb65d9df17e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">體驗性</li></ul><hr id="3d84ce22-6f10-80e1-9a98-f06332d5125f" dir="auto"/><h2 id="3d84ce22-6f10-8042-984d-f1fc6951fa12" class="" dir="auto">空間設計分析</h2><h3 id="3d84ce22-6f10-808d-8e3d-f7de20bc8a26" class="" dir="auto">1. 博物館與甜點店的結合</h3><p id="3d84ce22-6f10-8030-9c78-fd5b2eb0dc75" class="" dir="auto">KININAL 利用埋沒林博物館原有的建築結構，並加入：</p><ul id="3d84ce22-6f10-80a3-9340-dd2e1f46be69" class="bulleted-list" dir="auto"><li style="list-style-type:disc">橢圓形木質平台</li></ul><ul id="3d84ce22-6f10-80f4-ac5d-de23bd69f963" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大面積玻璃</li></ul><ul id="3d84ce22-6f10-80df-84fd-d2dc9dfe06a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">地方木材</li></ul><ul id="3d84ce22-6f10-8029-91a3-c7e9be10e8e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡潔的櫃檯</li></ul><ul id="3d84ce22-6f10-8082-999b-e7fee48fa209" class="bulleted-list" dir="auto"><li style="list-style-type:disc">低框架展示櫃</li></ul><p id="3d84ce22-6f10-80aa-9886-eec7b7371767" class="" dir="auto">讓室內與戶外、水岸空間產生連結。</p><h3 id="3d84ce22-6f10-8077-8de1-c6f0406a1e1f" class="" dir="auto">2. 空間設計的功能</h3><p id="3d84ce22-6f10-8085-84f0-d251f072280d" class="" dir="auto">空間設計不只是裝飾，而是用來強化品牌概念：</p><ul id="3d84ce22-6f10-80c1-a31d-c186ab75596f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">木材呼應樹木與自然</li></ul><ul id="3d84ce22-6f10-801e-846d-d3d66114d09b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">玻璃展示櫃突顯水果蛋糕</li></ul><ul id="3d84ce22-6f10-804e-b03c-dcae1a92f200" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡潔空間維持品牌的極簡風格</li></ul><ul id="3d84ce22-6f10-808a-84d3-f547d817736d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">博物館場域提升品牌的特殊性</li></ul><p id="3d84ce22-6f10-8086-9895-e3db8c304236" class="" dir="auto">KININAL 因此形成：</p><blockquote id="3d84ce22-6f10-80a1-b4b4-e1752effc9cb" class="" dir="auto"><strong>甜點店 × 博物館 × 自然環境 × 地方觀光</strong></blockquote><p id="3d84ce22-6f10-8033-9286-c2337e507f6b" class="" dir="auto">的複合體驗。</p><hr id="3d84ce22-6f10-80a4-b87f-e43dfe802ffd" dir="auto"/><h2 id="3d84ce22-6f10-80cf-b7e8-d5d7ca33fb3f" class="" dir="auto">KININAL 的品牌策略鏈</h2><p id="3d84ce22-6f10-80aa-a5f9-d06bac910f13" class="" dir="auto">魚津地方資源<br/>↓<br/>埋沒林博物館＋水果產業<br/>↓<br/>設計水果造型蛋糕<br/>↓<br/>建立 KININAL 品牌<br/>↓<br/>使用綠色 Logo、SIMPLA 字體與透明包裝<br/>↓<br/>創造水果與蛋糕的視覺反差<br/>↓<br/>引發消費者好奇<br/>↓<br/>拍照、分享與社群傳播<br/>↓<br/>吸引消費者前往店鋪<br/>↓<br/>增加博物館參觀人數<br/>↓<br/>提升魚津地區的觀光知名度</p><hr id="3d84ce22-6f10-804b-9fd9-c38e210b3076" dir="auto"/><h1 id="3d84ce22-6f10-80c9-98e2-d91d5c1fa39a" class="" dir="auto">02｜AI對話重點節錄</h1><h3 id="3d84ce22-6f10-80a2-939a-c08f0ed27290" class="" dir="auto"><strong>提問1：</strong></h3><p id="3d84ce22-6f10-8069-8ea5-c3cb26e13683" class="" dir="auto">請問字體選用的部分，採用<strong>SIMPLA </strong>的原創字體與一般字體看起來並未有明顯不同，是否有更多的細節成為選用原因?</p><h3 id="3d84ce22-6f10-801e-ad0d-cb1d943e8bf4" class="" dir="auto">AI回答1：</h3><p id="3d84ce22-6f10-8082-aae7-f0894a4c2cca" class="" dir="auto">你的感覺其實很正常。SIMPLA 的價值並不在於「乍看之下非常特殊」，而是在於它被設計成和 KININAL 的圖形符號具有一致的幾何語言。</p><p id="3d84ce22-6f10-8077-8fd3-df9f0bcd13e9" class="" dir="auto">NOSIGNER 官方明確說明，SIMPLA 是為了：</p><p id="3d84ce22-6f10-8012-8c64-f02c3ddcba24" class="" dir="auto"><strong>「與符號的極簡造型相協調」的幾何字體。</strong></p><p id="3d84ce22-6f10-801f-a6c2-fdaef09316ad" class="" dir="auto">而且特別提到 「I」的位置經過平衡調整，讓它位於中央並與符號對齊。</p><p id="3d84ce22-6f10-8013-8497-d22f4f239019" class="" dir="auto">KININAL 並不是單純「選了一套好看的字體」</p><p id="3d84ce22-6f10-80be-ab8f-ed69480c927b" class="" dir="auto">而是：</p><p id="3d84ce22-6f10-8061-918d-e16f3117aef6" class="" dir="auto"><strong>圖形符號</strong></p><p id="3d84ce22-6f10-8052-85be-c71335450f7d" class="" dir="auto">＋</p><p id="3d84ce22-6f10-8095-a70d-e0febe2369f5" class="" dir="auto"><strong>SIMPLA 字體</strong></p><p id="3d84ce22-6f10-8078-ae8a-da2b76bda2d6" class="" dir="auto">＋</p><p id="3d84ce22-6f10-8094-b2b8-c95c62c7c278" class="" dir="auto"><strong>I 的位置</strong></p><p id="3d84ce22-6f10-80b8-bffd-e08cc609990b" class="" dir="auto">三者共同形成一個視覺結構。</p><h3 id="3d84ce22-6f10-8087-8eb9-e99cf87c49ca" class="" dir="auto"><strong>提問2：</strong></h3><p id="3d84ce22-6f10-8018-8051-c7279642492d" class="" dir="auto">將Logo 與字母「I」結合起來很有創意，但大多數時候包裝上只看到Logo，而非圖案結合店名這個型態，是表示圖形辨識度夠高，能傳達出設計理念，而文字只是輔助，不出現也並未影響整體設計架構嗎?</p><h3 id="3d84ce22-6f10-8082-bda3-f2350d627198" class="" dir="auto">AI回答2：</h3><p id="3d84ce22-6f10-80cf-a5f1-f99407da2ffa" class="" dir="auto">這個觀察非常重要。</p><p id="3d84ce22-6f10-80e2-98a4-d312a749a981" class="" dir="auto">而且 NOSIGNER 官方其實<strong>直接說明了這一點</strong>：</p><blockquote id="3d84ce22-6f10-8010-b20b-cc712d17a2e8" class="" dir="auto">包裝頂部等希望引起注意的位置，使用「單獨的符號」；<p id="3d84ce22-6f10-80f0-937e-f452445359ad" class="" dir="auto">而包裝側面等希望呈現簡潔、直接印象的位置，則使用 LOGOTYPE。</p></blockquote><p id="3d84ce22-6f10-800f-9865-fcf6a9f5953b" class="" dir="auto">所以這不是偶然。</p><p id="3d84ce22-6f10-80fa-a86a-c817b5aefb69" class="" dir="auto">設計者是<strong>刻意讓 LOGO 有不同的使用方式</strong>。</p><p id="3d84ce22-6f10-80dd-94ca-c9579e94f928" class="" dir="auto">
+</p><p id="3d84ce22-6f10-8072-af6d-cd6144b37934" class="" dir="auto"><strong>KININAL 的圖形符號已經具有相對獨立的識別功能，因此在特定使用情境下，不需要同時呈現完整店名，也能維持品牌辨識。</strong></p><p id="3d84ce22-6f10-80fe-932f-cee7d29d94aa" class="" dir="auto">
+</p><p id="3d84ce22-6f10-800c-96d0-d8347977400f" class="" dir="auto"><strong>LOGO和文字其實是「分工」，不是誰取代誰</strong></p><p id="3d84ce22-6f10-8070-8879-e1ad30e52091" class="" dir="auto">可以把它整理成：</p><table id="3d84ce22-6f10-80c1-b5d7-c92c169dc08f" class="simple-table" dir="ltr"><tbody><tr id="3d84ce22-6f10-800d-8d41-f8c7abbb46d0" dir="ltr"><td id="\W[l" class="" style="width:239.66666666666666px"><strong>元素</strong></td><td id="X=vO" class="" style="width:239.66666666666666px"><strong>主要功能</strong></td></tr><tr id="3d84ce22-6f10-8080-9948-d023cf7bcb9f" dir="ltr"><td id="\W[l" class="" style="width:239.66666666666666px"><strong>圖形符號</strong></td><td id="X=vO" class="" style="width:239.66666666666666px">快速吸引注意、建立品牌辨識</td></tr><tr id="3d84ce22-6f10-8018-b1bc-e1950d7081d0" dir="ltr"><td id="\W[l" class="" style="width:239.66666666666666px"><strong>KININAL字標</strong></td><td id="X=vO" class="" style="width:239.66666666666666px">清楚傳達品牌</td></tr><tr id="3d84ce22-6f10-8051-b448-c180720d643b" dir="ltr"><td id="\W[l" class="" style="width:239.66666666666666px"><strong>SIMPLA</strong></td><td id="X=vO" class="" style="width:239.66666666666666px">讓字標與符號具有一致的視覺語言</td></tr><tr id="3d84ce22-6f10-801f-b462-c92f6c82e312" dir="ltr"><td id="\W[l" class="" style="width:239.66666666666666px"><strong>I＋符號</strong></td><td id="X=vO" class="" style="width:239.66666666666666px">建立文字與圖形之間的視覺連結</td></tr><tr id="3d84ce22-6f10-8096-925d-cb528377afa3" dir="ltr"><td id="\W[l" class="" style="width:239.66666666666666px"><strong>產品造型</strong></td><td id="X=vO" class="" style="width:239.66666666666666px">強化「水果」與「好奇」的品牌概念</td></tr><tr id="3d84ce22-6f10-8081-9e7a-e893ab227c33" dir="ltr"><td id="\W[l" class="" style="width:239.66666666666666px"><strong>包裝</strong></td><td id="X=vO" class="" style="width:239.66666666666666px">將「好奇」轉化成消費者體驗</td></tr></tbody></table><p id="3d84ce22-6f10-802c-9a7b-e3d64c64a91c" class="" dir="auto"><strong>從完整識別到符號化</strong></p><p id="3d84ce22-6f10-8071-a27f-cc93da1996e3" class="" dir="auto">第一階段：完整認識</p><p id="3d84ce22-6f10-80f0-bd19-e289516844ec" class="" dir="auto"><strong>符號＋KININAL</strong></p><p id="3d84ce22-6f10-8052-bd98-deac93805ad3" class="" dir="auto">↓</p><p id="3d84ce22-6f10-8016-bae9-ea2731897d73" class="" dir="auto">消費者知道：</p><blockquote id="3d84ce22-6f10-80aa-aa40-e1dfc9e4c836" class="" dir="auto">「這個品牌叫 KININAL。」</blockquote><p id="3d84ce22-6f10-80ad-be22-fac8ccbb54e0" class="" dir="auto">第二階段：品牌記憶</p><p id="3d84ce22-6f10-801a-8744-e7fed676f18f" class="" dir="auto"><strong>符號</strong></p><p id="3d84ce22-6f10-80ca-936e-c36e563a4dbc" class="" dir="auto">↓</p><p id="3d84ce22-6f10-804c-9212-e2c0c4e8b95f" class="" dir="auto">看到符號就聯想到：</p><blockquote id="3d84ce22-6f10-8091-8b04-e401e281313b" class="" dir="auto">水果蛋糕<p id="3d84ce22-6f10-8083-92d0-e2940197cb23" class="" dir="auto">KININAL</p><p id="3d84ce22-6f10-80c4-8464-f5af7bfe184c" class="" dir="auto">魚津</p></blockquote><p id="3d84ce22-6f10-8090-85fb-e022ffd94edc" class="" dir="auto">第三階段：符號獨立</p><p id="3d84ce22-6f10-803d-94a6-ef4cee0bc37f" class="" dir="auto"><strong>符號本身</strong></p><p id="3d84ce22-6f10-806a-ab2d-d48a090adba2" class="" dir="auto">↓</p><p id="3d84ce22-6f10-8016-8a48-d0f4fa869610" class="" dir="auto">已經可以成為品牌的視覺代表。</p><p id="3d84ce22-6f10-8013-8236-dee5c6b208f7" class="" dir="auto">這就是為什麼包裝可以大量使用單獨符號。</p><h3 id="3d84ce22-6f10-80ae-bb82-daf6ed18d2df" class="" dir="auto"><strong>提問3：</strong></h3><p id="3d84ce22-6f10-80ea-8c6e-c08a55ef5082" class="" dir="auto">Logo 的色彩部分選用綠色，是與水果與樹木產生連結，那若是要貫徹令人好奇、猜想的概念，是否改用其他顏色或是用白色、彩色會更好?</p><h3 id="3d84ce22-6f10-8050-b5a9-cf3bc6f3b630" class="" dir="auto">AI回答3：</h3><p id="3d84ce22-6f10-8080-bb9b-f75c47a1b7ce" class="" dir="auto">我認為不一定需要更換綠色。如果從 KININAL 的整體品牌策略來看，綠色其實同時承擔了「水果、樹木、自然、在地」與「好奇感」兩種功能；真正造成好奇的關鍵，不完全是顏色本身，而是綠色如何與透明包裝、留白、模糊效果及水果造型共同使用。</p><p id="3d84ce22-6f10-809a-9961-d0ba84ed6a2c" class="" dir="auto"><strong>綠色為什麼適合 KININAL？</strong></p><p id="3d84ce22-6f10-800c-a032-da243f918bd8" class="" dir="auto">1.與水果及樹木產生直接聯想</p><p id="3d84ce22-6f10-8061-90ed-d7d21985aea0" class="" dir="auto">2.綠色可以形成品牌記憶→消費者仍可能透過<strong>「綠色＋符號＋透明包裝」</strong>辨認出 KININAL。</p><p id="3d84ce22-6f10-808e-9ad9-c572254aca03" class="" dir="auto"><strong>其他顏色會更好嗎？</strong></p><p id="3d84ce22-6f10-8042-8810-c75a9b2ed7ee" class="" dir="auto">白色：最能表現「未知與留白」</p><p id="3d84ce22-6f10-8026-8f12-f0a3e1d97e01" class="" dir="auto">白色可以帶來：</p><ul id="3d84ce22-6f10-80db-a105-dd25ef583412" class="bulleted-list" dir="auto"><li style="list-style-type:disc">神秘感</li></ul><ul id="3d84ce22-6f10-80ff-9d15-cf59232adc82" class="bulleted-list" dir="auto"><li style="list-style-type:disc">空白感</li></ul><p id="3d84ce22-6f10-805b-b7a3-fbde50c7e10d" class="" dir="auto">白色缺點：</p><ul id="3d84ce22-6f10-805b-9985-c41a9aa84ddc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">與許多甜點品牌相似</li></ul><ul id="3d84ce22-6f10-800d-a642-e0c07fdf4a72" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌個性可能比較弱</li></ul><ul id="3d84ce22-6f10-80db-9737-f35354ad3913" class="bulleted-list" dir="auto"><li style="list-style-type:disc">與水果、樹木及在地農業的連結不如綠色直接</li></ul><ul id="3d84ce22-6f10-80f8-8143-d5139c2b25c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">若缺乏其他識別元素，可能顯得過於普通</li></ul><p id="3d84ce22-6f10-80c4-92e8-f88582c71c64" class="" dir="auto">因此，白色適合用來強化「留白、未知、展示品」的感覺，但不一定適合作為唯一主色。</p><h3 id="3d84ce22-6f10-8005-90fd-dd69d50b8289" class="" dir="auto"><strong>提問4：</strong></h3><p id="3d84ce22-6f10-80dd-a3df-c1dff59bea71" class="" dir="auto">在《日本好LOGO研究室》這本書中，寫到KININAL 的目標客群是【喜歡水果蛋糕的人】，由於Logo本身無法直接看出這間店是賣水果蛋糕的，這是否會導致無法明確地吸引到目標客群，反而是好奇心重的人?又或是需要搭配圖文，才可吸引到目標客群?</p><h3 id="3d84ce22-6f10-80c0-9781-d5453aa2e54c" class="" dir="auto">AI回答4：</h3><p id="3d84ce22-6f10-8094-ac6c-e2862947fc2e" class="" dir="auto">KININAL 的 Logo 確實無法直接看出「水果蛋糕店」的品類，因此單獨觀看時，未必能精準吸引原本設定的目標客群；但這不代表設計失敗，而是表示它採取的是「先引發好奇，再透過圖文與產品完成理解」的溝通策略。</p><p id="3d84ce22-6f10-80dc-8d9b-f72424047189" class="" dir="auto"><strong>KININAL 的品牌溝通可以分成兩個階段。</strong></p><p id="3d84ce22-6f10-808a-a9bd-e605ded08802" class="" dir="auto">第一層：用圖形與視覺反差吸引注意</p><p id="3d84ce22-6f10-80b5-960e-f9941b0845fe" class="" dir="auto">這一層主要面向：</p><ul id="3d84ce22-6f10-805e-acb3-d6640bced8ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">對新奇事物有興趣的人</li></ul><ul id="3d84ce22-6f10-80c4-9fcd-dad0f477b983" class="bulleted-list" dir="auto"><li style="list-style-type:disc">喜歡拍照與分享的人</li></ul><ul id="3d84ce22-6f10-80e1-bbc4-d41d1ff98a47" class="bulleted-list" dir="auto"><li style="list-style-type:disc">對設計、包裝或生活風格有興趣的人</li></ul><ul id="3d84ce22-6f10-80c2-87a5-f2353be6576a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">看到特殊水果造型會想探索的人</li></ul><p id="3d84ce22-6f10-80f5-8464-cc29bfd5a253" class="" dir="auto">吸引他們的元素包括：</p><ul id="3d84ce22-6f10-8056-8832-db5b9d91cfc8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">水果外型的蛋糕</li></ul><ul id="3d84ce22-6f10-809b-8a92-db420c4b9213" class="bulleted-list" dir="auto"><li style="list-style-type:disc">像水果標本的陳列方式</li></ul><ul id="3d84ce22-6f10-8097-808b-e2537a24fdab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不容易立即看懂的產品形式</li></ul><p id="3d84ce22-6f10-8026-817b-db0bf6049589" class="" dir="auto">這時候，品牌先吸引的可能確實是：</p><blockquote id="3d84ce22-6f10-80a0-bdab-eb601fdddc87" class="" dir="auto"><strong>好奇心強、容易被視覺反差吸引的人。</strong></blockquote><p id="3d84ce22-6f10-808d-ac13-ebb57a345659" class="" dir="auto">第二層：透過產品與圖文吸引真正的目標客群</p><p id="3d84ce22-6f10-80eb-ab9b-df0c68a418a7" class="" dir="auto">當消費者進一步看到：</p><ul id="3d84ce22-6f10-80bf-b866-d41931b5333e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">水果蛋糕照片</li></ul><ul id="3d84ce22-6f10-80bd-8607-e4189bfc3547" class="bulleted-list" dir="auto"><li style="list-style-type:disc">蛋糕剖面</li></ul><ul id="3d84ce22-6f10-80e3-aa7e-de1ede20b996" class="bulleted-list" dir="auto"><li style="list-style-type:disc">「水果還是蛋糕？」的文案</li></ul><ul id="3d84ce22-6f10-8055-95f7-f90c18855030" class="bulleted-list" dir="auto"><li style="list-style-type:disc">店家介紹</li></ul><ul id="3d84ce22-6f10-80da-aeb7-d0552234a083" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群貼文</li></ul><ul id="3d84ce22-6f10-80f3-8ad6-cdf2926560dc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">包裝上的水果名稱與學名</li></ul><p id="3d84ce22-6f10-80f4-b59c-d8a13c96d12f" class="" dir="auto">才會理解 KININAL 的實際商品與特色。</p><p id="3d84ce22-6f10-80d6-ae8e-c3ce99b59925" class="" dir="auto">此時，原本只是因為好奇而接觸的人，可能轉變成：</p><ul id="3d84ce22-6f10-8006-a444-ed85dc15982d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">喜歡水果的人</li></ul><ul id="3d84ce22-6f10-8017-8fc4-cc9b4457bd67" class="bulleted-list" dir="auto"><li style="list-style-type:disc">喜歡蛋糕的人</li></ul><ul id="3d84ce22-6f10-805f-bc88-ce5b73c4dcfc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">喜歡水果蛋糕的人</li></ul><p id="3d84ce22-6f10-80d2-994e-c8a9b380988b" class="" dir="auto">所以可以說：</p><blockquote id="3d84ce22-6f10-80f8-b00d-dd483f68bddc" class="" dir="auto"><strong>好奇心是入口，水果蛋糕才是最後的產品吸引力。</strong></blockquote><hr id="3d84ce22-6f10-807a-b5c1-dad5b22ee2de" dir="auto"/><h1 id="3d84ce22-6f10-8026-bc1b-f5729323b44c" class="" dir="auto">03｜AI對話連結</h1><p id="3d84ce22-6f10-80f0-8614-f57c451c43e2" class="" dir="auto"><a href="https://chatgpt.com/share/6aa3bfdf-b3d8-83e9-a753-da3391016cbf">https://chatgpt.com/share/6aa3bfdf-b3d8-83e9-a753-da3391016cbf</a></p><hr id="3d84ce22-6f10-80e9-9801-c11257e37f1e" dir="auto"/><h1 id="3d84ce22-6f10-80d7-ba2d-ce521d881c79" class="" dir="auto">04｜生成圖卡</h1><figure id="3d84ce22-6f10-80bf-815a-c46590fd02e2" class="image" data-notion-image="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8811%E6%97%A5_%E4%B8%8B%E5%8D%8802_08_55.png" dir="ltr"><a href="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8811%E6%97%A5_%E4%B8%8B%E5%8D%8802_08_55.png"><img style="width:704px" src="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8811%E6%97%A5_%E4%B8%8B%E5%8D%8802_08_55.png"/></a></figure><hr id="3d84ce22-6f10-801b-9fd6-ee7b78abce31" dir="auto"/><h1 id="3d84ce22-6f10-8096-a09a-f57034c26eb4" class="" dir="auto">05｜心得</h1><p id="3d84ce22-6f10-80be-8f5e-d861a67ac8f5" class="" dir="auto">在這次與AI共學的過程中，從一開始在書中注意到 KININAL 這個品牌 Logo，只覺得非常具有特色、簡潔又好看，但我發現透過與AI不斷進行問答與討論，可以幫助我更了解該品牌的設計理念，也學習到分析 Logo設計的流程與方法。AI也會進一步幫助我從不同角度分析 Logo的優點與限制，並且根據我的提問與想法修改內容，讓我覺得這次的成果並非AI單方面提供的資訊，而是我與AI共同的學習成果。</p><p id="3d84ce22-6f10-804d-b802-d5f9abc681c9" class="" dir="auto">對於這次的案例分析，我覺得 KININAL 是一個很成功、值得學習的品牌視覺設計案例，它的 Logo不僅具有獨特性，也能呼應品牌名稱與核心理念，透過「問號」與「葉子」的結合，將好奇心、自然與水果等概念轉化為簡潔的視覺符號，成功建立鮮明的品牌識別。另外，也將產品包裝、店面空間設計與當地文化特色結合在一起，將當地盛產的水果與埋沒林博物館融入設計，使品牌與當地產生緊密的連結。</p><p id="3d84ce22-6f10-80ce-9d1b-f484210ae029" class="" dir="auto">我也注意到，KININAL 的產品本身就很有話題性，我自己也被社群上的照片吸引，因此更想了解背後的設計理念。該品牌透過結合社群媒體為品牌曝光，也為當地的博物館與觀光產業帶來人潮。因此，我認為 KININAL 最值得學習的地方，是它不只設計出一個好看的 Logo，而是將品牌理念、產品特色、地方文化與社群傳播整合成完整的品牌體驗，是一個很厲害的案例！</p><p id="3d84ce22-6f10-80ab-8091-df3844ad8f67" class="" dir="auto">
+</p><p id="3d84ce22-6f10-801f-bf74-e3e2030721c7" class="" dir="auto">
+</p><p id="3d84ce22-6f10-8026-aa7b-dac1362081f8" class="" dir="auto">
+</p><p id="3d84ce22-6f10-8069-ba59-d7d759436a5b" class="" dir="auto">
+</p><p id="3d84ce22-6f10-8020-b9cf-df3d015611d6" class="" dir="auto">
+</p><p id="3d84ce22-6f10-80d4-9dff-c2cf6ca27484" class="" dir="auto">
+</p><p id="3d84ce22-6f10-8081-a07f-fff6542f2bd4" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
