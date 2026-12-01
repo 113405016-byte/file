@@ -1,0 +1,891 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>《色彩搭配與字體探索》</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3e34ce22-6f10-80d7-bf55-ead47806ce4c" class="page sans"><header><h1 class="page-title" dir="auto">《<strong>色彩搭配與字體探索</strong>》</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="3e34ce22-6f10-80d4-bb5e-d9d026b97c6e" class="" dir="auto">莫蘭迪配色（Morandi Palette）</h1><h2 id="3e34ce22-6f10-80c6-8607-fdb2c05c8651" class="" dir="auto">一、莫蘭迪配色的概念</h2><p id="3e34ce22-6f10-808c-91c1-e9caa6046e52" class="" dir="auto">「莫蘭迪色」或「莫蘭迪配色」源自義大利畫家 <strong>Giorgio Morandi（喬治・莫蘭迪，1890–1964）</strong> 的藝術作品與色彩風格。</p><p id="3e34ce22-6f10-8063-9147-e749023090b1" class="" dir="auto">莫蘭迪的作品經常描繪瓶子、罐子、盒子、花瓶等日常物品，並使用彼此接近、柔和且低彩度的色彩。因此，後來設計領域將這類視覺特徵概括為「莫蘭迪色」或「莫蘭迪配色」。</p><blockquote id="3e34ce22-6f10-8044-b53c-eb35d36cc08f" class="" dir="auto"><strong>注意：</strong><p id="3e34ce22-6f10-80b6-951e-fb82a4f1d471" class="" dir="auto">莫蘭迪本人並沒有制定一套正式的「莫蘭迪色票」或固定色號。現代所說的莫蘭迪色，是後人根據其作品的色彩特徵所形成的一種設計風格概念。</p></blockquote><hr id="3e34ce22-6f10-80d5-9fe3-d9a1556b9d2a" dir="auto"/><h2 id="3e34ce22-6f10-80d7-81fe-fa354f863f71" class="" dir="auto">二、莫蘭迪配色的主要特色</h2><h3 id="3e34ce22-6f10-8082-896e-e73b24bf2ea2" class="" dir="auto">（一）低彩度</h3><p id="3e34ce22-6f10-80f8-beed-c1ecefc60190" class="" dir="auto">顏色通常不會非常鮮豔，而是降低飽和度。</p><p id="3e34ce22-6f10-80c3-8133-fbb75ee2d0c5" class="" dir="auto">例如：</p><ol type="1" id="3e34ce22-6f10-80bd-b273-f75e4d9bc143" class="numbered-list" start="1" dir="auto"><li>鮮綠 → 灰綠</li></ol><ol type="1" id="3e34ce22-6f10-804c-8f81-d67da4c26d24" class="numbered-list" start="2" dir="auto"><li>鮮藍 → 灰藍</li></ol><ol type="1" id="3e34ce22-6f10-80c9-a781-c6ae9f1ef7b3" class="numbered-list" start="3" dir="auto"><li>粉紅 → 灰粉</li></ol><ol type="1" id="3e34ce22-6f10-8082-8da5-e28e903685a1" class="numbered-list" start="4" dir="auto"><li>黃色 → 灰黃色</li></ol><ol type="1" id="3e34ce22-6f10-80ca-aac7-eb6856871365" class="numbered-list" start="5" dir="auto"><li>紅色 → 灰紅／磚紅</li></ol><h3 id="3e34ce22-6f10-80bd-a750-c5914cd23024" class="" dir="auto">（二）帶有灰調</h3><p id="3e34ce22-6f10-8043-b153-ed2bcced062f" class="" dir="auto">在原本的顏色中加入灰色或降低彩度，使顏色變得柔和。</p><p id="3e34ce22-6f10-80f9-bf93-f9b21944bb78" class="" dir="auto">常見的顏色包括：</p><ol type="1" id="3e34ce22-6f10-80f4-97ab-c22b6fb4d304" class="numbered-list" start="1" dir="auto"><li>灰綠</li></ol><ol type="1" id="3e34ce22-6f10-80e3-bd3b-e3bf242fbe49" class="numbered-list" start="2" dir="auto"><li>灰藍</li></ol><ol type="1" id="3e34ce22-6f10-80fc-a6f0-ca9684afebb1" class="numbered-list" start="3" dir="auto"><li>灰粉</li></ol><ol type="1" id="3e34ce22-6f10-8083-a69e-e73297abfc5f" class="numbered-list" start="4" dir="auto"><li>灰棕</li></ol><ol type="1" id="3e34ce22-6f10-80f5-9025-d8b9a630651c" class="numbered-list" start="5" dir="auto"><li>灰紫</li></ol><ol type="1" id="3e34ce22-6f10-80b2-a379-e3be3c8ed7a6" class="numbered-list" start="6" dir="auto"><li>灰黃</li></ol><h3 id="3e34ce22-6f10-80a7-b920-d329372dcbf9" class="" dir="auto">（三）色彩對比柔和</h3><p id="3e34ce22-6f10-8023-bbcb-d4b3ec4bc72a" class="" dir="auto">莫蘭迪配色通常不會使用非常強烈的色彩對比，而是讓不同顏色之間具有相近的明度與彩度。</p><p id="3e34ce22-6f10-80a4-ac4f-dc3ab5e2bb06" class="" dir="auto">例如：</p><blockquote id="3e34ce22-6f10-80b9-aa04-dc1d78524dbc" class="" dir="auto">灰綠＋米白＋灰棕</blockquote><p id="3e34ce22-6f10-8089-8b48-c6663f6b726b" class="" dir="auto">比：</p><blockquote id="3e34ce22-6f10-8087-a710-f6520633aaa6" class="" dir="auto">螢光綠＋純紅＋亮黃</blockquote><p id="3e34ce22-6f10-8093-a700-c59b85b5b266" class="" dir="auto">更具有莫蘭迪風格。</p><h3 id="3e34ce22-6f10-80a2-b22f-f90e6a1a280e" class="" dir="auto">（四）顏色彼此協調</h3><p id="3e34ce22-6f10-800d-8d52-d79e044d75f3" class="" dir="auto">莫蘭迪配色的重點不只是「每個顏色都低彩度」，還要看整體搭配。</p><p id="3e34ce22-6f10-80df-9551-dc3256efb48c" class="" dir="auto">因此：</p><blockquote id="3e34ce22-6f10-8078-a2e1-eed3e5cd1a66" class="" dir="auto"><strong>低彩度＋灰調＋柔和對比＋整體協調</strong></blockquote><p id="3e34ce22-6f10-80a1-98bb-ef27fd62e13d" class="" dir="auto">才比較能形成完整的莫蘭迪配色。</p><hr id="3e34ce22-6f10-80e9-89f5-ebba8cfea6f0" dir="auto"/><h2 id="3e34ce22-6f10-80c5-bda5-ffedba22bcd7" class="" dir="auto">三、莫蘭迪色是否有固定色號？</h2><h3 id="3e34ce22-6f10-80da-b04e-feadf0a91bb1" class="" dir="auto">（一）沒有官方固定色號</h3><p id="3e34ce22-6f10-8085-9c6b-ff12e55f65c0" class="" dir="auto">莫蘭迪並沒有留下官方的「Morandi Color Chart」，因此現代網路上看到的莫蘭迪色票、HEX、RGB 等，通常都是設計師或品牌根據莫蘭迪作品與現代設計需求所整理出的近似色。</p><p id="3e34ce22-6f10-8033-8240-d11506b91897" class="" dir="auto">因此：</p><blockquote id="3e34ce22-6f10-800b-b42d-cdbbedbca899" class="" dir="auto"><strong>「莫蘭迪色」比較適合被理解為一種色彩風格，而不是一組固定色號。</strong></blockquote><h3 id="3e34ce22-6f10-806b-b7bc-f36961fd6e9c" class="" dir="auto">（二）低彩度不代表一定是莫蘭迪色</h3><p id="3e34ce22-6f10-8093-98bb-d3f20a8d00c3" class="" dir="auto">並不是只要加入灰色，就可以稱為莫蘭迪配色。</p><p id="3e34ce22-6f10-80d8-8b48-f0384196b403" class="" dir="auto">例如：</p><ol type="1" id="3e34ce22-6f10-80bd-a983-d4754d6239e1" class="numbered-list" start="1" dir="auto"><li>深灰＋黑色 → 不一定是莫蘭迪</li></ol><ol type="1" id="3e34ce22-6f10-80ed-9e14-df952f2a6b00" class="numbered-list" start="2" dir="auto"><li>灰色＋鮮紅 → 不一定是莫蘭迪</li></ol><ol type="1" id="3e34ce22-6f10-8082-8897-eb9da6dfe677" class="numbered-list" start="3" dir="auto"><li>低彩度但彼此衝突的顏色 → 也不一定具有莫蘭迪感</li></ol><p id="3e34ce22-6f10-8051-8a5e-e7df361bee03" class="" dir="auto">比較完整的判斷方式，是觀察：</p><blockquote id="3e34ce22-6f10-80d0-ba67-d1eaa0f02aa5" class="" dir="auto"><strong>彩度是否偏低、是否帶灰調、對比是否柔和，以及整體色彩是否協調。</strong></blockquote><hr id="3e34ce22-6f10-8038-9e7f-f33aa2292798" dir="auto"/><h2 id="3e34ce22-6f10-80ea-bc49-c1ff6218cfca" class="" dir="auto">四、常見的莫蘭迪色</h2><p id="3e34ce22-6f10-80c8-afaa-cfbe32b3d7f4" class="" dir="auto">雖然沒有固定色票，但在現代設計中常見以下幾類：</p><table id="3e34ce22-6f10-802c-b120-e34369ce5f92" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3e34ce22-6f10-80c5-b2c6-cb7f8bd3bfd5" dir="ltr"><th id="YfWy" class="simple-table-header-color simple-table-header">類型</th><th id="SiJl" class="simple-table-header-color simple-table-header">常見顏色</th></tr></thead><tbody><tr id="3e34ce22-6f10-806a-9cb6-de3e42a92e1b" dir="ltr"><td id="YfWy" class="">米白系</td><td id="SiJl" class="">奶油白、象牙白、灰白</td></tr><tr id="3e34ce22-6f10-8002-b9b9-f5d00f629658" dir="ltr"><td id="YfWy" class="">米色系</td><td id="SiJl" class="">米色、燕麥色、奶茶色</td></tr><tr id="3e34ce22-6f10-80a5-bbe4-c49a8364f67b" dir="ltr"><td id="YfWy" class="">灰色系</td><td id="SiJl" class="">暖灰、冷灰、灰棕</td></tr><tr id="3e34ce22-6f10-8077-bfcd-f2532fa9c039" dir="ltr"><td id="YfWy" class="">棕色系</td><td id="SiJl" class="">淺棕、灰棕、土棕</td></tr><tr id="3e34ce22-6f10-8034-af28-ec03c2490666" dir="ltr"><td id="YfWy" class="">綠色系</td><td id="SiJl" class="">灰綠、鼠尾草綠、橄欖灰綠</td></tr><tr id="3e34ce22-6f10-80dc-b660-ea99d09eb3a9" dir="ltr"><td id="YfWy" class="">藍色系</td><td id="SiJl" class="">灰藍、霧藍、藍灰</td></tr><tr id="3e34ce22-6f10-803a-9975-f882c87b11a5" dir="ltr"><td id="YfWy" class="">粉色系</td><td id="SiJl" class="">灰粉、乾燥玫瑰色、裸粉</td></tr><tr id="3e34ce22-6f10-8079-a5dc-cb60030f7139" dir="ltr"><td id="YfWy" class="">黃色系</td><td id="SiJl" class="">灰黃、土黃色、赭黃色</td></tr><tr id="3e34ce22-6f10-80fc-a482-d038433be9c9" dir="ltr"><td id="YfWy" class="">紅色系</td><td id="SiJl" class="">灰紅、磚紅、低彩度紅</td></tr></tbody></table><hr id="3e34ce22-6f10-806e-b840-f22bf1ee1919" dir="auto"/><h2 id="3e34ce22-6f10-807d-96e0-c3deb90379f5" class="" dir="auto">五、莫蘭迪配色的空間應用</h2><p id="3e34ce22-6f10-80f3-9f57-d39ac4d9d2fd" class="" dir="auto">莫蘭迪配色在現代室內設計與商業空間中非常常見。</p><h3 id="3e34ce22-6f10-801b-93ee-ca64aef82f0f" class="" dir="auto">（一）房間</h3><p id="3e34ce22-6f10-8051-abee-ef26c97cf468" class="" dir="auto">常見搭配：</p><blockquote id="3e34ce22-6f10-802f-b47f-e00e5d5afe26" class="" dir="auto">米白＋灰棕＋灰綠＋淺木色</blockquote><p id="3e34ce22-6f10-802e-9f5a-e51b4c1bcffa" class="" dir="auto">例如：</p><ol type="1" id="3e34ce22-6f10-80fa-aaa6-e847ef38b743" class="numbered-list" start="1" dir="auto"><li>米白牆面</li></ol><ol type="1" id="3e34ce22-6f10-80be-931d-e810dde8fc80" class="numbered-list" start="2" dir="auto"><li>米色床單</li></ol><ol type="1" id="3e34ce22-6f10-80b4-a6f2-d413795d5f18" class="numbered-list" start="3" dir="auto"><li>灰棕抱枕</li></ol><ol type="1" id="3e34ce22-6f10-8003-8de7-feeab9c0428a" class="numbered-list" start="4" dir="auto"><li>灰綠窗簾</li></ol><ol type="1" id="3e34ce22-6f10-80de-a75a-e576fd402006" class="numbered-list" start="5" dir="auto"><li>淺木色家具</li></ol><p id="3e34ce22-6f10-80f3-88cb-c45b4f583ce5" class="" dir="auto">整體會呈現：</p><blockquote id="3e34ce22-6f10-80e9-b41e-eb169e2761d5" class="" dir="auto"><strong>溫暖、安靜、柔和、放鬆</strong></blockquote><h3 id="3e34ce22-6f10-800e-99bc-f8c332e8bae5" class="" dir="auto">（二）灰綠色臥室</h3><p id="3e34ce22-6f10-8042-b5c0-dc0b69c59ade" class="" dir="auto">常見配色：</p><blockquote id="3e34ce22-6f10-80b9-ac29-c55266df0ed9" class="" dir="auto">灰綠＋米白＋灰色＋木色</blockquote><p id="3e34ce22-6f10-8074-9fc0-ef8da7349141" class="" dir="auto">例如：</p><blockquote id="3e34ce22-6f10-80d3-8300-d75aa1d98e9b" class="" dir="auto">灰綠牆面＋米白床單＋灰色地毯＋木質床架</blockquote><p id="3e34ce22-6f10-8042-96d0-d2a0d2ce188e" class="" dir="auto">其中灰綠不是鮮豔的草綠，而是降低彩度、加入灰調後的綠色。</p><h3 id="3e34ce22-6f10-804d-adff-eba2c3f3d481" class="" dir="auto">（三）灰藍色房間</h3><p id="3e34ce22-6f10-807e-b40a-cbc9e6c25572" class="" dir="auto">常見配色：</p><blockquote id="3e34ce22-6f10-80b7-9ada-edf53075a48d" class="" dir="auto">灰藍＋米白＋淺灰＋灰棕＋木色</blockquote><p id="3e34ce22-6f10-807a-baff-e0a34ed2534c" class="" dir="auto">這種搭配會比較偏向：</p><blockquote id="3e34ce22-6f10-8091-95f3-de5156798a15" class="" dir="auto"><strong>安靜、清爽、沉穩</strong></blockquote><h3 id="3e34ce22-6f10-80a0-8d97-ec37b88f652e" class="" dir="auto">（四）灰粉色房間</h3><p id="3e34ce22-6f10-800c-89db-ec702d448ee0" class="" dir="auto">常見配色：</p><blockquote id="3e34ce22-6f10-8053-bd35-fb2e8759af69" class="" dir="auto">灰粉＋奶油白＋淺灰＋淺棕</blockquote><p id="3e34ce22-6f10-80e6-aaab-ca5c3276a69b" class="" dir="auto">與一般鮮豔粉紅相比，灰粉的彩度較低，因此會呈現比較柔和、成熟的感覺。</p><hr id="3e34ce22-6f10-8023-a5ea-ec889a0e79ae" dir="auto"/><h2 id="3e34ce22-6f10-805c-b780-d8c14ed01333" class="" dir="auto">六、莫蘭迪配色的商業空間應用</h2><h3 id="3e34ce22-6f10-80e8-87f2-e54444072391" class="" dir="auto">（一）咖啡廳</h3><p id="3e34ce22-6f10-80ff-9b91-e4e6d6d49965" class="" dir="auto">例如：</p><blockquote id="3e34ce22-6f10-8075-958f-d17d88c0379b" class="" dir="auto">灰綠＋米色＋木色＋奶油白</blockquote><p id="3e34ce22-6f10-800e-b841-f04f501c9dbb" class="" dir="auto">可以搭配：</p><ol type="1" id="3e34ce22-6f10-8065-9871-c7d64765c778" class="numbered-list" start="1" dir="auto"><li>灰綠椅子</li></ol><ol type="1" id="3e34ce22-6f10-803b-9103-f47dbea7c538" class="numbered-list" start="2" dir="auto"><li>米色牆面</li></ol><ol type="1" id="3e34ce22-6f10-803f-bc64-ead74e673f3e" class="numbered-list" start="3" dir="auto"><li>原木桌</li></ol><ol type="1" id="3e34ce22-6f10-808c-86d7-cc497003b215" class="numbered-list" start="4" dir="auto"><li>奶油白燈具</li></ol><ol type="1" id="3e34ce22-6f10-8045-bbcc-f0cf0cf05c05" class="numbered-list" start="5" dir="auto"><li>低彩度植物</li></ol><p id="3e34ce22-6f10-8073-9bc1-f9ddc20e5f46" class="" dir="auto">營造：</p><blockquote id="3e34ce22-6f10-8008-8b04-e783e672bd60" class="" dir="auto"><strong>自然、文藝、安靜、舒適</strong></blockquote><p id="3e34ce22-6f10-8093-9ea7-f20dc2010e7d" class="" dir="auto">的氛圍。</p><h3 id="3e34ce22-6f10-80b9-91c3-de23d9d6da12" class="" dir="auto">（二）甜點店</h3><p id="3e34ce22-6f10-80e2-969f-faab6eac2caa" class="" dir="auto">例如：</p><blockquote id="3e34ce22-6f10-800f-b148-df270d63d634" class="" dir="auto">灰粉＋奶油白＋米色＋淺木色</blockquote><p id="3e34ce22-6f10-80b8-a024-c0314a1f1391" class="" dir="auto">也可以加入低彩度的：</p><ol type="1" id="3e34ce22-6f10-80ac-b575-c1a3a0b09151" class="numbered-list" start="1" dir="auto"><li>灰粉</li></ol><ol type="1" id="3e34ce22-6f10-80f8-bb08-d18a3e5f7362" class="numbered-list" start="2" dir="auto"><li>灰黃</li></ol><ol type="1" id="3e34ce22-6f10-80b2-a947-d5e24f4f6ae1" class="numbered-list" start="3" dir="auto"><li>灰綠</li></ol><ol type="1" id="3e34ce22-6f10-8069-8f43-ed6cbe3d3e1d" class="numbered-list" start="4" dir="auto"><li>奶油白</li></ol><p id="3e34ce22-6f10-80f6-9548-edb90dfbc1c1" class="" dir="auto">即使使用多種顏色，也不會顯得過於花俏。</p><h3 id="3e34ce22-6f10-80ae-b397-f77a4196ef2c" class="" dir="auto">（三）選物店／生活雜貨店</h3><p id="3e34ce22-6f10-80f7-882c-c7657f312402" class="" dir="auto">例如：</p><blockquote id="3e34ce22-6f10-80ac-8efd-d2dd4df06c85" class="" dir="auto">灰米色＋灰綠＋木色</blockquote><p id="3e34ce22-6f10-80f7-b3ea-de128e8b4715" class="" dir="auto">搭配：</p><ol type="1" id="3e34ce22-6f10-80df-ad62-e557a2c9c592" class="numbered-list" start="1" dir="auto"><li>木質層架</li></ol><ol type="1" id="3e34ce22-6f10-80e4-8e81-c0d4ff787da1" class="numbered-list" start="2" dir="auto"><li>灰綠展示櫃</li></ol><ol type="1" id="3e34ce22-6f10-80ab-9efc-e32c514f2607" class="numbered-list" start="3" dir="auto"><li>米白牆面</li></ol><ol type="1" id="3e34ce22-6f10-80b5-9586-e0363e7fa74c" class="numbered-list" start="4" dir="auto"><li>低彩度商品包裝</li></ol><p id="3e34ce22-6f10-800a-9bd8-f9cd2ef589b1" class="" dir="auto">可以營造簡約、自然且具有生活美學的氛圍。</p><hr id="3e34ce22-6f10-8098-8f04-f0169dd15775" dir="auto"/><h2 id="3e34ce22-6f10-80af-9c13-e55b0c49d521" class="" dir="auto">七、莫蘭迪配色在產品設計中的應用</h2><p id="3e34ce22-6f10-8086-840a-cd92ddaf59e8" class="" dir="auto">莫蘭迪配色不只使用於牆面、家具等大面積設計，也大量出現在日常生活產品中。</p><p id="3e34ce22-6f10-8004-8af2-f5430146cbf9" class="" dir="auto">常見產品包括：</p><ol type="1" id="3e34ce22-6f10-8077-8cab-f490c5f74636" class="numbered-list" start="1" dir="auto"><li>水壺</li></ol><ol type="1" id="3e34ce22-6f10-8057-8a85-ff7489ecd7db" class="numbered-list" start="2" dir="auto"><li>保溫杯</li></ol><ol type="1" id="3e34ce22-6f10-80fa-8b87-d50672d181cf" class="numbered-list" start="3" dir="auto"><li>耳機</li></ol><ol type="1" id="3e34ce22-6f10-800e-b074-fe57e5288c10" class="numbered-list" start="4" dir="auto"><li>手機殼</li></ol><ol type="1" id="3e34ce22-6f10-8072-89be-d7959b24a788" class="numbered-list" start="5" dir="auto"><li>平板配件</li></ol><ol type="1" id="3e34ce22-6f10-8081-85af-c3b5c3fb39a0" class="numbered-list" start="6" dir="auto"><li>文具</li></ol><ol type="1" id="3e34ce22-6f10-8064-a386-c9240eee321b" class="numbered-list" start="7" dir="auto"><li>筆記本</li></ol><ol type="1" id="3e34ce22-6f10-8025-80ef-dea73e3eef52" class="numbered-list" start="8" dir="auto"><li>家電</li></ol><ol type="1" id="3e34ce22-6f10-80cc-8b0b-f957ec0fb17f" class="numbered-list" start="9" dir="auto"><li>收納用品</li></ol><ol type="1" id="3e34ce22-6f10-8090-8135-d78c1b9035bc" class="numbered-list numbered-list-digits-2" start="10" dir="auto"><li>香氛用品</li></ol><p id="3e34ce22-6f10-80ae-80f7-f7c3284369a7" class="" dir="auto">因此：</p><blockquote id="3e34ce22-6f10-80bb-8a38-e6ead636b493" class="" dir="auto"><strong>莫蘭迪配色已經從空間設計延伸到產品設計。</strong></blockquote><h3 id="3e34ce22-6f10-805d-82e5-e8314a901738" class="" dir="auto">（一）水壺／保溫杯</h3><p id="3e34ce22-6f10-80ac-9587-f53e3ac35c27" class="" dir="auto">常見：</p><ol type="1" id="3e34ce22-6f10-800d-8b44-e77eee85f07b" class="numbered-list" start="1" dir="auto"><li>灰藍</li></ol><ol type="1" id="3e34ce22-6f10-8022-aeeb-d37f8a40fe68" class="numbered-list" start="2" dir="auto"><li>灰綠</li></ol><ol type="1" id="3e34ce22-6f10-808d-8ab7-e92ac1b3d6aa" class="numbered-list" start="3" dir="auto"><li>奶油白</li></ol><ol type="1" id="3e34ce22-6f10-80f7-a274-c844d6d669ca" class="numbered-list" start="4" dir="auto"><li>灰粉</li></ol><ol type="1" id="3e34ce22-6f10-8000-a9ec-fbfaf5413ba4" class="numbered-list" start="5" dir="auto"><li>灰棕</li></ol><ol type="1" id="3e34ce22-6f10-8021-8597-c8205ba076ff" class="numbered-list" start="6" dir="auto"><li>奶茶色</li></ol><p id="3e34ce22-6f10-8059-945e-da1f604f160f" class="" dir="auto">水壺本身是功能性產品，但透過莫蘭迪色系，可以增加產品的設計感。</p><p id="3e34ce22-6f10-805b-8c1e-fa42f178a3ef" class="" dir="auto">因此：</p><blockquote id="3e34ce22-6f10-8012-a97d-ea68a3a57445" class="" dir="auto"><strong>顏色不只是裝飾，也成為商品特色的一部分。</strong></blockquote><h3 id="3e34ce22-6f10-80c6-976d-f7fb61aa10d2" class="" dir="auto">（二）耳機／3C產品</h3><p id="3e34ce22-6f10-8017-b729-ce017dfd4b45" class="" dir="auto">傳統 3C 產品常見：</p><blockquote id="3e34ce22-6f10-80ed-a81a-f642132d1524" class="" dir="auto">黑色、白色、銀色</blockquote><p id="3e34ce22-6f10-8035-b660-fc4a2bc380e6" class="" dir="auto">但也可能使用：</p><blockquote id="3e34ce22-6f10-809c-8d80-e19a47944da7" class="" dir="auto">奶茶色、灰藍、灰綠、霧紫、灰粉</blockquote><p id="3e34ce22-6f10-80ca-a477-f4964c3b0406" class="" dir="auto">這可以降低科技產品原本較冷硬的感覺，使它更接近：</p><blockquote id="3e34ce22-6f10-8094-bb0e-e9c58bbfbd7e" class="" dir="auto"><strong>生活用品＋時尚配件</strong></blockquote><h3 id="3e34ce22-6f10-809e-90cd-eeda4cbf203e" class="" dir="auto">（三）手機殼／3C周邊</h3><p id="3e34ce22-6f10-800a-b9ef-c2982b07cf07" class="" dir="auto">例如：</p><blockquote id="3e34ce22-6f10-80c3-b1b6-fd83475312af" class="" dir="auto">灰綠手機殼＋米白手機＋灰藍耳機</blockquote><p id="3e34ce22-6f10-8015-99b6-cc88df26b5e1" class="" dir="auto">不同產品即使不是同一個品牌，只要色彩接近，也可以形成一致的視覺風格。</p><p id="3e34ce22-6f10-804d-bd11-feef6f72343c" class="" dir="auto">因此：</p><blockquote id="3e34ce22-6f10-80df-8106-d7456a440620" class="" dir="auto"><strong>不同產品可以透過相近的色彩形成整體感。</strong></blockquote><h3 id="3e34ce22-6f10-805f-90ca-f9aeb1571ead" class="" dir="auto">（四）文具</h3><p id="3e34ce22-6f10-808a-a5da-d623dbb3d085" class="" dir="auto">常見於：</p><ol type="1" id="3e34ce22-6f10-80ad-8a2f-f1d1e9dff42d" class="numbered-list" start="1" dir="auto"><li>筆記本</li></ol><ol type="1" id="3e34ce22-6f10-8048-9810-e9fb45c29b10" class="numbered-list" start="2" dir="auto"><li>原子筆</li></ol><ol type="1" id="3e34ce22-6f10-806f-b46b-f37f2c4198f1" class="numbered-list" start="3" dir="auto"><li>螢光筆</li></ol><ol type="1" id="3e34ce22-6f10-8066-bf19-cfd7373f6ed6" class="numbered-list" start="4" dir="auto"><li>文件夾</li></ol><ol type="1" id="3e34ce22-6f10-800f-abad-c06898d369f6" class="numbered-list" start="5" dir="auto"><li>筆袋</li></ol><ol type="1" id="3e34ce22-6f10-80be-90e3-db37a5649218" class="numbered-list" start="6" dir="auto"><li>資料夾</li></ol><ol type="1" id="3e34ce22-6f10-805c-83e6-ced2c0a57041" class="numbered-list" start="7" dir="auto"><li>貼紙</li></ol><p id="3e34ce22-6f10-80d0-9626-d7f84a30a8c1" class="" dir="auto">文具特別適合推出「一整套莫蘭迪色系」。</p><p id="3e34ce22-6f10-806f-a1c2-d6c0ef4c0844" class="" dir="auto">例如：</p><blockquote id="3e34ce22-6f10-8049-ad80-ccdb8459ae77" class="" dir="auto">灰藍＋灰綠＋灰粉＋米白＋灰棕</blockquote><p id="3e34ce22-6f10-8078-8b70-dbb511c7e61b" class="" dir="auto">消費者可以選擇喜歡的顏色，也可以購買整套。</p><h3 id="3e34ce22-6f10-8055-a424-e0d307caca94" class="" dir="auto">（五）小型家電與生活用品</h3><p id="3e34ce22-6f10-8016-a40e-c744d23741fe" class="" dir="auto">例如：</p><ol type="1" id="3e34ce22-6f10-80fc-9c59-e20bf500d26e" class="numbered-list" start="1" dir="auto"><li>電熱水壺</li></ol><ol type="1" id="3e34ce22-6f10-8082-82b9-e373d54d0525" class="numbered-list" start="2" dir="auto"><li>吹風機</li></ol><ol type="1" id="3e34ce22-6f10-8081-9298-d673b82aaef8" class="numbered-list" start="3" dir="auto"><li>小風扇</li></ol><ol type="1" id="3e34ce22-6f10-8034-872b-f4457daf9507" class="numbered-list" start="4" dir="auto"><li>加濕器</li></ol><ol type="1" id="3e34ce22-6f10-8029-b31c-df8c1511be7c" class="numbered-list" start="5" dir="auto"><li>檯燈</li></ol><ol type="1" id="3e34ce22-6f10-80de-8c75-dc1f5312c3e6" class="numbered-list" start="6" dir="auto"><li>收納盒</li></ol><ol type="1" id="3e34ce22-6f10-8068-bb89-ee1155fc6439" class="numbered-list" start="7" dir="auto"><li>垃圾桶</li></ol><ol type="1" id="3e34ce22-6f10-804e-b972-ea9bbea2cb47" class="numbered-list" start="8" dir="auto"><li>衛浴用品</li></ol><p id="3e34ce22-6f10-8026-9481-f5ad199ae5c3" class="" dir="auto">過去比較常見白、黑、銀等顏色，現在也會出現：</p><blockquote id="3e34ce22-6f10-8078-99b0-ddc1243cee49" class="" dir="auto"><strong>奶油白、燕麥色、灰綠、灰藍、奶茶色</strong></blockquote><p id="3e34ce22-6f10-80ef-a772-d8ef6ca04df3" class="" dir="auto">讓生活用品本身也能成為居家風格的一部分。</p><hr id="3e34ce22-6f10-80b6-906e-e244489a69ec" dir="auto"/><h2 id="3e34ce22-6f10-805e-a55f-e053767cf439" class="" dir="auto">八、品牌為什麼會推出莫蘭迪色產品？</h2><h3 id="3e34ce22-6f10-8020-b331-dcbf3e85df2d" class="" dir="auto">（一）增加產品的質感</h3><p id="3e34ce22-6f10-8087-96f7-ccc773519a94" class="" dir="auto">高彩度顏色通常具有較強烈的視覺刺激，而低彩度、帶灰調的顏色則比較容易給人：</p><blockquote id="3e34ce22-6f10-80e8-a137-d84f80f60811" class="" dir="auto"><strong>簡約、柔和、質感、成熟</strong></blockquote><p id="3e34ce22-6f10-808e-805b-f09d266b9180" class="" dir="auto">的印象。</p><h3 id="3e34ce22-6f10-80e6-a310-fe90fcdb07e9" class="" dir="auto">（二）容易融入生活空間</h3><p id="3e34ce22-6f10-80b9-81ee-ffaea2b6a971" class="" dir="auto">例如房間本身是：</p><blockquote id="3e34ce22-6f10-80df-99de-f3517a7e3006" class="" dir="auto">米白＋木色＋灰綠</blockquote><p id="3e34ce22-6f10-806c-911d-c4cfa5d54553" class="" dir="auto">如果使用螢光橘色水壺，產品會成為非常明顯的視覺焦點。</p><p id="3e34ce22-6f10-80f6-a036-cf5685c24e14" class="" dir="auto">但如果使用灰綠色水壺，就能自然融入房間。</p><p id="3e34ce22-6f10-809d-bdcc-c467c9eb97e6" class="" dir="auto">因此可以形成：</p><blockquote id="3e34ce22-6f10-804f-a963-dd378f3db025" class="" dir="auto"><strong>室內莫蘭迪配色 → 家具 → 生活用品 → 個人用品</strong></blockquote><p id="3e34ce22-6f10-805b-b0fc-c95386234e28" class="" dir="auto">的整體風格。</p><h3 id="3e34ce22-6f10-8019-82a1-db89aa090482" class="" dir="auto">（三）讓色彩成為商品賣點</h3><p id="3e34ce22-6f10-8091-98e3-e599bc516503" class="" dir="auto">原本：</p><blockquote id="3e34ce22-6f10-804b-8857-fdb0bdfce821" class="" dir="auto">一個水壺</blockquote><p id="3e34ce22-6f10-8045-a2df-c399bc793ccf" class="" dir="auto">加入色彩風格後：</p><blockquote id="3e34ce22-6f10-806f-8718-cb624b8c4c3d" class="" dir="auto">莫蘭迪色系水壺</blockquote><p id="3e34ce22-6f10-8031-9193-c24f0e0c6c70" class="" dir="auto">就多了一個可以被品牌描述與宣傳的特色。</p><p id="3e34ce22-6f10-80b3-85d8-d41f56889cad" class="" dir="auto">因此可以形成：</p><blockquote id="3e34ce22-6f10-80ff-b716-ca8b5c942cbb" class="" dir="auto"><strong>功能 → 外觀 → 色彩風格 → 生活品味</strong></blockquote><h3 id="3e34ce22-6f10-8065-9ee8-ccebeaed58ce" class="" dir="auto">（四）容易形成系列商品</h3><p id="3e34ce22-6f10-8040-b33f-d7c186386e6c" class="" dir="auto">品牌可以推出：</p><ol type="1" id="3e34ce22-6f10-80e3-a491-deafc8daf009" class="numbered-list" start="1" dir="auto"><li>莫蘭迪灰綠</li></ol><ol type="1" id="3e34ce22-6f10-8095-a08a-fe73e5958a77" class="numbered-list" start="2" dir="auto"><li>莫蘭迪灰藍</li></ol><ol type="1" id="3e34ce22-6f10-8086-86c6-d0e7b4c7095f" class="numbered-list" start="3" dir="auto"><li>莫蘭迪灰粉</li></ol><ol type="1" id="3e34ce22-6f10-8002-96bc-c16492c2a50c" class="numbered-list" start="4" dir="auto"><li>莫蘭迪奶茶</li></ol><ol type="1" id="3e34ce22-6f10-8059-af70-fbeb3abc271c" class="numbered-list" start="5" dir="auto"><li>莫蘭迪米白</li></ol><p id="3e34ce22-6f10-80e7-8067-ead065aa70a3" class="" dir="auto">讓消費者依照個人喜好或生活空間選擇顏色。</p><p id="3e34ce22-6f10-804b-8b91-d1f642c922b8" class="" dir="auto">因此：</p><blockquote id="3e34ce22-6f10-801a-80e1-db1329dc5095" class="" dir="auto"><strong>色彩從單純的外觀元素，變成消費者選購產品時可以考慮的因素。</strong></blockquote><hr id="3e34ce22-6f10-80cd-849f-f9fdd0155059" dir="auto"/><h2 id="3e34ce22-6f10-80fe-add1-da30220264f0" class="" dir="auto">九、莫蘭迪配色的生活應用層次</h2><table id="3e34ce22-6f10-803d-b167-f888a642e221" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3e34ce22-6f10-802a-a6cb-cead3e847ebb" dir="ltr"><th id="QUOX" class="simple-table-header-color simple-table-header">層次</th><th id="meaE" class="simple-table-header-color simple-table-header">應用</th><th id="Duyx" class="simple-table-header-color simple-table-header">例子</th></tr></thead><tbody><tr id="3e34ce22-6f10-80fc-a672-c74e3574fb02" dir="ltr"><td id="QUOX" class="">空間</td><td id="meaE" class="">室內設計</td><td id="Duyx" class="">房間、客廳、咖啡廳</td></tr><tr id="3e34ce22-6f10-801b-8330-f49749f864da" dir="ltr"><td id="QUOX" class="">空間</td><td id="meaE" class="">商業空間</td><td id="Duyx" class="">甜點店、選物店、服飾店</td></tr><tr id="3e34ce22-6f10-804c-b381-df17029f03a1" dir="ltr"><td id="QUOX" class="">產品</td><td id="meaE" class="">個人用品</td><td id="Duyx" class="">水壺、耳機、手機殼</td></tr><tr id="3e34ce22-6f10-8070-9b2f-f6673b2c885f" dir="ltr"><td id="QUOX" class="">產品</td><td id="meaE" class="">文具</td><td id="Duyx" class="">筆記本、筆、文件夾</td></tr><tr id="3e34ce22-6f10-800e-afed-e7b2ded45547" dir="ltr"><td id="QUOX" class="">產品</td><td id="meaE" class="">家居用品</td><td id="Duyx" class="">檯燈、收納盒、家電</td></tr><tr id="3e34ce22-6f10-8098-a70f-fd6d0b34e146" dir="ltr"><td id="QUOX" class="">品牌</td><td id="meaE" class="">視覺識別</td><td id="Duyx" class="">Logo、包裝、品牌色</td></tr><tr id="3e34ce22-6f10-80c9-b29c-fc8ed1eca3e0" dir="ltr"><td id="QUOX" class="">生活風格</td><td id="meaE" class="">整體搭配</td><td id="Duyx" class="">房間＋家具＋生活用品</td></tr></tbody></table><hr id="3e34ce22-6f10-8072-bd78-c94d9bc80f37" dir="auto"/><h2 id="3e34ce22-6f10-80c0-9233-cd079fc0a1a2" class="" dir="auto">十、莫蘭迪配色的發展與核心概念</h2><p id="3e34ce22-6f10-802c-9150-f62f7fc5a8e0" class="" dir="auto">莫蘭迪配色可以從「藝術風格」逐漸延伸成現代設計與生活美學中的一種色彩概念。</p><p id="3e34ce22-6f10-80f4-b89b-cdf113c9e335" class="" dir="auto">其核心並不是某一個固定色號，而是：</p><blockquote id="3e34ce22-6f10-80ac-bd35-dfaf7ddd7c03" class="" dir="auto"><strong>低彩度＋灰調＋柔和對比＋色彩協調</strong></blockquote><p id="3e34ce22-6f10-80f5-9637-ce22dc7476ed" class="" dir="auto">而它的應用也不只限於大面積的室內設計，可以從：</p><blockquote id="3e34ce22-6f10-80f7-806e-db32e869dfe9" class="" dir="auto"><strong>畫作</strong><p id="3e34ce22-6f10-80d6-950f-e37cbbb17c7d" class="" dir="auto">↓</p><p id="3e34ce22-6f10-8027-9f06-e58499260df1" class="" dir="auto"><strong>室內空間</strong></p><p id="3e34ce22-6f10-80b3-ba62-e9b0914263b0" class="" dir="auto">↓</p><p id="3e34ce22-6f10-8009-8c64-d57ba157cc66" class="" dir="auto"><strong>商業空間</strong></p><p id="3e34ce22-6f10-803c-9b43-e5c51770646c" class="" dir="auto">↓</p><p id="3e34ce22-6f10-80bb-88da-cd83d65c6a70" class="" dir="auto"><strong>生活用品</strong></p><p id="3e34ce22-6f10-80a9-8198-db7c3d590cb8" class="" dir="auto">↓</p><p id="3e34ce22-6f10-805a-b6eb-faa3078a4158" class="" dir="auto"><strong>產品設計</strong></p><p id="3e34ce22-6f10-80b7-9c53-cbdd5c8ca019" class="" dir="auto">↓</p><p id="3e34ce22-6f10-800d-bd07-c30854765c09" class="" dir="auto"><strong>品牌與生活風格</strong></p></blockquote><p id="3e34ce22-6f10-804f-bd67-fc443820ca00" class="" dir="auto">一路延伸。</p><p id="3e34ce22-6f10-8026-b5d3-e7aabd1f4289" class="" dir="auto">因此，現代人看到「莫蘭迪色」時，想到的已經不只是莫蘭迪的畫作，也可能是<strong>房間、咖啡廳、水壺、耳機、文具、手機殼等具有低彩度、柔和色彩的生活用品。</strong></p><h2 id="3e34ce22-6f10-8033-b0d7-e264957caad8" class="" dir="auto">十一、一句話總結</h2><blockquote id="3e34ce22-6f10-8064-9f3c-df3f79f976bc" class="" dir="auto"><strong>莫蘭迪配色是一種以低彩度、灰調與柔和色彩關係為主要特徵的配色風格，它從藝術作品所呈現的色彩特徵延伸至現代室內設計、商業空間與日常產品，使「色彩」不只是裝飾，也成為營造空間氛圍、塑造產品風格與表達生活美學的重要元素。</strong></blockquote><hr id="3e34ce22-6f10-80af-8bc9-cd544003fbd2" dir="auto"/><h1 id="3e34ce22-6f10-80e2-a8ad-eb3a5e672f39" class="" dir="auto">金萱那提字體</h1><h2 id="3e34ce22-6f10-80df-8102-fa2806efb066" class="" dir="auto">一、基本介紹</h2><h3 id="3e34ce22-6f10-8012-9892-fe596ddc6f79" class="" dir="auto">1. 字體名稱</h3><p id="3e34ce22-6f10-80b3-9aff-f61fce0fbeb4" class="" dir="auto"><strong>金萱那提（jf 金萱那提）</strong></p><p id="3e34ce22-6f10-808a-a0a6-c5c20dce9e11" class="" dir="auto">由台灣字型團隊 <strong>justfont</strong> 開發，設計總監為<strong>林霞</strong>。</p><p id="3e34ce22-6f10-80ef-8f4e-c0916f26390f" class="" dir="auto">「金萱那提」的名稱結合：</p><blockquote id="3e34ce22-6f10-8062-8d08-c3df9da8a6b4" class="" dir="auto"><strong>金萱茶＋Latte（拿鐵）</strong></blockquote><p id="3e34ce22-6f10-8095-9864-f2e541820373" class="" dir="auto">這個命名本身就將台灣茶飲文化與字體設計結合在一起。</p><hr id="3e34ce22-6f10-80b3-ac69-d98ec714202b" dir="auto"/><h2 id="3e34ce22-6f10-8006-b3f1-db982c5f1954" class="" dir="auto">二、金萱那提的核心設計概念</h2><h3 id="3e34ce22-6f10-8065-bb8d-cc24224424b9" class="" dir="auto">1. 明體＋圓體</h3><p id="3e34ce22-6f10-8051-8eb2-f2b3c877f443" class="" dir="auto">金萱那提最重要的特色，是將<strong>明體與圓體的特徵重新融合</strong>。</p><p id="3e34ce22-6f10-8036-9ef0-e4999396db49" class="" dir="auto">並不是單純把兩種字體疊在一起，而是從不同字體中擷取適合的筆畫特徵，再重新設計。</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="3e34ce22-6f10-809d-9cf7-c87fe299159f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">明體
+↓
+粗細對比、優雅、人文感
+
+＋
+
+圓體
+↓
+圓潤、親切、活潑
+
+↓
+
+重新取捨與設計
+
+↓
+
+金萱那提</code></pre><h3 id="3e34ce22-6f10-80ca-a6c9-f21eda5d3bbe" class="" dir="auto">2. 「混合字體」不是單純相加</h3><p id="3e34ce22-6f10-80a9-a5a3-cdf4c9d56c4c" class="" dir="auto">justfont 對混合字體的概念是：</p><blockquote id="3e34ce22-6f10-80fa-befe-d60767b54a5f" class="" dir="auto"><strong>混合字體不是 1＋1＝2，而是重新選擇不同字體的筆畫特色。</strong></blockquote><p id="3e34ce22-6f10-80ce-8c15-ed560ed4ed2e" class="" dir="auto">設計時會觀察：</p><ul id="3e34ce22-6f10-804f-bf2a-d22acab69258" class="bulleted-list" dir="auto"><li style="list-style-type:disc">起筆</li></ul><ul id="3e34ce22-6f10-8077-99af-fbbc8ee3157b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">運筆</li></ul><ul id="3e34ce22-6f10-80ed-8ec5-d55ee692e80b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">轉折</li></ul><ul id="3e34ce22-6f10-8052-a4ed-cb3648083e02" class="bulleted-list" dir="auto"><li style="list-style-type:disc">收筆</li></ul><ul id="3e34ce22-6f10-8000-b9db-fad65b0b894b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">筆畫粗細</li></ul><ul id="3e34ce22-6f10-8034-8634-f43e4a518fa1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字形結構</li></ul><p id="3e34ce22-6f10-808f-aca7-d246c1baddb0" class="" dir="auto">再決定哪些特色要保留、哪些要捨棄。</p><p id="3e34ce22-6f10-8074-a700-face75872d4e" class="" dir="auto">因此最後產生的是一種新的字體風格，而不是兩種字體的簡單拼接。</p><hr id="3e34ce22-6f10-8097-962a-e9271c1a74e8" dir="auto"/><h2 id="3e34ce22-6f10-804e-bc7d-c6829cba1752" class="" dir="auto">三、為什麼叫「金萱那提」？</h2><p id="3e34ce22-6f10-8025-80c0-d09b7b667b13" class="" dir="auto">金萱那提的設計概念，也透過「茶飲」來比喻不同字體的特色。</p><table id="3e34ce22-6f10-80ee-81cc-f5603c87a242" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3e34ce22-6f10-80a6-9288-db10b079ba7e" dir="ltr"><th id="oW&lt;i" class="simple-table-header-color simple-table-header">字體</th><th id="d?;[" class="simple-table-header-color simple-table-header">對應的飲品</th><th id="zvey" class="simple-table-header-color simple-table-header">視覺／氣質</th></tr></thead><tbody><tr id="3e34ce22-6f10-80f3-a521-dd1882668349" dir="ltr"><td id="oW&lt;i" class="">明體</td><td id="d?;[" class="">功夫茶</td><td id="zvey" class="">婉約、優雅、人文氣息</td></tr><tr id="3e34ce22-6f10-8041-ab9e-c6f9920c25b6" dir="ltr"><td id="oW&lt;i" class="">黑體</td><td id="d?;[" class="">紅茶</td><td id="zvey" class="">簡潔、俐落、有精神</td></tr><tr id="3e34ce22-6f10-80ca-88d4-c3768a05de59" dir="ltr"><td id="oW&lt;i" class="">圓體</td><td id="d?;[" class="">牛奶</td><td id="zvey" class="">圓潤、活潑、親切</td></tr><tr id="3e34ce22-6f10-80af-a083-fce4eab6237e" dir="ltr"><td id="oW&lt;i" class="">楷體</td><td id="d?;[" class="">老酒</td><td id="zvey" class="">古老、莊嚴、有韻味</td></tr></tbody></table><p id="3e34ce22-6f10-8072-8121-c4b34f8175cc" class="" dir="auto">金萱那提則是：</p><blockquote id="3e34ce22-6f10-8022-89c1-e0fced9da044" class="" dir="auto"><strong>明體的粗細對比＋圓體的圓潤筆畫</strong></blockquote><p id="3e34ce22-6f10-807c-9ebd-f22ae08f1cf4" class="" dir="auto">形成一種<strong>甜而不膩、香濃又清爽</strong>的視覺感受。</p><hr id="3e34ce22-6f10-8063-802e-f37cef5f014a" dir="auto"/><h1 id="3e34ce22-6f10-80fd-8ebd-d5a4dc653815" class="" dir="auto">四、最有特色的「一分糖～九分糖」</h1><h2 id="3e34ce22-6f10-80d6-9692-f252dec02969" class="" dir="auto">1. 糖度不只是名稱</h2><p id="3e34ce22-6f10-8023-9b0d-f8d321f09a97" class="" dir="auto">金萱那提最有創意的地方之一，是將**字重（Weight）**轉化成台灣人熟悉的「糖度」。</p><p id="3e34ce22-6f10-807f-a86b-c76e917cb1ba" class="" dir="auto">一般字體會使用：</p><ul id="3e34ce22-6f10-802c-a9d1-f0eba67f40f9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">UltraLight</li></ul><ul id="3e34ce22-6f10-805c-ac50-d14c440b3a21" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Light</li></ul><ul id="3e34ce22-6f10-80f0-901d-d40d9c84882d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Book</li></ul><ul id="3e34ce22-6f10-80c1-bf5c-f4ec34c5d2f8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Regular</li></ul><ul id="3e34ce22-6f10-8056-b240-dbdc5728747d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Medium</li></ul><ul id="3e34ce22-6f10-8042-ab5a-e9f04303fa3d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">SemiBold</li></ul><ul id="3e34ce22-6f10-8073-8bc0-c30db9b6c4db" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Bold</li></ul><ul id="3e34ce22-6f10-80d5-9414-e533c10ce196" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ExtraBold</li></ul><ul id="3e34ce22-6f10-80c8-b9ae-fcd307920759" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Heavy</li></ul><p id="3e34ce22-6f10-8058-a032-d9f8e90dd378" class="" dir="auto">金萱那提則轉換成：</p><blockquote id="3e34ce22-6f10-808b-95d6-d794594134ee" class="" dir="auto"><strong>一分糖 → 九分糖</strong></blockquote><p id="3e34ce22-6f10-8030-9df4-e3b9afb9a041" class="" dir="auto">因此「糖度」其實就是一套字重系統。</p><hr id="3e34ce22-6f10-80b1-9199-ffaa92d4196b" dir="auto"/><h2 id="3e34ce22-6f10-80bc-bbf3-cb0c4f4d1c57" class="" dir="auto">2. 九種字重與用途</h2><table id="3e34ce22-6f10-8032-9305-cf3df447e228" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3e34ce22-6f10-80ea-843a-d5b235d3ee26" dir="ltr"><th id="iouY" class="simple-table-header-color simple-table-header">糖度</th><th id="havp" class="simple-table-header-color simple-table-header">字重名稱</th><th id="rXQq" class="simple-table-header-color simple-table-header">主要用途</th></tr></thead><tbody><tr id="3e34ce22-6f10-8081-8713-e05c4e33027e" dir="ltr"><td id="iouY" class="">一分糖</td><td id="havp" class="">UltraLight</td><td id="rXQq" class="">標題</td></tr><tr id="3e34ce22-6f10-8057-84ff-f695aacd4d60" dir="ltr"><td id="iouY" class="">二分糖</td><td id="havp" class="">Light</td><td id="rXQq" class="">內文</td></tr><tr id="3e34ce22-6f10-802e-9339-c243dbb79bee" dir="ltr"><td id="iouY" class="">三分糖</td><td id="havp" class="">Book</td><td id="rXQq" class="">內文</td></tr><tr id="3e34ce22-6f10-808c-adf7-c01af52a05ef" dir="ltr"><td id="iouY" class="">四分糖</td><td id="havp" class="">Regular</td><td id="rXQq" class="">內文</td></tr><tr id="3e34ce22-6f10-8019-b511-f1f79f8ed3c1" dir="ltr"><td id="iouY" class="">半糖</td><td id="havp" class="">Medium</td><td id="rXQq" class="">內文副標</td></tr><tr id="3e34ce22-6f10-8008-9655-d73d97d2318d" dir="ltr"><td id="iouY" class="">六分糖</td><td id="havp" class="">SemiBold</td><td id="rXQq" class="">內文副標</td></tr><tr id="3e34ce22-6f10-8037-a48d-e12cf2ca7e04" dir="ltr"><td id="iouY" class="">七分糖</td><td id="havp" class="">Bold</td><td id="rXQq" class="">標題</td></tr><tr id="3e34ce22-6f10-80f0-b161-ec49afcf6518" dir="ltr"><td id="iouY" class="">八分糖</td><td id="havp" class="">ExtraBold</td><td id="rXQq" class="">標題</td></tr><tr id="3e34ce22-6f10-80d0-b99c-d53b97ff91bb" dir="ltr"><td id="iouY" class="">九分糖</td><td id="havp" class="">Heavy</td><td id="rXQq" class="">標題</td></tr></tbody></table><p id="3e34ce22-6f10-809b-9d5a-c088db2897e6" class="" dir="auto">因此：</p><blockquote id="3e34ce22-6f10-80e7-8eeb-dde8491fde51" class="" dir="auto"><strong>糖度 ≠ 單純由細變粗</strong></blockquote><p id="3e34ce22-6f10-8047-b71d-f82d84bad9a4" class="" dir="auto">而是同時對應到：</p><p id="3e34ce22-6f10-80f1-8fae-cca114c30b81" class="" dir="auto"><strong>字重 → 視覺重量 → 資訊層級 → 使用功能</strong></p><hr id="3e34ce22-6f10-80d2-b6a9-eb01329cccf2" dir="auto"/><h2 id="3e34ce22-6f10-80ae-986a-f8d1af0a2489" class="" dir="auto">3. 為什麼一分糖反而適合標題？</h2><p id="3e34ce22-6f10-8058-a782-cfa86c388d63" class="" dir="auto">直覺上可能會認為：</p><blockquote id="3e34ce22-6f10-80f3-bbde-da52d86d9e7d" class="" dir="auto">越細 → 越適合內文</blockquote><p id="3e34ce22-6f10-8047-a96c-c1ee7144f965" class="" dir="auto">但實際上不一定。</p><p id="3e34ce22-6f10-80fb-80b0-f1cd728974d1" class="" dir="auto">如果字體太細，在較小的尺寸下可能會變得不容易閱讀，因此一分糖被定位為較適合<strong>標題或較大的文字</strong>。</p><p id="3e34ce22-6f10-8022-ad74-c823de605586" class="" dir="auto">相反地，二～四分糖的粗細比較適合一般內文閱讀。</p><p id="3e34ce22-6f10-800b-a9e5-d564091a7537" class="" dir="auto">因此字重的選擇不能只看「粗或細」，還要考慮：</p><ul id="3e34ce22-6f10-8087-a5c0-c125d3e6c87d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字體大小</li></ul><ul id="3e34ce22-6f10-8040-8d2f-db7597079f81" class="bulleted-list" dir="auto"><li style="list-style-type:disc">閱讀距離</li></ul><ul id="3e34ce22-6f10-8010-8cda-d56c0484b4f0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字長度</li></ul><ul id="3e34ce22-6f10-8038-b3b5-f5cd4b92a68b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">版面功能</li></ul><ul id="3e34ce22-6f10-80db-b931-dc7e6aa84136" class="bulleted-list" dir="auto"><li style="list-style-type:disc">視覺層級</li></ul><hr id="3e34ce22-6f10-80ee-89f0-ccc889650b5f" dir="auto"/><h1 id="3e34ce22-6f10-8009-bed8-f3fcaf9bcdde" class="" dir="auto">五、字重如何建立資訊層級？</h1><p id="3e34ce22-6f10-80cf-a787-dc66fade594c" class="" dir="auto">例如一張海報可以使用：</p><pre id="3e34ce22-6f10-80e5-b41e-c6b100150a05" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">九分糖
+↓
+主標題
+
+六分糖
+↓
+副標題
+
+三分糖
+↓
+主要內文
+
+二分糖
+↓
+補充資訊</code></pre><p id="3e34ce22-6f10-8043-9f82-dcc0159ed2dd" class="" dir="auto">這樣即使文字使用相同的字體，也能透過<strong>粗細變化</strong>讓讀者知道：</p><blockquote id="3e34ce22-6f10-80f8-9d03-f66fae6f0bda" class="" dir="auto">哪一段最重要？<p id="3e34ce22-6f10-8018-9848-d4743db6de0d" class="" dir="auto">哪一段是補充資訊？</p><p id="3e34ce22-6f10-807c-a92e-e0dcd7df6cac" class="" dir="auto">哪一段需要優先閱讀？</p></blockquote><p id="3e34ce22-6f10-8077-bf32-f8e7ebb671b3" class="" dir="auto">因此可以把它理解為：</p><blockquote id="3e34ce22-6f10-80ed-b6f6-cda0214c5bda" class="" dir="auto"><strong>字重本身就是資訊階層的一種視覺語言。</strong></blockquote><hr id="3e34ce22-6f10-809a-854f-c596ce45a52d" dir="auto"/><h1 id="3e34ce22-6f10-80d1-b6ed-f31185715b66" class="" dir="auto">六、生活中可以用在哪裡？</h1><p id="3e34ce22-6f10-8083-9d8b-c775d6d5f38f" class="" dir="auto">金萱那提具有可愛、親切，同時又具有一定質感的特色，因此可以應用在許多視覺設計中。</p><h2 id="3e34ce22-6f10-80b4-b8b2-c5c381ab5914" class="" dir="auto">1. 飲料店與餐飲</h2><p id="3e34ce22-6f10-80d4-8a1d-d4443811069b" class="" dir="auto">例如：</p><ul id="3e34ce22-6f10-80ee-9f7b-e4564b99f08a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">飲料菜單</li></ul><ul id="3e34ce22-6f10-8056-bb1e-eb44f93a6fb6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">飲料名稱</li></ul><ul id="3e34ce22-6f10-80e9-8286-c2c99584856c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">店內海報</li></ul><ul id="3e34ce22-6f10-8051-952c-d46f7c7aaff4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">杯身設計</li></ul><ul id="3e34ce22-6f10-8007-b019-ceef407aadbb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">促銷活動</li></ul><p id="3e34ce22-6f10-8036-a69b-f8a9e64aef23" class="" dir="auto">它與飲料文化本身的關聯也非常強。</p><hr id="3e34ce22-6f10-8071-97c7-c630f85fcd99" dir="auto"/><h2 id="3e34ce22-6f10-8000-b59f-c9cc65ba4c13" class="" dir="auto">2. 食品與甜點包裝</h2><p id="3e34ce22-6f10-80e7-aaca-f3aaf3e5aedd" class="" dir="auto">例如：</p><ul id="3e34ce22-6f10-80a7-a115-f67f4810d46b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">食品包裝</li></ul><ul id="3e34ce22-6f10-805d-8f3f-d864fbd06370" class="bulleted-list" dir="auto"><li style="list-style-type:disc">甜點包裝</li></ul><ul id="3e34ce22-6f10-8046-bb0e-d4060b732b6b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">飲品包裝</li></ul><ul id="3e34ce22-6f10-80d0-8515-e3817975e4b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商品名稱</li></ul><ul id="3e34ce22-6f10-8052-9b33-c523c4b9bf83" class="bulleted-list" dir="auto"><li style="list-style-type:disc">口味介紹</li></ul><p id="3e34ce22-6f10-808f-887f-d9f0d47285cd" class="" dir="auto">圓潤的筆畫可以增加親切、可口的感覺。</p><hr id="3e34ce22-6f10-80d7-9780-c77169136287" dir="auto"/><h2 id="3e34ce22-6f10-8027-a622-d6ef9c3ab7af" class="" dir="auto">3. 社群媒體</h2><p id="3e34ce22-6f10-80cd-81bf-f60f0c0b7e84" class="" dir="auto">例如：</p><ul id="3e34ce22-6f10-805e-b8d9-ea01a921081f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Instagram 貼文</li></ul><ul id="3e34ce22-6f10-80b0-bcd6-eea01d220a1d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌社群圖片</li></ul><ul id="3e34ce22-6f10-801d-a6eb-cdf0267680e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動宣傳圖</li></ul><ul id="3e34ce22-6f10-8097-bb9f-e80f73837a8d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Banner</li></ul><ul id="3e34ce22-6f10-803e-9373-e3564bebd5cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">短影音封面</li></ul><p id="3e34ce22-6f10-802a-b5d9-cf60b126bee7" class="" dir="auto">不同糖度可以建立：</p><p id="3e34ce22-6f10-80fb-8946-ee985d3224c6" class="" dir="auto"><strong>主標題 → 副標題 → 內文</strong></p><p id="3e34ce22-6f10-806c-a80e-e7726724c8d2" class="" dir="auto">的層級。</p><hr id="3e34ce22-6f10-80b4-b57e-c4f6939dd921" dir="auto"/><h2 id="3e34ce22-6f10-8039-905a-ca876c4af740" class="" dir="auto">4. 海報與廣告</h2><p id="3e34ce22-6f10-805f-985d-fddbdb3b3572" class="" dir="auto">可以利用七～九分糖強調：</p><ul id="3e34ce22-6f10-8007-bdfc-ecc4b04e3bae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動名稱</li></ul><ul id="3e34ce22-6f10-8076-8993-e6d20266481a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主標題</li></ul><ul id="3e34ce22-6f10-8012-b6bd-fc905f053386" class="bulleted-list" dir="auto"><li style="list-style-type:disc">宣傳標語</li></ul><p id="3e34ce22-6f10-8088-b752-d8a718177fb1" class="" dir="auto">再使用二～四分糖呈現：</p><ul id="3e34ce22-6f10-80ab-ae3b-ec4aee042904" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動資訊</li></ul><ul id="3e34ce22-6f10-806a-b3e6-fda63e2e9877" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日期</li></ul><ul id="3e34ce22-6f10-8054-a61e-da13d5ae72f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">地點</li></ul><ul id="3e34ce22-6f10-8083-8320-c83984f162d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">說明文字</li></ul><hr id="3e34ce22-6f10-800e-ab5d-f4a8b0192657" dir="auto"/><h2 id="3e34ce22-6f10-805e-bf8a-fc293b51331e" class="" dir="auto">5. 教育與教材</h2><p id="3e34ce22-6f10-8079-abf0-cbd2f2645094" class="" dir="auto">金萱那提也可以應用於：</p><ul id="3e34ce22-6f10-8082-aa11-c1215f3a15b7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">兒童教材</li></ul><ul id="3e34ce22-6f10-8068-886a-e4fe2e383a60" class="bulleted-list" dir="auto"><li style="list-style-type:disc">學習單</li></ul><ul id="3e34ce22-6f10-806b-9a23-f143247967d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">教學簡報</li></ul><ul id="3e34ce22-6f10-803a-ac89-d9dfe49610ee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">教育活動視覺</li></ul><p id="3e34ce22-6f10-80d7-902f-c20bb297e2d1" class="" dir="auto">它的圓潤感可以降低文字的嚴肅感。</p><hr id="3e34ce22-6f10-808b-83ac-ecc2093697f2" dir="auto"/><h2 id="3e34ce22-6f10-801b-adaa-d6dcc3cf19a3" class="" dir="auto">6. 品牌與包裝</h2><p id="3e34ce22-6f10-80ce-b4db-ed0e959b2af1" class="" dir="auto">也可以使用於：</p><ul id="3e34ce22-6f10-8037-83e1-ee46c9e3ed1f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌識別</li></ul><ul id="3e34ce22-6f10-8052-a04a-e7b544d4c1f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商品包裝</li></ul><ul id="3e34ce22-6f10-80d8-a8d9-d1a81663e3bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">店面招牌</li></ul><ul id="3e34ce22-6f10-801b-a0f9-d8a9f36eae89" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標準字</li></ul><ul id="3e34ce22-6f10-80e3-9ee0-d113e613ac77" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文創商品</li></ul><p id="3e34ce22-6f10-80af-9c98-f8dde77bbf42" class="" dir="auto">不過若要直接作為商標等商業用途，仍需依照字體授權規範使用。</p><hr id="3e34ce22-6f10-80fd-bda5-e7ff67801014" dir="auto"/><h1 id="3e34ce22-6f10-8061-bed4-ef9171665efa" class="" dir="auto">七、金萱那提的實際使用案例</h1><h2 id="3e34ce22-6f10-80a7-8b10-da02adc62d16" class="" dir="auto">1. 駱師傅、鮮乳坊食品包裝</h2><p id="3e34ce22-6f10-8014-b2e6-c39a99874388" class="" dir="auto">這是金萱那提早期具有代表性的實際應用案例。</p><p id="3e34ce22-6f10-8049-96ca-c19011851c7d" class="" dir="auto">justfont 曾與資訊設計團隊 <strong>Re-lab</strong> 合作，替「駱師傅」與「鮮乳坊」進行產品包裝設計。</p><p id="3e34ce22-6f10-80ff-a3f9-dcbc050218e1" class="" dir="auto">其中使用：</p><blockquote id="3e34ce22-6f10-80e9-917d-edd9a199ddc4" class="" dir="auto"><strong>金萱那提九分糖作為標題</strong></blockquote><p id="3e34ce22-6f10-80e3-a07c-db3a9c8531b6" class="" dir="auto">這個案例可以觀察到：</p><pre id="3e34ce22-6f10-8062-a5d2-fab2b7eacdf5" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">九分糖
+↓
+粗、具有視覺重量
+↓
+適合放在包裝主要標題
+↓
+增加產品名稱的辨識度</code></pre><hr id="3e34ce22-6f10-80eb-bde3-c4cbe8fb0e92" dir="auto"/><h2 id="3e34ce22-6f10-80f3-b7eb-fb6c1df71ede" class="" dir="auto">2. ㄅㄆㄇ補充教材</h2><p id="3e34ce22-6f10-8023-9185-d3c40040b196" class="" dir="auto">金萱那提也曾應用於：</p><blockquote id="3e34ce22-6f10-801c-8739-dd621c3bbce0" class="" dir="auto"><strong>小學一年級ㄅㄆㄇ補充教材</strong></blockquote><p id="3e34ce22-6f10-8089-a4ba-c5df98445614" class="" dir="auto">這說明金萱那提並不只適合商業廣告，也可以應用於教育設計。</p><hr id="3e34ce22-6f10-8084-ba10-dddcccb23a3a" dir="auto"/><h2 id="3e34ce22-6f10-80fa-b664-ef6e411e50ce" class="" dir="auto">3. Re-lab 資訊設計</h2><p id="3e34ce22-6f10-800f-8399-f669c7d42a60" class="" dir="auto">金萱那提也被應用於資訊設計。</p><p id="3e34ce22-6f10-8032-a9e2-e1cab625b599" class="" dir="auto">資訊設計通常需要處理：</p><ul id="3e34ce22-6f10-8072-8856-d08e2288070f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大標題</li></ul><ul id="3e34ce22-6f10-8018-813b-d2205f800775" class="bulleted-list" dir="auto"><li style="list-style-type:disc">小標題</li></ul><ul id="3e34ce22-6f10-8012-b7c4-e0a03521cb62" class="bulleted-list" dir="auto"><li style="list-style-type:disc">說明文字</li></ul><ul id="3e34ce22-6f10-8074-99ac-cb7ac5a7271a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">補充資訊</li></ul><p id="3e34ce22-6f10-804d-8b63-fe3b4aa4b9e1" class="" dir="auto">而金萱那提不同糖度剛好可以建立這些資訊層級。</p><p id="3e34ce22-6f10-80de-97db-da3e62f85f6c" class="" dir="auto">因此它的價值不只是「好看」，也具有實際的資訊傳達功能。</p><hr id="3e34ce22-6f10-80fe-9c32-fbb3b8a7522d" dir="auto"/><h1 id="3e34ce22-6f10-801e-ac73-db92b668f80c" class="" dir="auto">八、為什麼可能受到台灣民眾喜愛？</h1><p id="3e34ce22-6f10-80e3-a29b-dd78813dc31e" class="" dir="auto">以下屬於根據設計特色所做的推測，而不是代表所有使用者的實際想法。</p><h2 id="3e34ce22-6f10-8092-912a-c26143233594" class="" dir="auto">1. 結合台灣熟悉的手搖飲文化</h2><p id="3e34ce22-6f10-80df-af90-d333afe3e613" class="" dir="auto">這可能是最有特色的原因。</p><p id="3e34ce22-6f10-8079-9b97-c308e5ef3784" class="" dir="auto">「金萱那提」：</p><blockquote id="3e34ce22-6f10-80c9-9836-c3928c2e457a" class="" dir="auto">金萱茶＋Latte</blockquote><p id="3e34ce22-6f10-809d-92f4-e449042baf0c" class="" dir="auto">而「一分糖～九分糖」又直接來自台灣人非常熟悉的飲料點單文化。</p><p id="3e34ce22-6f10-8052-bd60-e05ddda12254" class="" dir="auto">因此：</p><pre id="3e34ce22-6f10-80cd-961e-e8689eed091e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">台灣手搖飲文化
+↓
+糖度
+↓
+一分糖～九分糖
+↓
+字體字重</code></pre><p id="3e34ce22-6f10-80c0-8e89-c131168aa82b" class="" dir="auto">讓原本專業的字體概念變得非常生活化。</p><hr id="3e34ce22-6f10-80ac-9f40-d909dd4a10a0" dir="auto"/><h2 id="3e34ce22-6f10-80be-a47c-d25410ffd4b4" class="" dir="auto">2. 可愛但不會過度幼稚</h2><p id="3e34ce22-6f10-8020-b9b8-dc3e4cb9e9e4" class="" dir="auto">金萱那提融合：</p><p id="3e34ce22-6f10-80f6-bb69-dab7dd3f4724" class="" dir="auto"><strong>明體</strong></p><p id="3e34ce22-6f10-807c-ac41-cec5de5e05fe" class="" dir="auto">→ 優雅、文化感</p><p id="3e34ce22-6f10-80c2-a54c-e64dedddf602" class="" dir="auto">＋</p><p id="3e34ce22-6f10-80ed-9f5e-f56057f3dbbf" class="" dir="auto"><strong>圓體</strong></p><p id="3e34ce22-6f10-805f-bb52-dd4778e3f8c6" class="" dir="auto">→ 圓潤、可愛、親切</p><p id="3e34ce22-6f10-8098-b59e-d0c0f9b815b7" class="" dir="auto">因此形成：</p><blockquote id="3e34ce22-6f10-8026-8fda-deb1ebc3cbda" class="" dir="auto"><strong>可愛＋質感</strong></blockquote><p id="3e34ce22-6f10-80a7-9d97-f1ab14af6953" class="" dir="auto">而不是單純的「兒童風」。</p><p id="3e34ce22-6f10-80b9-aa4b-e350086b2600" class="" dir="auto">這可能讓它可以同時吸引喜歡可愛風格與重視設計質感的人。</p><hr id="3e34ce22-6f10-806c-b5f7-c754cb0c942d" dir="auto"/><h2 id="3e34ce22-6f10-80d4-a30a-eef15e488bf7" class="" dir="auto">3. 「很台灣」的文化聯想</h2><p id="3e34ce22-6f10-80bc-bfdc-cf30e21aa7db" class="" dir="auto">金萱那提很特別的一點，是它沒有只從西方字體分類出發，而是把：</p><ul id="3e34ce22-6f10-805d-9f8e-c575cb4bf0f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶</li></ul><ul id="3e34ce22-6f10-809b-a922-e88c5bd2a59b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">牛奶</li></ul><ul id="3e34ce22-6f10-8064-8e63-cbd8b96fcd0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">糖度</li></ul><ul id="3e34ce22-6f10-808c-bbd3-e2dbb2aed5d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">飲料</li></ul><ul id="3e34ce22-6f10-8075-85b8-f6862ec44429" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手搖飲文化</li></ul><p id="3e34ce22-6f10-806d-9c6b-ea41196496a8" class="" dir="auto">轉換成字體設計概念。</p><p id="3e34ce22-6f10-8054-8a4b-ce8b9e62af58" class="" dir="auto">因此可以說：</p><blockquote id="3e34ce22-6f10-80a6-8b41-dc3d67e4f31f" class="" dir="auto"><strong>它將台灣日常生活文化轉化成視覺設計語言。</strong></blockquote><hr id="3e34ce22-6f10-8090-8b79-ee7a8bc450a9" dir="auto"/><h2 id="3e34ce22-6f10-80c8-8794-c24739ce61a7" class="" dir="auto">4. 名稱本身容易記憶</h2><p id="3e34ce22-6f10-80ab-b718-e777c49a84c5" class="" dir="auto">相比：</p><blockquote id="3e34ce22-6f10-8097-917b-df3b7f125e2b" class="" dir="auto">UltraLight、Regular、Bold、Heavy</blockquote><p id="3e34ce22-6f10-80f4-8c15-e305fdc8bf0b" class="" dir="auto">「一分糖、三分糖、半糖、九分糖」更加生活化。</p><p id="3e34ce22-6f10-8083-ad3b-c35d2ff59133" class="" dir="auto">看到「九分糖」時，也很容易產生好奇：</p><blockquote id="3e34ce22-6f10-8014-a3be-fb91c9ab71f8" class="" dir="auto">為什麼字體有糖度？</blockquote><p id="3e34ce22-6f10-80de-9944-fbfc56f84bb5" class="" dir="auto">這讓字體本身就具備了話題性與記憶點。</p><hr id="3e34ce22-6f10-8074-8e70-d82a096a29e2" dir="auto"/><h2 id="3e34ce22-6f10-80fa-b5b1-dc6eb892dbea" class="" dir="auto">5. 有完整而有趣的設計故事</h2><p id="3e34ce22-6f10-80cd-8794-c095c48b52df" class="" dir="auto">它不是單純：</p><blockquote id="3e34ce22-6f10-8088-8494-e3287766b1e5" class="" dir="auto">「這是一款可愛的中文字體。」</blockquote><p id="3e34ce22-6f10-8025-b25f-fbd3925aa046" class="" dir="auto">而是具有一套完整的概念：</p><pre id="3e34ce22-6f10-80e9-9911-fe8be85270c2" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">茶
+↓
+奶
+↓
+糖度
+↓
+字重
+↓
+視覺重量
+↓
+資訊層級</code></pre><p id="3e34ce22-6f10-802c-b52e-f06300837525" class="" dir="auto">因此使用者不只可以「看見」字體，也可以理解它背後的設計邏輯。</p><hr id="3e34ce22-6f10-8025-a076-fe9640fb970b" dir="auto"/><h2 id="3e34ce22-6f10-808c-816f-f83a1625b1ee" class="" dir="auto">6. 好玩，同時具有實用性</h2><p id="3e34ce22-6f10-80ff-bef9-e8fb55d9febd" class="" dir="auto">一分糖到九分糖讓使用者可以自由搭配。</p><p id="3e34ce22-6f10-80b5-a1be-c2e5f908497e" class="" dir="auto">例如：</p><pre id="3e34ce22-6f10-8025-8f56-e59810ee7160" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">九分糖 → 主標題
+六分糖 → 副標題
+三分糖 → 內文
+二分糖 → 補充資訊</code></pre><p id="3e34ce22-6f10-8046-aa4e-e3a2e6c8a00b" class="" dir="auto">因此它不是只有「有趣的命名」，而是一整套可以真正拿來工作的字體家族。</p><hr id="3e34ce22-6f10-803f-b5ad-c45a2264c715" dir="auto"/><h1 id="3e34ce22-6f10-8073-b216-f274a89a1d75" class="" dir="auto">九、金萱那提最值得學習的設計思維</h1><p id="3e34ce22-6f10-80b8-9c41-fc85d1a38cac" class="" dir="auto">如果從「視覺設計學習」的角度來看，金萱那提最值得研究的其實不只是它的外觀。</p><h3 id="3e34ce22-6f10-80ab-9722-f86128a06ade" class="" dir="auto">① 將文化轉化為設計</h3><pre id="3e34ce22-6f10-803f-845d-daba32becc30" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">台灣手搖飲
+↓
+糖度
+↓
+字重</code></pre><p id="3e34ce22-6f10-80fe-8c82-e0c96ff11d5b" class="" dir="auto">把生活文化變成視覺語言。</p><hr id="3e34ce22-6f10-8023-adff-c5cf983a2652" dir="auto"/><h3 id="3e34ce22-6f10-80c9-b203-e8d8948cbd68" class="" dir="auto">② 將專業概念生活化</h3><pre id="3e34ce22-6f10-80f8-93d2-d72eb3456822" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">UltraLight
+Light
+Regular
+Bold
+Heavy
+
+        ↓
+
+一分糖
+二分糖
+四分糖
+七分糖
+九分糖</code></pre><p id="3e34ce22-6f10-804e-9086-c0c344c08826" class="" dir="auto">讓一般人更容易理解字重。</p><hr id="3e34ce22-6f10-8041-bda8-fbcd91ab5902" dir="auto"/><h3 id="3e34ce22-6f10-80ce-b51b-f31db5169352" class="" dir="auto">③ 讓「字體本身」具有故事</h3><p id="3e34ce22-6f10-8015-b726-ffaec6f3406c" class="" dir="auto">它的：</p><ul id="3e34ce22-6f10-80fb-9040-c79172862282" class="bulleted-list" dir="auto"><li style="list-style-type:disc">名稱</li></ul><ul id="3e34ce22-6f10-809e-9237-c5569aba53bb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字形</li></ul><ul id="3e34ce22-6f10-80d4-b5b7-c40fc1cac610" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字重</li></ul><ul id="3e34ce22-6f10-80a9-830a-c5044cf0256a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用方式</li></ul><ul id="3e34ce22-6f10-8077-908b-d9cbe56fe25a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">飲料比喻</li></ul><p id="3e34ce22-6f10-805e-8f9f-f52d1745a495" class="" dir="auto">全部圍繞著同一個核心概念。</p><p id="3e34ce22-6f10-806f-89fd-ddee1de659e9" class="" dir="auto">因此形成完整的<strong>設計敘事</strong>。</p><hr id="3e34ce22-6f10-80b8-8005-cb6b175541b6" dir="auto"/><h3 id="3e34ce22-6f10-8032-9740-e44f735378c2" class="" dir="auto">④ 字體不只是文字，而是視覺情緒</h3><p id="3e34ce22-6f10-8017-aa50-cf3cb7d9691a" class="" dir="auto">同樣一句話，如果換成不同字體，可能產生：</p><pre id="3e34ce22-6f10-80d1-86de-d0185fc6c9b3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">黑體 → 俐落、現代
+明體 → 優雅、正式
+圓體 → 親切、可愛
+金萱那提 → 親切、可愛＋質感</code></pre><p id="3e34ce22-6f10-80f5-86c0-c12d7abcacc2" class="" dir="auto">因此字體和色彩一樣，都能影響觀者對設計的第一印象。</p><hr id="3e34ce22-6f10-8074-8d5f-c7c975780bbb" dir="auto"/><h1 id="3e34ce22-6f10-80a1-afbd-e48d63c8d273" class="" dir="auto">十、重點總結</h1><p id="3e34ce22-6f10-801d-aeeb-c3260a249d8e" class="" dir="auto">金萱那提值得研究的地方，可以濃縮成以下六點：</p><ol type="1" id="3e34ce22-6f10-804a-b179-dcc50bac2238" class="numbered-list" start="1" dir="auto"><li><strong>明體＋圓體</strong>：融合兩種字體特色，創造新的字形風格。</li></ol><ol type="1" id="3e34ce22-6f10-8058-963f-ebc67571473a" class="numbered-list" start="2" dir="auto"><li><strong>台灣文化</strong>：將茶飲、拿鐵、糖度等生活文化融入字體設計。</li></ol><ol type="1" id="3e34ce22-6f10-8038-bf77-c84cee207811" class="numbered-list" start="3" dir="auto"><li><strong>一分糖～九分糖</strong>：把專業的字重概念轉化為容易理解的生活語言。</li></ol><ol type="1" id="3e34ce22-6f10-80ed-9526-feebb31e5e67" class="numbered-list" start="4" dir="auto"><li><strong>資訊層級</strong>：不同字重可以分別應用於標題、副標與內文。</li></ol><ol type="1" id="3e34ce22-6f10-8057-9ed9-e7db2d2b6eed" class="numbered-list" start="5" dir="auto"><li><strong>實際應用</strong>：食品包裝、教材、資訊設計、品牌與周邊等。</li></ol><ol type="1" id="3e34ce22-6f10-8086-b1ca-effea5a466a5" class="numbered-list" start="6" dir="auto"><li><strong>設計故事</strong>：名稱、字形、字重與文化概念彼此呼應，形成完整的設計系統。</li></ol><h3 id="3e34ce22-6f10-8051-be6b-f6852b961c70" class="" dir="auto">一句話總結</h3><blockquote id="3e34ce22-6f10-8089-b44e-d9f7a664d94d" class="" dir="auto"><strong>金萱那提將「字體設計」與「台灣飲料文化」結合，把原本專業的字重概念轉化為「糖度」，不僅創造出可愛又具有質感的字體風格，也讓字體本身成為一種容易理解、容易記憶的文化與視覺設計。</strong></blockquote><hr id="3e34ce22-6f10-801d-b0c7-ccb019f12a4f" dir="auto"/><h1 id="3e34ce22-6f10-80cb-868b-f8343c883c2a" class="" dir="auto">生成圖卡</h1><p id="3e34ce22-6f10-80b1-8a17-de73ff7e895d" class="" dir="auto">
+</p><div id="3e34ce22-6f10-8091-aef4-d9cefd75171c" class="column-list" data-notion-column-list="" dir="auto"><div id="3e34ce22-6f10-80c7-a72f-e8b87afc7431" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3e34ce22-6f10-8018-a62c-fd4a4860989b" class="image" data-notion-image="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8822%E6%97%A5_%E4%B8%8B%E5%8D%8810_26_30.png" dir="ltr"><a href="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8822%E6%97%A5_%E4%B8%8B%E5%8D%8810_26_30.png"><img style="width:288px" src="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8822%E6%97%A5_%E4%B8%8B%E5%8D%8810_26_30.png"/></a><figcaption>配色</figcaption></figure></div><div id="3e34ce22-6f10-8018-9efe-ec7c43903340" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3e34ce22-6f10-800f-8114-e0c1ed07f79e" class="image" data-notion-image="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8823%E6%97%A5_%E4%B8%8A%E5%8D%8812_22_10.png" dir="ltr"><a href="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8823%E6%97%A5_%E4%B8%8A%E5%8D%8812_22_10.png"><img style="width:321px" src="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8823%E6%97%A5_%E4%B8%8A%E5%8D%8812_22_10.png"/></a><figcaption>字體</figcaption></figure></div></div><p id="3e34ce22-6f10-8030-9ee7-f547506fe9d6" class="" dir="auto">
+</p><hr id="3e34ce22-6f10-8072-97b1-f70906f451b0" dir="auto"/><h1 id="3e34ce22-6f10-809c-a0ca-d4ba384f4f91" class="" dir="auto">與AI討論的原始連結</h1><p id="3e34ce22-6f10-809f-93e0-d8694d3901be" class="" dir="auto"><a href="https://chatgpt.com/share/6ab29137-2614-83ee-a967-ed2020a57344">https://chatgpt.com/share/6ab29137-2614-83ee-a967-ed2020a57344</a></p><p id="3e34ce22-6f10-8094-b5a1-ef3433be551c" class="" dir="auto"><a href="https://chatgpt.com/share/6ab80079-5d80-83ee-8c3f-b3863bdf6048">https://chatgpt.com/share/6ab80079-5d80-83ee-8c3f-b3863bdf6048</a></p><hr id="3e54ce22-6f10-80b5-9d18-ff6cba799802" dir="auto"/><h1 id="3e54ce22-6f10-807e-9137-d808daf82b58" class="" dir="auto">生成字體</h1><figure id="3e74ce22-6f10-80a8-b921-f921510a68d1" class="image" style="text-align:left" data-notion-image="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8803_32_35.png" dir="ltr"><a href="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8803_32_35.png"><img style="width:528px" src="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8826%E6%97%A5_%E4%B8%8B%E5%8D%8803_32_35.png"/></a></figure><hr id="3e34ce22-6f10-80ba-aa06-f4bf8f224723" dir="auto"/><h1 id="3e34ce22-6f10-805b-bb37-c31f462a742e" class="" dir="auto">心得</h1><p id="3e34ce22-6f10-80be-bedc-e201352a60e5" class="" dir="auto">這次與 AI 共同討論配色與字體，讓我發現我們平常在使用的這些看似簡單的字體，其實背後有許多複雜且充滿巧思的設計。透過與AI的問答與討論，我會探討到原本完全沒有預想到的概念與視覺功能，也因此開始進一步去思考並查詢網站資料，再將官網上的訊息與AI進行更深入的探討，這讓原本對色彩和字體都不是很了解的我，能快速地學習並理解其中概念。</p><p id="3e34ce22-6f10-8094-9274-f43e64343553" class="" dir="auto">在討論配色時，因為我很常在生活中聽到莫蘭迪色系，也發現許多品牌會特別強調產品採用莫蘭迪色，以此去吸引大眾。而我自己是覺得莫蘭迪色系看起來很舒服、比較典雅，所以會想更深入了解為甚麼這種配色會帶來這樣的感覺。經過討論後，我發現原來是因為莫蘭迪色系主要具「低彩度、灰調、低對比」特徵，所以會讓人感覺比較柔和，也因此常被用於室內設計中，讓我們待在房間或是店面比較沒有壓迫感，這也讓我注意到配色其實與日常生活有很密切的關係。</p><p id="3e34ce22-6f10-80b8-939a-e084cf3f75f3" class="" dir="auto">而在討論字體時，我看到「金萱那堤」這款字體，覺得它的名字很特別，但一開始卻無法將名稱與實際看到的字體產生連結，因此想要去理解背後的設計理念。後來發現，這款字體其實是將字體與「飲料」做結合，這是讓我沒有想到的設計方式。透過「茶飲」來比喻不同字體的特色，例如將「明體」對應到功夫茶、「黑體」對應到紅茶和「圓體」對應到牛奶，讓我覺得非常有趣、有創意。這也讓我意識到「金萱那堤」這款字體，不只是設計一種好看的字體，而是將「字體設計」與「台灣飲料文化」結合，增加了整體設計的獨特性與記憶點。</p><p id="3e34ce22-6f10-80a5-8f8c-cde1fa594863" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
