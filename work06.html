@@ -1,0 +1,816 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>2026 臺北設計獎作品分析與 AI 視覺設計學習</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="40f4ce22-6f10-8087-8e6b-efcd77c6e57f" class="page sans"><header><h1 class="page-title" dir="auto">2026 臺北設計獎作品分析與 AI 視覺設計學習</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><hr id="40f4ce22-6f10-80e2-96b3-d351145333d3" dir="auto"/><h1 id="40f4ce22-6f10-8056-8aa2-c83961d68f4c" class="" dir="auto">一、2026 臺北設計獎視覺傳達設計類得獎作品</h1><h2 id="40f4ce22-6f10-807b-93c5-f4de73328711" class="" dir="auto">1. 最初的研究方向</h2><p id="40f4ce22-6f10-80bc-b627-ea0859821ef4" class="" dir="auto">最初希望了解 2026 臺北設計獎視覺傳達設計類的得獎作品，透過觀察得獎作品，認識不同設計師的創作理念、視覺表現及設計特色。</p><p id="40f4ce22-6f10-80eb-b62c-fb45e7f5d2fa" class="" dir="auto">討論中首先提及的作品為：</p><h3 id="40f4ce22-6f10-80a4-99cb-ddf52fc55332" class="" dir="auto">金獎：《Journal of the Japan Society of Mechanical Engineers 2024》</h3><ul id="40f4ce22-6f10-8051-98a1-dc0f0263e599" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設計團隊：日本 SKG co., ltd.</li></ul><ul id="40f4ce22-6f10-8096-bc59-cdbef2df9491" class="bulleted-list" dir="auto"><li style="list-style-type:disc">類別：視覺傳達設計類金獎。</li></ul><ul id="40f4ce22-6f10-8023-8c76-c496e2841146" class="bulleted-list" dir="auto"><li style="list-style-type:disc">研究方向：觀察設計如何透過視覺形式傳達專業資訊，以及設計與內容之間的關係。</li></ul><p id="40f4ce22-6f10-8011-8de6-eef56888b050" class="" dir="auto">後續進一步將研究焦點轉向另一件優選作品《Dürer555 / The Apocalypse》，因為這件作品以古典藝術為創作基礎，將歷史藝術重新轉化為當代平面設計，具有值得深入研究的視覺設計特色。</p><h1 id="40f4ce22-6f10-8095-a4bc-f74046852779" class="" dir="auto">二、優選作品：《Dürer555 / The Apocalypse》</h1><h2 id="40f4ce22-6f10-800a-87da-e2159dd0d909" class="" dir="auto">1. 作品基本資料</h2><ul id="40f4ce22-6f10-8008-8621-e9097a840586" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品名稱：Dürer555 / The Apocalypse</li></ul><ul id="40f4ce22-6f10-8080-a8fa-c6fc386a567f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設計者：Sandy Karman</li></ul><ul id="40f4ce22-6f10-800f-a7cf-f206501436d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設計者國籍：印尼</li></ul><ul id="40f4ce22-6f10-8060-849a-e94d088717e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">得獎項目：2026 臺北設計獎視覺傳達設計類優選</li></ul><ul id="40f4ce22-6f10-803e-9e8b-e0b68d1d00f9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">官方作品介紹：<a href="https://taipeidaward.taipei/Post/182871">https://taipeidaward.taipei/Post/182871</a></li></ul><p id="40f4ce22-6f10-8085-a5de-d7ed626cdaae" class="" dir="auto">作品以德國文藝復興時期藝術家 Albrecht Dürer（杜勒）的《啟示錄》木刻版畫系列為創作基礎，結合現代海報設計重新詮釋古典藝術。</p><p id="40f4ce22-6f10-80ba-8373-cdb6386cf2b6" class="" dir="auto">「Dürer555」與杜勒的 555 週年紀念有關，透過當代視覺設計重新呈現這位藝術家的經典作品。</p><h2 id="40f4ce22-6f10-80e1-873e-e39a732374e5" class="" dir="auto">2. 原始作品的歷史背景</h2><h3 id="40f4ce22-6f10-806b-8143-ea54dd08e46c" class="" dir="auto">（1）Albrecht Dürer（杜勒）</h3><p id="40f4ce22-6f10-80cc-b40e-fedc5c813e36" class="" dir="auto">杜勒是德國文藝復興時期的重要藝術家，擅長版畫、繪畫及木刻技術。</p><p id="40f4ce22-6f10-8098-a721-ecc5fad4ae57" class="" dir="auto">其作品以精細的線條、豐富的細節及精湛的版畫技術著稱，對歐洲藝術發展具有重要影響。</p><h3 id="40f4ce22-6f10-80e1-a8a6-d2e2362364f0" class="" dir="auto">（2）《啟示錄》（The Apocalypse）</h3><ul id="40f4ce22-6f10-8051-970a-cbb64d53cb35" class="bulleted-list" dir="auto"><li style="list-style-type:disc">創作年代：約 1496～1498 年。</li></ul><ul id="40f4ce22-6f10-80f7-86f2-fc16935aaa41" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品形式：木刻版畫。</li></ul><ul id="40f4ce22-6f10-8087-ad4c-e05f4bbd79b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品內容：以《聖經》中的《啟示錄》為主題。</li></ul><ul id="40f4ce22-6f10-800d-a779-d6d47918a8ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">系列規模：包含 15 幅木刻版畫及封面。</li></ul><p id="40f4ce22-6f10-801b-a932-f2f6b5c3fef1" class="" dir="auto">作品描繪末日景象、天使、災難及善惡之間的衝突，其中較著名的內容包括「四騎士」。</p><h3 id="40f4ce22-6f10-8080-97e7-fa99f1d526b9" class="" dir="auto">（3）四騎士</h3><p id="40f4ce22-6f10-80e6-8267-ea96af7678cf" class="" dir="auto">《啟示錄》中的四騎士分別象徵不同的災難與力量：</p><table id="40f4ce22-6f10-8086-a4d1-f314c7bf97ae" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40f4ce22-6f10-808b-b448-eb850d2002f4" dir="ltr"><th id="q=bD" class="simple-table-header-color simple-table-header">四騎士</th><th id="@tIL" class="simple-table-header-color simple-table-header">象徵意義</th></tr></thead><tbody><tr id="40f4ce22-6f10-80d2-941e-c58fcd2d57f7" dir="ltr"><td id="q=bD" class="">第一騎士</td><td id="@tIL" class="">征服</td></tr><tr id="40f4ce22-6f10-804f-9fad-f0b600853bec" dir="ltr"><td id="q=bD" class="">第二騎士</td><td id="@tIL" class="">戰爭</td></tr><tr id="40f4ce22-6f10-80fe-9ee7-da3a7d2d3be2" dir="ltr"><td id="q=bD" class="">第三騎士</td><td id="@tIL" class="">饑荒</td></tr><tr id="40f4ce22-6f10-802c-8caa-c3ac757ebe05" dir="ltr"><td id="q=bD" class="">第四騎士</td><td id="@tIL" class="">死亡</td></tr></tbody></table><p id="40f4ce22-6f10-8029-a841-f6f1e0c5a382" class="" dir="auto">這些圖像具有強烈的象徵性與戲劇張力，也成為後續現代設計重新詮釋的重要素材。</p><h2 id="40f4ce22-6f10-80ce-97a0-d33501d180a4" class="" dir="auto">3. 古典木刻與現代設計的結合</h2><p id="40f4ce22-6f10-8006-8dbb-fb3849f5affc" class="" dir="auto">這件作品並非單純複製杜勒原本的木刻版畫，而是保留原作的人物、線條及部分圖像特色，再透過現代平面設計重新組合。</p><p id="40f4ce22-6f10-8035-a7d1-cc4fb419003b" class="" dir="auto">官方作品介紹提及，設計師將杜勒原本的雲朵轉化為末日爆炸的意象（Dürer&#x27;s clouds are inverted into apocalyptic explosions）。</p><p id="40f4ce22-6f10-800b-bac5-d9bf1d034950" class="" dir="auto">這種轉化讓原本的古典圖像產生新的意義，也使作品與末日主題更加緊密地連結。</p><h3 id="40f4ce22-6f10-80e6-bc3d-e5fd49a953e0" class="" dir="auto">主要設計特色</h3><ul id="40f4ce22-6f10-80ae-b41d-daefcdd56ae0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留原始木刻版畫的人物與線條。</li></ul><ul id="40f4ce22-6f10-80e5-b2bd-f00f58fa48df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將原本的雲朵重新轉化為爆炸意象。</li></ul><ul id="40f4ce22-6f10-8075-9bea-f8791a86e8cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過文字、圖像及色彩重新組合。</li></ul><ul id="40f4ce22-6f10-80dd-8f72-ff16721c9bfa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將古典藝術的歷史元素帶入現代海報設計。</li></ul><ul id="40f4ce22-6f10-80a6-9553-d5f625ef7a99" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓原本具有歷史距離的經典作品，以當代視覺形式重新呈現。</li></ul><h1 id="40f4ce22-6f10-8076-9528-c462a729324a" class="" dir="auto">三、設計者 Sandy Karman</h1><h2 id="40f4ce22-6f10-8060-90de-c907e52d6577" class="" dir="auto">1. 設計者介紹</h2><p id="40f4ce22-6f10-80fe-b29a-f4b6fb712d98" class="" dir="auto">Sandy Karman 是來自印尼的平面設計師，作品與視覺傳達、海報設計等領域有關。</p><p id="40f4ce22-6f10-808d-83f5-ffbcc33da626" class="" dir="auto">在研究這件作品時，除了觀察其視覺表現，也可以進一步思考設計師如何從歷史藝術中尋找創作靈感，並將原有圖像轉化為新的視覺語言。</p><h2 id="40f4ce22-6f10-807b-802e-d5985b70a6ee" class="" dir="auto">2. 設計者與作品的關係</h2><p id="40f4ce22-6f10-80fa-889e-f3cc1fd97f09" class="" dir="auto">《Dürer555 / The Apocalypse》值得研究的地方，在於設計師並不是直接模仿杜勒的木刻風格，而是以原作作為創作素材，再透過圖像轉化、字體、配色及排版，建立新的視覺呈現方式。</p><p id="40f4ce22-6f10-807d-9fe9-f5f810616e9e" class="" dir="auto">因此，研究重點不只是認識設計師的個人風格，更重要的是理解其如何運用既有藝術素材發展新的設計概念。</p><h1 id="40f4ce22-6f10-80c7-9f3e-de9d0f88d4dd" class="" dir="auto">四、《Dürer555 / The Apocalypse》的視覺設計分析</h1><h2 id="40f4ce22-6f10-803b-a692-d818ce866510" class="" dir="auto">1. 圖像設計</h2><h3 id="40f4ce22-6f10-8028-80e0-ca5c82c266ca" class="" dir="auto">設計特色</h3><p id="40f4ce22-6f10-8078-85df-e2f4352fe668" class="" dir="auto">作品保留杜勒木刻版畫中的人物及線條特色，並將原本的雲朵轉化為末日爆炸的意象。</p><h3 id="40f4ce22-6f10-80ea-93e6-cceb1e797bd7" class="" dir="auto">視覺效果</h3><ul id="40f4ce22-6f10-802f-bd11-e5ff091abe82" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留古典版畫的歷史質感。</li></ul><ul id="40f4ce22-6f10-8082-9ce0-c0e34bd754e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過圖像轉化賦予原作新的意義。</li></ul><ul id="40f4ce22-6f10-808b-942f-c8b1089193fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓圖像本身成為傳達創作概念的重要元素。</li></ul><ul id="40f4ce22-6f10-80ec-98fd-e82bd028a3cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">古典圖像與現代設計形成對比。</li></ul><h3 id="40f4ce22-6f10-80be-9914-e0b5abd2b665" class="" dir="auto">值得學習的地方</h3><p id="40f4ce22-6f10-80ce-9390-f4d32427d585" class="" dir="auto">不只是複製既有圖像，而是思考如何改變原本圖像的形狀、意義及組合方式，讓素材產生新的視覺敘事。</p><h2 id="40f4ce22-6f10-8037-89d8-f422b6162733" class="" dir="auto">2. 字體設計</h2><p id="40f4ce22-6f10-8079-a627-dd1f8fda78c6" class="" dir="auto">作品運用襯線體及非襯線體建立不同的文字層級。</p><table id="40f4ce22-6f10-802a-b1bc-e060bbdec274" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40f4ce22-6f10-80b1-a586-fe11c4aef313" dir="ltr"><th id="blNU" class="simple-table-header-color simple-table-header">字體類型</th><th id="TF~v" class="simple-table-header-color simple-table-header">使用方式</th><th id="}&lt;i=" class="simple-table-header-color simple-table-header">視覺功能</th></tr></thead><tbody><tr id="40f4ce22-6f10-806f-b1d3-ca069927f861" dir="ltr"><td id="blNU" class="">襯線體</td><td id="TF~v" class="">主要標題</td><td id="}&lt;i=" class="">吸引注意、增加裝飾性及古典氣質</td></tr><tr id="40f4ce22-6f10-80be-bc69-d52aa15f30cb" dir="ltr"><td id="blNU" class="">非襯線體</td><td id="TF~v" class="">細節資訊</td><td id="}&lt;i=" class="">簡潔易讀、降低干擾</td></tr><tr id="40f4ce22-6f10-8006-af8e-f30540eeccfc" dir="ltr"><td id="blNU" class="">大型文字</td><td id="TF~v" class="">主要標題</td><td id="}&lt;i=" class="">建立視覺焦點</td></tr><tr id="40f4ce22-6f10-80a2-8eb8-cf9d865c26f8" dir="ltr"><td id="blNU" class="">小型文字</td><td id="TF~v" class="">輔助資訊</td><td id="}&lt;i=" class="">呈現作品細節與相關資訊</td></tr></tbody></table><h3 id="40f4ce22-6f10-8060-952d-c87e9630ae9f" class="" dir="auto">字體與創作概念的關係</h3><p id="40f4ce22-6f10-80f4-bb0d-efcbca12e39a" class="" dir="auto">襯線體具有較強的古典藝術氣質，與杜勒的歷史背景相互呼應；非襯線體則帶有較現代、簡潔的視覺特色。</p><p id="40f4ce22-6f10-80de-b0ed-ea074ca41b5d" class="" dir="auto">兩種字體的搭配，讓作品同時呈現古典與現代的風格。</p><p id="40f4ce22-6f10-80dc-b9ed-fc78ae74e32e" class="" dir="auto">此外，文字不只是傳遞資訊，也成為畫面中的構圖元素，透過放大、重疊、交錯及旋轉等方式增加視覺變化。</p><h2 id="40f4ce22-6f10-8007-92c9-d4c24ca9f89b" class="" dir="auto">3. 配色設計</h2><p id="40f4ce22-6f10-8055-a2ec-df83c93468d3" class="" dir="auto">作品透過兩張海報使用不同的色彩組合，營造不同的視覺氛圍。</p><table id="40f4ce22-6f10-803c-995e-e8818a8e73b0" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40f4ce22-6f10-807e-83a5-d7f5f80b5264" dir="ltr"><th id="Jbpg" class="simple-table-header-color simple-table-header">配色方向</th><th id="~@wu" class="simple-table-header-color simple-table-header">主要色彩</th><th id=";VK_" class="simple-table-header-color simple-table-header">視覺感受</th></tr></thead><tbody><tr id="40f4ce22-6f10-80bd-af8e-dc9c47fccd97" dir="ltr"><td id="Jbpg" class="">第一張海報</td><td id="~@wu" class="">金棕色、米黃色、黑白灰</td><td id=";VK_" class="">復古、古典、沉穩</td></tr><tr id="40f4ce22-6f10-8048-95f0-f9aed7f313a8" dir="ltr"><td id="Jbpg" class="">第二張海報</td><td id="~@wu" class="">粉紅色、淺藍色、黑白灰</td><td id=";VK_" class="">現代、活潑、實驗性</td></tr></tbody></table><h3 id="40f4ce22-6f10-80ff-a2c6-ef2f7e0b2700" class="" dir="auto">配色特色</h3><ul id="40f4ce22-6f10-8051-aaa7-d0d396459e48" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黑白灰呼應原始木刻版畫的線條與質感。</li></ul><ul id="40f4ce22-6f10-80d9-bd48-f1f751680cd0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">金棕色及米黃色營造復古、古典的氛圍。</li></ul><ul id="40f4ce22-6f10-80fb-bc33-cefdcf3267df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">粉紅色及淺藍色增加現代感與活潑感。</li></ul><ul id="40f4ce22-6f10-80c7-b0d7-d6d4a2a5bbe2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過不同配色，讓同一系列作品產生不同的視覺表情。</li></ul><h3 id="40f4ce22-6f10-8016-a7d1-d02efedbb319" class="" dir="auto">值得學習的地方</h3><p id="40f4ce22-6f10-8033-af8e-d683bccb09ce" class="" dir="auto">同一個設計概念，可以透過不同配色呈現不同風格，不一定要改變整體圖像與構圖，就能產生不同的視覺感受。</p><h2 id="40f4ce22-6f10-8065-8f01-d758bb944a55" class="" dir="auto">4. 排版設計</h2><h3 id="40f4ce22-6f10-80c4-9cf3-ddc466b2b2c3" class="" dir="auto">主要特色</h3><ul id="40f4ce22-6f10-807b-b04d-d138ca493a39" class="bulleted-list" dir="auto"><li style="list-style-type:disc">非對稱構圖。</li></ul><ul id="40f4ce22-6f10-804c-b55c-e768b0bb85cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字與圖像重疊交錯。</li></ul><ul id="40f4ce22-6f10-80dc-bb43-d1c97c598814" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同大小的字體形成視覺層級。</li></ul><ul id="40f4ce22-6f10-80f1-873c-c122eb2528e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主要標題放大，建立視覺焦點。</li></ul><ul id="40f4ce22-6f10-8086-81b6-f8a1a8d5c988" class="bulleted-list" dir="auto"><li style="list-style-type:disc">多種元素交錯排列，形成較高的資訊密度。</li></ul><ul id="40f4ce22-6f10-8007-b605-dda7cc77c00b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">利用文字方向、位置及比例增加動態感。</li></ul><h3 id="40f4ce22-6f10-8048-ba3b-fde135e9c334" class="" dir="auto">視覺效果</h3><p id="40f4ce22-6f10-80cd-b50d-f59b571d5777" class="" dir="auto">繁複的排版與末日主題相互呼應，增加畫面的緊張感及視覺張力。</p><p id="40f4ce22-6f10-802c-acff-cad26a61e999" class="" dir="auto">文字與圖像不是各自獨立存在，而是共同構成完整的視覺敘事。</p><h1 id="40f4ce22-6f10-80ce-b392-cdccaea0c2ca" class="" dir="auto">五、2026 臺北設計獎評審標準與得獎原因分析</h1><h2 id="40f4ce22-6f10-80f5-9277-c03b0fd1a8ab" class="" dir="auto">1. 評審標準</h2><p id="40f4ce22-6f10-8037-b6ba-c24775c4f907" class="" dir="auto">依照提供的官方評審標準，工業設計類、視覺傳達設計類及公共空間設計類著重應用性、可量產及市場性，其次為創意性、技術性及藝術性。</p><table id="40f4ce22-6f10-807f-a903-f3bcac17706c" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40f4ce22-6f10-800b-b181-f69ed9931136" dir="ltr"><th id="X[RJ" class="simple-table-header-color simple-table-header">評選項目</th><th id="^Kqp" class="simple-table-header-color simple-table-header">比重</th><th id="OqWO" class="simple-table-header-color simple-table-header">評選重點</th></tr></thead><tbody><tr id="40f4ce22-6f10-80a7-8e92-daf7240e2d97" dir="ltr"><td id="X[RJ" class="">應用性</td><td id="^Kqp" class="">40%</td><td id="OqWO" class="">可量產、市場性、應用價值</td></tr><tr id="40f4ce22-6f10-8079-bc85-d52307582068" dir="ltr"><td id="X[RJ" class="">創意性</td><td id="^Kqp" class="">30%</td><td id="OqWO" class="">新需求、跨域整合、創意與原創性</td></tr><tr id="40f4ce22-6f10-803b-9443-d5b245190faf" dir="ltr"><td id="X[RJ" class="">技術性</td><td id="^Kqp" class="">20%</td><td id="OqWO" class="">技術成熟度、功能性、材料及作品精緻度</td></tr><tr id="40f4ce22-6f10-8032-a399-f0fe646b0bcb" dir="ltr"><td id="X[RJ" class="">藝術性</td><td id="^Kqp" class="">10%</td><td id="OqWO" class="">美感表現</td></tr></tbody></table><h2 id="40f4ce22-6f10-80e6-9a06-daff7724a076" class="" dir="auto">2. 依據評審標準分析作品優勢</h2><p id="40f4ce22-6f10-8098-b9bd-d08abfba8b60" class="" dir="auto">以下為依據評審標準進行的分析與推論，並非官方評審實際公布的評語。</p><h3 id="40f4ce22-6f10-80ea-94d6-d202d514d4a8" class="" dir="auto">（1）應用性：40%</h3><p id="40f4ce22-6f10-80f2-acdf-d8db47d6f4f8" class="" dir="auto">作品以杜勒 555 週年紀念為出發點，將傳統木刻版畫轉化為現代海報，具有文化推廣及展示價值。</p><p id="40f4ce22-6f10-80a0-ba4e-f737ddc8a650" class="" dir="auto">透過系列海報的方式，讓經典藝術能夠以不同視覺形式重新呈現。</p><p id="40f4ce22-6f10-8076-b608-f3dd1c64491f" class="" dir="auto">不過，這類作品的應用價值主要在文化傳播與展示，不宜直接推論其具有一般商業產品的量產或銷售市場。</p><h3 id="40f4ce22-6f10-8052-98da-c6caff030228" class="" dir="auto">（2）創意性：30%</h3><p id="40f4ce22-6f10-80eb-a020-f306960af99e" class="" dir="auto">這是作品值得肯定的重要部分。</p><p id="40f4ce22-6f10-80e4-9886-e684f8ac75e8" class="" dir="auto">設計師並非單純重現杜勒的原始版畫，而是保留原作的人物及線條特色，再將原本的雲朵轉化為象徵末日災難的爆炸意象。</p><p id="40f4ce22-6f10-801b-8098-f9f78aa928cb" class="" dir="auto">透過圖像重新詮釋，讓傳統藝術產生新的意義，展現創意與原創性。</p><h3 id="40f4ce22-6f10-80d2-a08f-e61308a82619" class="" dir="auto">（3）技術性：20%</h3><p id="40f4ce22-6f10-806e-a392-ecae41534202" class="" dir="auto">作品透過多種視覺設計技巧，整合文字與圖像：</p><ul id="40f4ce22-6f10-8090-822d-f0133ae467fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">襯線體與非襯線體搭配。</li></ul><ul id="40f4ce22-6f10-8062-a33d-e5d3f2b04c1b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字大小與比例控制。</li></ul><ul id="40f4ce22-6f10-80d3-b38b-c34f76eb4969" class="bulleted-list" dir="auto"><li style="list-style-type:disc">非對稱構圖。</li></ul><ul id="40f4ce22-6f10-8029-b8d4-e46da9ed16cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字與圖像重疊。</li></ul><ul id="40f4ce22-6f10-8059-acbb-c1c4e351dfc9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同視覺元素的層次安排。</li></ul><ul id="40f4ce22-6f10-80f0-b375-d0ab5dce674d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">系列海報的視覺一致性。</li></ul><p id="40f4ce22-6f10-8065-b16b-c6192f7b6b75" class="" dir="auto">這些設計技巧讓豐富的視覺元素形成具有層次的畫面。</p><h3 id="40f4ce22-6f10-80f5-aefa-d710b8207e7c" class="" dir="auto">（4）藝術性：10%</h3><p id="40f4ce22-6f10-808c-a39d-c91b8a4f82dd" class="" dir="auto">作品透過不同配色及圖像風格，融合傳統版畫的古典質感與現代設計的視覺特色。</p><p id="40f4ce22-6f10-8050-88f4-c06fcfe18be1" class="" dir="auto">金棕色、米黃色及黑白灰呈現復古氣息；粉紅色與淺藍色則帶來較現代的視覺感受。</p><p id="40f4ce22-6f10-8042-b53f-f85ed89c19fc" class="" dir="auto">兩張海報在維持系列一致性的同時，也創造不同的視覺氛圍。</p><h2 id="40f4ce22-6f10-8077-9cd9-d27c727b53da" class="" dir="auto">3. 綜合得獎優勢</h2><p id="40f4ce22-6f10-806b-bd5e-cf1ba15ac85e" class="" dir="auto">我認為這件作品最主要的優勢，在於創意性與藝術性的結合，再加上完整的視覺傳達及文化推廣價值。</p><p id="40f4ce22-6f10-80ef-8efa-fce82dfb3135" class="" dir="auto">它不只是將古典與現代風格結合，而是讓設計形式與創作概念相互呼應：</p><ul id="40f4ce22-6f10-80de-b068-db19867f9483" class="bulleted-list" dir="auto"><li style="list-style-type:disc">雲朵轉化為爆炸，讓圖像本身承載創作概念。</li></ul><ul id="40f4ce22-6f10-8023-ae62-ccdaf49d7a8b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">襯線體與非襯線體搭配，呈現古典與現代的對比。</li></ul><ul id="40f4ce22-6f10-800c-923f-c8824a7237cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">兩張海報運用不同配色，在維持系列一致性的同時創造變化。</li></ul><ul id="40f4ce22-6f10-80b1-a96a-fa14840b3ec1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">繁複的排版與末日主題相互呼應，增加視覺張力。</li></ul><p id="40f4ce22-6f10-8051-94dc-e94e771dbfa4" class="" dir="auto">這些設計不是各自獨立的裝飾，而是共同構成作品的視覺敘事。</p><h1 id="40f4ce22-6f10-8090-99dd-ecf2a68c62b2" class="" dir="auto">六、從得獎作品延伸至自身設計練習</h1><p id="40f4ce22-6f10-8043-88b5-ee0ba33ce14c" class="" dir="auto">以《Dürer555 / The Apocalypse》作為啟發，可以將作品的設計特色轉化成自己的練習方向。</p><h2 id="40f4ce22-6f10-809f-a3fa-c36c06172e59" class="" dir="auto">1. 五個主要練習方向</h2><table id="40f4ce22-6f10-80de-9dd5-d2fa3e26e6de" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40f4ce22-6f10-80e5-91c6-d596418ca020" dir="ltr"><th id="ZpY@" class="simple-table-header-color simple-table-header">練習方向</th><th id="`ev_" class="simple-table-header-color simple-table-header">具體練習方式</th></tr></thead><tbody><tr id="40f4ce22-6f10-80a1-87d2-f9ff1f4b7094" dir="ltr"><td id="ZpY@" class="">圖像轉化</td><td id="`ev_" class="">選擇既有圖像，改變其形狀、比例或意義</td></tr><tr id="40f4ce22-6f10-8078-8be6-f82f10b16f02" dir="ltr"><td id="ZpY@" class="">字體搭配</td><td id="`ev_" class="">練習襯線體與非襯線體的搭配</td></tr><tr id="40f4ce22-6f10-805b-8df9-d9e53fa0fe92" dir="ltr"><td id="ZpY@" class="">配色運用</td><td id="`ev_" class="">同一主題嘗試不同配色</td></tr><tr id="40f4ce22-6f10-8046-8a34-e3f2f985df06" dir="ltr"><td id="ZpY@" class="">排版設計</td><td id="`ev_" class="">練習非對稱構圖、圖文重疊及大小錯位</td></tr><tr id="40f4ce22-6f10-8032-83d6-e4e87e60360e" dir="ltr"><td id="ZpY@" class="">系列設計</td><td id="`ev_" class="">以相同主題完成兩至三張海報</td></tr></tbody></table><h2 id="40f4ce22-6f10-8017-92e9-f6f1880cbc45" class="" dir="auto">2. 完整設計練習流程</h2><ol type="1" id="40f4ce22-6f10-806b-99df-f2071e9c1270" class="numbered-list" start="1" dir="auto"><li>確定主題與創作概念。</li></ol><ol type="1" id="40f4ce22-6f10-80c1-a351-d0aa44a0af10" class="numbered-list" start="2" dir="auto"><li>尋找素材並進行圖像轉化。</li></ol><ol type="1" id="40f4ce22-6f10-8007-99e1-f653faccda3d" class="numbered-list" start="3" dir="auto"><li>規劃字體與配色。</li></ol><ol type="1" id="40f4ce22-6f10-80e9-a10e-feb6eca7b771" class="numbered-list" start="4" dir="auto"><li>嘗試不同排版。</li></ol><ol type="1" id="40f4ce22-6f10-801b-a0f0-cb2ff53a5fd6" class="numbered-list" start="5" dir="auto"><li>完成系列作品。</li></ol><ol type="1" id="40f4ce22-6f10-80a3-a456-c308ae10b059" class="numbered-list" start="6" dir="auto"><li>比較結果並修正。</li></ol><p id="40f4ce22-6f10-80c5-925e-ee1646a8301f" class="" dir="auto">核心是先思考「我想傳達什麼」，再決定使用哪些圖像、字體、色彩及排版方式。</p><h1 id="40f4ce22-6f10-80d9-b14f-dbd896e6d6c6" class="" dir="auto">七、實際設計練習：奧運城市宣傳海報</h1><h2 id="40f4ce22-6f10-8016-9069-c700f6f8aa3b" class="" dir="auto">1. 設計主題</h2><p id="40f4ce22-6f10-808e-ad6c-e15f86bcd5e3" class="" dir="auto">以 2024 巴黎奧運及 2028 洛杉磯奧運為主題，將城市代表性建築、城市風景與體育項目結合，呈現城市特色與運動動態。</p><h3 id="40f4ce22-6f10-8068-bcc7-da3e57b2ab19" class="" dir="auto">第一版：原始風格設定</h3><table id="40f4ce22-6f10-803a-8d14-f9354dfbbeca" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40f4ce22-6f10-80a3-9b5b-f99525daafd2" dir="ltr"><th id="YeSh" class="simple-table-header-color simple-table-header">設計項目</th><th id="}ASO" class="simple-table-header-color simple-table-header">2024 巴黎奧運</th><th id="mMR~" class="simple-table-header-color simple-table-header">2028 洛杉磯奧運</th></tr></thead><tbody><tr id="40f4ce22-6f10-8037-ac3f-ddfbe7af7140" dir="ltr"><td id="YeSh" class="">圖像內容</td><td id="}ASO" class="">巴黎代表性建築、城市風景、體育項目</td><td id="mMR~" class="">洛杉磯代表性建築、城市風景、體育項目</td></tr><tr id="40f4ce22-6f10-80c1-aefa-cd8b420bb237" dir="ltr"><td id="YeSh" class="">視覺風格</td><td id="}ASO" class="">古典、復古</td><td id="mMR~" class="">現代</td></tr><tr id="40f4ce22-6f10-80e7-a653-d231317b0a6a" dir="ltr"><td id="YeSh" class="">配色</td><td id="}ASO" class="">黑色、白色、金黃色</td><td id="mMR~" class="">粉紅色、淺藍色、黑色、白色</td></tr><tr id="40f4ce22-6f10-804e-9f26-d34107b5636a" dir="ltr"><td id="YeSh" class="">設計目的</td><td id="}ASO" class="">古典城市風景與運動動態結合</td><td id="mMR~" class="">現代城市風景與運動動態結合</td></tr></tbody></table><h3 id="40f4ce22-6f10-80ef-a4be-e1f17eeadea2" class="" dir="auto">第二版：風格變因調整</h3><p id="40f4ce22-6f10-80bc-8172-cca2bb6627b3" class="" dir="auto">希望保留原本想傳達的內容及配色，但改變其他設計元素。</p><table id="40f4ce22-6f10-80d4-8807-da31403b5dad" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40f4ce22-6f10-8043-a4bd-cb6413ab2c4d" dir="ltr"><th id="KjzN" class="simple-table-header-color simple-table-header">設計項目</th><th id="NZSx" class="simple-table-header-color simple-table-header">調整後設定</th></tr></thead><tbody><tr id="40f4ce22-6f10-8086-b94a-e37a95455d0d" dir="ltr"><td id="KjzN" class="">圖像風格</td><td id="NZSx" class="">幾何插畫</td></tr><tr id="40f4ce22-6f10-802b-b8aa-e7054d377034" dir="ltr"><td id="KjzN" class="">字體</td><td id="NZSx" class="">手寫字</td></tr><tr id="40f4ce22-6f10-8063-b1ca-d30cf9903cb3" dir="ltr"><td id="KjzN" class="">配色</td><td id="NZSx" class="">維持原樣</td></tr><tr id="40f4ce22-6f10-80fd-acab-e2275d810e9e" dir="ltr"><td id="KjzN" class="">排版</td><td id="NZSx" class="">非對稱、圖文交錯重疊、大小錯位</td></tr><tr id="40f4ce22-6f10-803b-875d-c5231275aa3c" dir="ltr"><td id="KjzN" class="">紋理材質</td><td id="NZSx" class="">撕紙拼貼</td></tr></tbody></table><p id="40f4ce22-6f10-8096-93e0-d09c48e5e07b" class="" dir="auto">透過固定主題及配色，只改變圖像、字體、排版與材質，觀察不同設計變因所產生的視覺效果。</p><h1 id="40f4ce22-6f10-8024-9a8d-fc878b550b5b" class="" dir="auto">八、風格轉換與風格變因矩陣</h1><h2 id="40f4ce22-6f10-806a-b961-efba05390cec" class="" dir="auto">1. 為什麼需要風格變因矩陣？</h2><p id="40f4ce22-6f10-80a5-a181-d0d133f45a4d" class="" dir="auto">如果每次都只輸入「現代、活潑、有動態感」等抽象形容詞，AI 可能無法準確掌握使用者想要的結果。</p><p id="40f4ce22-6f10-8045-86f6-dec0f14c3573" class="" dir="auto">因此，可以將設計拆解成具體項目，並為每個項目設定不同選項。</p><p id="40f4ce22-6f10-80dc-9156-ea8371c292ab" class="" dir="auto">這樣不只能讓生成結果更接近想像，也能避免每次生成都完全重新開始。</p><h2 id="40f4ce22-6f10-80a8-bd09-c0780b341eb6" class="" dir="auto">2. 風格變因矩陣</h2><table id="40f4ce22-6f10-80ee-a40c-e9ba857e6ca3" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40f4ce22-6f10-80df-a840-f982ff49cf31" dir="ltr"><th id="vC?G" class="simple-table-header-color simple-table-header">設計變因</th><th id="?;&lt;|" class="simple-table-header-color simple-table-header">A：古典復古</th><th id="o?:u" class="simple-table-header-color simple-table-header">B：現代簡約</th><th id="lOxQ" class="simple-table-header-color simple-table-header">C：活潑實驗</th></tr></thead><tbody><tr id="40f4ce22-6f10-80d0-8a58-f79325315b3a" dir="ltr"><td id="vC?G" class="">圖像風格</td><td id="?;&lt;|" class="">木刻版畫</td><td id="o?:u" class="">幾何插畫</td><td id="lOxQ" class="">攝影拼貼</td></tr><tr id="40f4ce22-6f10-8076-a011-e62a2c8b3c1a" dir="ltr"><td id="vC?G" class="">字體</td><td id="?;&lt;|" class="">古典襯線體</td><td id="o?:u" class="">幾何無襯線體</td><td id="lOxQ" class="">粗體、手寫字</td></tr><tr id="40f4ce22-6f10-8004-ad69-daf71007ff74" dir="ltr"><td id="vC?G" class="">配色</td><td id="?;&lt;|" class="">金、黑、米白</td><td id="o?:u" class="">藍、白、灰</td><td id="lOxQ" class="">粉紅、橘、亮藍</td></tr><tr id="40f4ce22-6f10-800a-ab68-d5c4de9f223d" dir="ltr"><td id="vC?G" class="">排版</td><td id="?;&lt;|" class="">非對稱、文字重疊</td><td id="o?:u" class="">網格、大量留白</td><td id="lOxQ" class="">大小錯位、自由排列</td></tr><tr id="40f4ce22-6f10-805d-bc6a-e49d76433bd0" dir="ltr"><td id="vC?G" class="">紋理</td><td id="?;&lt;|" class="">紙張、印刷顆粒</td><td id="o?:u" class="">平滑、乾淨</td><td id="lOxQ" class="">網點、撕紙拼貼</td></tr></tbody></table><h3 id="40f4ce22-6f10-80e0-808a-d44957166799" class="" dir="auto">3. 不同元素混搭</h3><p id="40f4ce22-6f10-807c-9bc1-c668b892ba38" class="" dir="auto">不一定要將同一欄的元素全部組合在一起，也可以跨欄選擇。</p><p id="40f4ce22-6f10-8059-87fc-c59ff96cbde3" class="" dir="auto">例如：</p><ul id="40f4ce22-6f10-8051-9ddb-e4c30803df27" class="bulleted-list" dir="auto"><li style="list-style-type:disc">幾何插畫＋襯線體＋莫蘭迪配色＋非對稱排版。</li></ul><ul id="40f4ce22-6f10-809f-9054-c817d1932e98" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古版畫＋手寫字＋高彩度配色＋大量留白。</li></ul><ul id="40f4ce22-6f10-802f-95b1-d8d0fbaec259" class="bulleted-list" dir="auto"><li style="list-style-type:disc">攝影拼貼＋幾何無襯線體＋粉藍配色＋自由錯位。</li></ul><p id="40f4ce22-6f10-8067-b5fe-f2d4abc568db" class="" dir="auto">透過不同元素的混搭，可以創造出原本矩陣中沒有的風格。</p><h2 id="40f4ce22-6f10-8058-9b59-d97a884a621b" class="" dir="auto">4. 避免直接模仿設計師</h2><p id="40f4ce22-6f10-80af-ab19-d43ca5d09a74" class="" dir="auto">學習某件作品的設計方法，不等於複製設計師的視覺風格。</p><p id="40f4ce22-6f10-80d6-adf6-fbafa57f1662" class="" dir="auto">可以透過以下方式發展自己的特色：</p><ol type="1" id="40f4ce22-6f10-8008-8f30-fc6387ef4eba" class="numbered-list" start="1" dir="auto"><li>改變創作概念，而不只是改變外觀。</li></ol><ol type="1" id="40f4ce22-6f10-80b5-ac74-e99479fe5799" class="numbered-list" start="2" dir="auto"><li>加入自己拍攝的照片及生活觀察素材。</li></ol><ol type="1" id="40f4ce22-6f10-8020-bd11-c8df6016236f" class="numbered-list" start="3" dir="auto"><li>混合不同設計風格，而非所有元素都沿用同一套視覺形式。</li></ol><ol type="1" id="40f4ce22-6f10-80a4-8b12-c7c37e51a05b" class="numbered-list" start="4" dir="auto"><li>建立自己的設計偏好紀錄，逐漸形成個人設計語言。</li></ol><p id="40f4ce22-6f10-8031-86fc-c1a282282b70" class="" dir="auto">與 AI 協作時，也應盡量使用具體的視覺描述，而不是直接要求模仿某位設計師。</p><p id="40f4ce22-6f10-80f7-9a08-e5677ace135e" class="" dir="auto">例如：</p><p id="40f4ce22-6f10-8036-b80a-c8bf5c1ada40" class="" dir="auto">不直接說「模仿某設計師的風格」，而是描述「使用幾何圖形、低彩度配色、非對稱構圖及大量留白」。</p><h1 id="40f4ce22-6f10-80d2-aa97-f4381be09968" class="" dir="auto">九、AI 協作：從風格變因矩陣到設計配方</h1><h2 id="40f4ce22-6f10-80d0-885a-ffc2a4fe7fcb" class="" dir="auto">1. 圖像生成需求拆解</h2><p id="40f4ce22-6f10-802c-b6ec-e88ab3ce1262" class="" dir="auto">將圖像生成的需求整理成可描述的項目：</p><table id="40f4ce22-6f10-8061-864a-fd5a3213e8d5" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40f4ce22-6f10-8084-b226-d67f07fa4eec" dir="ltr"><th id="i&lt;Uk" class="simple-table-header-color simple-table-header">描述項目</th><th id="NBPH" class="simple-table-header-color simple-table-header">具體內容</th></tr></thead><tbody><tr id="40f4ce22-6f10-80b3-b16d-fda568b99036" dir="ltr"><td id="i&lt;Uk" class="">主題內容</td><td id="NBPH" class="">城市、地標、運動項目</td></tr><tr id="40f4ce22-6f10-8090-b924-c525efae3bf7" dir="ltr"><td id="i&lt;Uk" class="">主要圖像</td><td id="NBPH" class="">城市建築、運動員、城市風景</td></tr><tr id="40f4ce22-6f10-806e-9e71-d8b5aacad2cd" dir="ltr"><td id="i&lt;Uk" class="">圖像風格</td><td id="NBPH" class="">幾何插畫、扁平插畫、攝影拼貼、3D</td></tr><tr id="40f4ce22-6f10-80eb-b9fa-dd1afbecc885" dir="ltr"><td id="i&lt;Uk" class="">字體設計</td><td id="NBPH" class="">手寫字、襯線體、無襯線體</td></tr><tr id="40f4ce22-6f10-807f-af9f-e25762421f6a" dir="ltr"><td id="i&lt;Uk" class="">配色</td><td id="NBPH" class="">粉藍色、金黑色、莫蘭迪色系</td></tr><tr id="40f4ce22-6f10-80fd-95b7-c4e6baba907b" dir="ltr"><td id="i&lt;Uk" class="">排版構圖</td><td id="NBPH" class="">非對稱、網格、留白、圖文重疊</td></tr><tr id="40f4ce22-6f10-80f8-b2e8-e33a19205af1" dir="ltr"><td id="i&lt;Uk" class="">紋理材質</td><td id="NBPH" class="">撕紙、顆粒、紙張質感、漸層</td></tr><tr id="40f4ce22-6f10-800b-89b2-ded7bd4e1cd8" dir="ltr"><td id="i&lt;Uk" class="">畫面氛圍</td><td id="NBPH" class="">復古、現代、活潑、科技感</td></tr><tr id="40f4ce22-6f10-80ae-a151-d57dc6ef209d" dir="ltr"><td id="i&lt;Uk" class="">作品規格</td><td id="NBPH" class="">直式、橫式、比例、解析度</td></tr></tbody></table><p id="40f4ce22-6f10-80dd-8ca8-fadc1fc83837" class="" dir="auto">透過這種拆解方式，可以將原本抽象的想法轉換成具體、可選擇及可修改的描述。</p><h2 id="40f4ce22-6f10-80fc-aa6d-e2d32a0f256b" class="" dir="auto">2. 設計配方（Design Recipe）</h2><p id="40f4ce22-6f10-8029-b331-d5a5bbcb8dcb" class="" dir="auto">將圖像生成需要的條件整理成固定架構，就像料理配方一樣，包含主要內容、風格元素及各項設定。</p><p id="40f4ce22-6f10-808b-8296-d7bd87c81219" class="" dir="auto">例如：</p><p id="40f4ce22-6f10-8075-a916-e51768c87f4e" class="" dir="auto"><strong>奧運城市海報｜設計配方 A</strong></p><table id="40f4ce22-6f10-8025-a155-e668997b1855" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40f4ce22-6f10-8051-ac75-e4b61f8ce8a0" dir="ltr"><th id="QHzf" class="simple-table-header-color simple-table-header">類別</th><th id="BfOm" class="simple-table-header-color simple-table-header">設定</th></tr></thead><tbody><tr id="40f4ce22-6f10-8002-b2f0-d0386d05cc5a" dir="ltr"><td id="QHzf" class="">主題</td><td id="BfOm" class="">奧運城市宣傳</td></tr><tr id="40f4ce22-6f10-806d-8863-e5f356859669" dir="ltr"><td id="QHzf" class="">主要圖像</td><td id="BfOm" class="">城市地標＋運動員</td></tr><tr id="40f4ce22-6f10-8002-a755-c399156d4c19" dir="ltr"><td id="QHzf" class="">視覺目的</td><td id="BfOm" class="">呈現城市特色與運動動態</td></tr><tr id="40f4ce22-6f10-80a4-b2cb-d6b6343b6338" dir="ltr"><td id="QHzf" class="">圖像風格</td><td id="BfOm" class="">幾何插畫</td></tr><tr id="40f4ce22-6f10-8083-8dc7-f06aec3c5215" dir="ltr"><td id="QHzf" class="">字體</td><td id="BfOm" class="">手寫字</td></tr><tr id="40f4ce22-6f10-8057-b495-da78484d8f41" dir="ltr"><td id="QHzf" class="">配色</td><td id="BfOm" class="">粉紅、淺藍、黑、白</td></tr><tr id="40f4ce22-6f10-80bb-a347-f2e7aeb28bd5" dir="ltr"><td id="QHzf" class="">排版</td><td id="BfOm" class="">非對稱、圖文重疊</td></tr><tr id="40f4ce22-6f10-8060-ae60-dfab5b4ba5ab" dir="ltr"><td id="QHzf" class="">紋理</td><td id="BfOm" class="">撕紙拼貼</td></tr><tr id="40f4ce22-6f10-803e-8584-c8c9c2938dc8" dir="ltr"><td id="QHzf" class="">版面</td><td id="BfOm" class="">直式海報</td></tr></tbody></table><p id="40f4ce22-6f10-80b5-a074-c3a9b3d9c756" class="" dir="auto">建立配方後，就不需要每次重新描述所有需求。</p><p id="40f4ce22-6f10-80b4-9186-e520616b66bc" class="" dir="auto">例如，想要將洛杉磯海報改成現代簡約風格，可以保留主題、主要圖像及版面，只修改圖像風格、字體、排版與紋理。</p><h3 id="40f4ce22-6f10-805c-9e2e-f2c941d82615" class="" dir="auto">設計配方的優點</h3><ul id="40f4ce22-6f10-8097-b30c-f2447fba5bb0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">降低每次撰寫提示詞的門檻。</li></ul><ul id="40f4ce22-6f10-8098-9e58-f25d8d3b8e29" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以只修改其中一項設計變因。</li></ul><ul id="40f4ce22-6f10-803e-945a-d2e151fd42b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">固定符合需求的部分，維持作品一致性。</li></ul><ul id="40f4ce22-6f10-8001-a40a-c21bae907028" class="bulleted-list" dir="auto"><li style="list-style-type:disc">方便比較不同設計組合的結果。</li></ul><ul id="40f4ce22-6f10-8063-9ca9-e472fca0b8ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將喜歡的設計組合保存下來，累積個人配方。</li></ul><h2 id="40f4ce22-6f10-8013-a39d-c18df414e163" class="" dir="auto">3. AI 協作的四個階段</h2><p id="40f4ce22-6f10-80ae-9fb3-f3d69cc0a2d4" class="" dir="auto"><strong>第一階段：拆解設計變因</strong></p><p id="40f4ce22-6f10-80f7-9696-cadae4ce9446" class="" dir="auto">提供參考作品，請 AI 分析圖像、字體、配色、排版及紋理。</p><p id="40f4ce22-6f10-8090-b745-ec8a206a826e" class="" dir="auto"><strong>第二階段：提出不同風格組合</strong></p><p id="40f4ce22-6f10-80f2-8992-f8a71e136513" class="" dir="auto">從矩陣挑選不同元素，請 AI 提出數種差異明顯的設計方向。</p><p id="40f4ce22-6f10-80b3-bd51-f4efb7405dcf" class="" dir="auto"><strong>第三階段：生成初步視覺草稿</strong></p><p id="40f4ce22-6f10-804e-bfd1-c48deaa25b2e" class="" dir="auto">固定主題、文字內容及城市地標，只改變指定的設計變因。</p><p id="40f4ce22-6f10-8061-a9ff-ef573e0d3084" class="" dir="auto"><strong>第四階段：個人化修改</strong></p><p id="40f4ce22-6f10-8094-9e7e-fd8723c50896" class="" dir="auto">從生成結果中選擇喜歡的部分，再調整色彩、圖像、字體與構圖，逐漸形成自己的設計語言。</p><h1 id="40f4ce22-6f10-800a-810d-cdfb41c3d19a" class="" dir="auto">十、進一步發展：AI 視覺設計配方系統</h1><h2 id="40f4ce22-6f10-8033-82fe-f2b482fea714" class="" dir="auto">1. 從設計配方發展成溝通介面</h2><p id="40f4ce22-6f10-80c8-8cb7-ffefab245673" class="" dir="auto">這個想法不只是如何撰寫提示詞，而是進一步將視覺設計需求結構化、模組化，發展成使用者與 AI 之間的溝通介面。</p><p id="40f4ce22-6f10-8014-97ba-d8c00cbd51de" class="" dir="auto">使用者不必每次從頭撰寫提示詞，而是可以像操作設計軟體一樣，選擇想要的設計條件。</p><p id="40f4ce22-6f10-8066-a0f5-f2e9bbc945bc" class="" dir="auto">例如：</p><table id="40f4ce22-6f10-8010-b41b-c86f026e3c51" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40f4ce22-6f10-80bc-9604-e6e1f613733c" dir="ltr"><th id="_CYu" class="simple-table-header-color simple-table-header">介面項目</th><th id="&lt;zE&lt;" class="simple-table-header-color simple-table-header">可選擇的內容</th></tr></thead><tbody><tr id="40f4ce22-6f10-803c-a324-d5c7fe03bb72" dir="ltr"><td id="_CYu" class="">主要圖像</td><td id="&lt;zE&lt;" class="">城市地標＋運動員、幾何化建築、攝影剪影</td></tr><tr id="40f4ce22-6f10-802c-a9cd-cb37a9fbe9b4" dir="ltr"><td id="_CYu" class="">圖像風格</td><td id="&lt;zE&lt;" class="">幾何插畫、復古版畫、扁平插畫、攝影拼貼、3D</td></tr><tr id="40f4ce22-6f10-80a3-afd8-c56b1d5ebcfa" dir="ltr"><td id="_CYu" class="">字體</td><td id="&lt;zE&lt;" class="">手寫字、粗體無襯線體、古典襯線體</td></tr><tr id="40f4ce22-6f10-802a-b672-efe2b3302d47" dir="ltr"><td id="_CYu" class="">配色</td><td id="&lt;zE&lt;" class="">粉藍色、金黑色、莫蘭迪色、螢光色</td></tr><tr id="40f4ce22-6f10-8077-89fb-ee20951397dc" dir="ltr"><td id="_CYu" class="">排版</td><td id="&lt;zE&lt;" class="">非對稱、網格、中央集中、自由錯位</td></tr><tr id="40f4ce22-6f10-80a9-84ff-dba066f1a0f1" dir="ltr"><td id="_CYu" class="">紋理</td><td id="&lt;zE&lt;" class="">撕紙、印刷顆粒、漸層、紙張纖維</td></tr></tbody></table><p id="40f4ce22-6f10-805e-9d31-f922b2c6ac7d" class="" dir="auto">使用者選擇各項條件後，系統自動組合成完整的 AI 生成描述。</p><h2 id="40f4ce22-6f10-80a5-8695-f102d613f089" class="" dir="auto">2. 互動介面的功能</h2><ul id="40f4ce22-6f10-805d-ad9a-c0294f8a88ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>選擇設計項目：</strong> 透過選單選擇圖像、字體、配色、排版及紋理。</li></ul><ul id="40f4ce22-6f10-80a1-b00f-cd041effc5af" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>固定特定條件：</strong> 保留主題、素材、版面比例等不需要改變的項目。</li></ul><ul id="40f4ce22-6f10-8002-b283-d542ddb06358" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>局部調整：</strong> 只修改想改變的設計變因。</li></ul><ul id="40f4ce22-6f10-80b9-9ea0-c9a38ba8de9d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>自動組合描述：</strong> 將選項組合成完整的生成提示詞。</li></ul><ul id="40f4ce22-6f10-806b-b562-d28e2373eb48" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>生成與比較：</strong> 產生不同風格的結果，方便觀察差異。</li></ul><ul id="40f4ce22-6f10-80a1-b35c-f5d7f75ffcdb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>保存設計配方：</strong> 將喜歡的設計組合保存，建立個人資料庫。</li></ul><h2 id="40f4ce22-6f10-802e-9084-e9b7001bbe7a" class="" dir="auto">3. 介面同時具有設計教學功能</h2><table id="40f4ce22-6f10-8047-8d73-e91c6fe57ccd" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40f4ce22-6f10-8050-922a-dedf5d04e3cc" dir="ltr"><th id="uwAX" class="simple-table-header-color simple-table-header">介面項目</th><th id="f]P&lt;" class="simple-table-header-color simple-table-header">可以學習的設計知識</th></tr></thead><tbody><tr id="40f4ce22-6f10-8070-9986-d89ab82b7984" dir="ltr"><td id="uwAX" class="">圖像風格</td><td id="f]P&lt;" class="">插畫、攝影、圖像轉化</td></tr><tr id="40f4ce22-6f10-8019-b0aa-d479c2ccfde9" dir="ltr"><td id="uwAX" class="">字體設計</td><td id="f]P&lt;" class="">字體分類、字體性格、資訊層級</td></tr><tr id="40f4ce22-6f10-8029-abc6-d70c81e3a858" dir="ltr"><td id="uwAX" class="">配色</td><td id="f]P&lt;" class="">色彩心理、色彩比例、對比</td></tr><tr id="40f4ce22-6f10-8002-8910-eae248da1f2d" dir="ltr"><td id="uwAX" class="">排版</td><td id="f]P&lt;" class="">視覺動線、構圖、留白</td></tr><tr id="40f4ce22-6f10-80f7-8f3e-d8261346a140" dir="ltr"><td id="uwAX" class="">材質紋理</td><td id="f]P&lt;" class="">視覺質感、肌理、層次</td></tr><tr id="40f4ce22-6f10-801a-9162-e7734fd8bbae" dir="ltr"><td id="uwAX" class="">圖像組合</td><td id="f]P&lt;" class="">視覺隱喻、符號、創意思考</td></tr></tbody></table><p id="40f4ce22-6f10-80a0-a6e0-e6c5ccf86bdb" class="" dir="auto">使用者不只是選擇自己喜歡的選項，也會逐漸理解每個選項背後的設計原理。</p><h1 id="40f4ce22-6f10-8011-a2e1-fc5ed583dc7b" class="" dir="auto">十一、建立個人化視覺資料庫</h1><p id="40f4ce22-6f10-8050-8793-c020958eded1" class="" dir="auto">當這套方法持續使用，就可以累積自己的設計資料庫。</p><p id="40f4ce22-6f10-8048-8449-ddbbd74754d3" class="" dir="auto">例如：</p><ul id="40f4ce22-6f10-80e2-bca3-f1e94db9a7ed" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>配方 A：</strong> 低彩度＋幾何插畫＋大量留白。</li></ul><ul id="40f4ce22-6f10-80e9-ba85-e0646678139a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>配方 B：</strong> 高對比色＋手寫字＋自由拼貼。</li></ul><ul id="40f4ce22-6f10-80af-8888-ead6059335b6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>配方 C：</strong> 復古色系＋襯線體＋版畫紋理。</li></ul><p id="40f4ce22-6f10-8033-95f6-d5689d601621" class="" dir="auto">未來遇到不同設計主題，就可以從過去的配方中選擇、修改及混搭，而不必每次從零開始。</p><p id="40f4ce22-6f10-8026-9f01-f7bf3709f580" class="" dir="auto">不過，配方不應該成為固定公式，而是設計的起點。最後仍要依照主題、受眾、傳達目的及實際生成結果進行判斷。</p><h1 id="40f4ce22-6f10-805a-8673-c61455570cf5" class="" dir="auto">十二、核心觀念</h1><p id="40f4ce22-6f10-8078-9230-eaa77dce6438" class="" dir="auto"><strong>將 AI 從單純的圖片生成工具，轉變成可以透過結構化語言進行溝通的設計協作工具。</strong></p><p id="40f4ce22-6f10-80ec-8b69-d4fad6d38931" class="" dir="auto">從「告訴 AI 我想要什麼」，逐漸進步到「我知道自己想改變哪個設計元素，以及為什麼要這樣改變」。</p><p id="40f4ce22-6f10-80e5-b2e5-f6efef9eb84f" class="" dir="auto">這不只是提示詞技巧的提升，更是一種從設計需求分析、視覺判斷到創意表達的完整學習過程。</p><hr id="40f4ce22-6f10-80d7-a666-c15be77e6336" dir="auto"/><h1 id="40f4ce22-6f10-80c1-abdc-fa6a2a8ab554" class="" dir="auto">原始對話連結</h1><p id="40f4ce22-6f10-80bb-877b-fc76e2d2ad11" class="" dir="auto"><a href="https://chatgpt.com/share/6aec55af-e6c4-83e8-b61d-4bb4b5399f5d">https://chatgpt.com/share/6aec55af-e6c4-83e8-b61d-4bb4b5399f5d</a></p><p id="40f4ce22-6f10-805b-87d6-d88e2f99b6b4" class="" dir="auto"><a href="https://chatgpt.com/share/6aec55d4-5340-83ee-82f2-912aacf3ac0a">https://chatgpt.com/share/6aec55d4-5340-83ee-82f2-912aacf3ac0a</a></p><hr id="40f4ce22-6f10-807e-aa3e-d610a2fbae10" dir="auto"/><h1 id="40f4ce22-6f10-80d1-80d0-ca470b18dcce" class="" dir="auto">生成圖卡</h1><p id="40f4ce22-6f10-804b-b95f-dede2f436309" class="" dir="auto">
+</p><figure id="40f4ce22-6f10-8044-8cbb-ce24d2a8ecdc" class="image" data-notion-image="2026%E8%87%BA%E5%8C%97%E8%A8%AD%E8%A8%88%E7%8D%8E%EF%BC%9A%E6%9D%9C%E5%8B%92%E5%95%9F%E7%A4%BA%E9%8C%84%E8%A7%A3%E6%9E%90.png" dir="ltr"><a href="2026%E8%87%BA%E5%8C%97%E8%A8%AD%E8%A8%88%E7%8D%8E%EF%BC%9A%E6%9D%9C%E5%8B%92%E5%95%9F%E7%A4%BA%E9%8C%84%E8%A7%A3%E6%9E%90.png"><img style="width:703.9896240234375px" src="2026%E8%87%BA%E5%8C%97%E8%A8%AD%E8%A8%88%E7%8D%8E%EF%BC%9A%E6%9D%9C%E5%8B%92%E5%95%9F%E7%A4%BA%E9%8C%84%E8%A7%A3%E6%9E%90.png"/></a></figure><hr id="40f4ce22-6f10-80eb-ac6c-da5227d25f2c" dir="auto"/><h1 id="40f4ce22-6f10-804a-a914-d9c476df3491" class="" dir="auto">心得</h1><p id="40f4ce22-6f10-8071-b951-cdc78d608d61" class="" dir="auto">這次從台北設計獎的獲獎作品中學習，在瀏覽作品過程中，我注意到《Dürer555 / The Apocalypse》這兩張海報，覺得整體很有設計感並且風格相當獨特，因此想對這件作品更深入認識。進一步發現，這是以文藝復興時期藝術家阿爾布雷希特・杜勒的木刻版畫作品為基礎，融入現代設計元素與創作者自身的新理念，重新詮釋作品。並且在跟AI討論的過程中，我特別注意到字體的選用與圖文彼此交錯的設計，在作品的名稱和核心的文字採用具裝飾性的襯線字體，藉此達到吸引人注意的效果，也營造出鮮明的視覺效果；而其他較細節的資訊則採用較簡潔、字級較小的非襯線字體，使其自然融入畫面。我認為，不同字型的運用不僅能呈現不同的視覺美感，在傳遞資訊的重要程度方面也做出區分，進一步引導觀者閱讀，這是這件作品讓我印象特別深刻的設計特色之一。</p><p id="40f4ce22-6f10-8000-a3bd-f2e3fb6405b9" class="" dir="auto">接著，我利用與AI共同討論出此作品的風格、設計元素，來練習產出新作品，並且根據自己的主題適當更換一些設計元素的風格，使我從中學習到原作品在字體、排版、材質、與形式上的運用，增加更多專業知識的了解，並且可以加入自己的設計偏好與想法，使作品最終呈現更接近我所預期的效果。這次選擇的主題為奧運城市宣傳海報，以2024巴黎奧運和2028洛杉磯奧運進行設計，我的想法是，一個偏古典風格對應到巴黎這座城市，另一個偏現代風格對應到洛杉磯，因此，在設計過程中模仿了《Dürer555 / The Apocalypse》作品在配色風格上的搭配。並分別在圖像風格、字體、材質方面做出改變，將自己的想法融入其中，形成一個新的作品。我覺得透過模仿、學習，再進一步轉化為自己可運用的設計素材，是一個很有效並且充實的學習方法，讓我收穫許多，可以將此次學到的新風格或技巧用到下一次的設計作品中。</p><p id="40f4ce22-6f10-8027-8f7a-fa712f1b6567" class="" dir="auto">此外，透過這次與AI共學，我發現不只可以透過給予提示詞、想法，讓AI協助生成圖片，也可以將作品中需要用到的設計項目具體地列出，讓AI幫忙整理並建立一套屬於自己的「可操作的設計溝通介面」。透過此方式，我可以在固定的框架下進行微調，嘗試各種風格與形式的搭配，進而傳達出不同理念，並依照每次作品的主題與功能進行變化。我認為這樣的方式不僅讓設計過程更有方向，也讓我能更有系統地思考與運用設計元素，對於未來的視覺設計練習相當有幫助。</p><p id="40f4ce22-6f10-80c4-979c-ccae79f6b927" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
