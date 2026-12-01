@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>2026台灣設計展@桃園流</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3ef4ce22-6f10-8010-b6cd-e09ed9cfb1e3" class="page sans"><header><img class="page-cover-image" src="734339554_1578668713616588_8592385285832874576_n.png" style="object-position:center 52.88999999999999%"/><h1 class="page-title" dir="auto">2026台灣設計展@桃園流</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h3 id="3ef4ce22-6f10-8096-bfd4-c7cc3d5243c6" class="" dir="auto">A7《好市有戲》與 A9《桃園演算室》</h3><hr id="3ef4ce22-6f10-80f6-ac35-f3fb9ced134d" dir="auto"/><h1 id="3ef4ce22-6f10-806e-8018-df8c9aec75b8" class="" dir="auto">一、展區認識與期待</h1><p id="3ef4ce22-6f10-80ed-b932-ff0e58c53634" class="" dir="auto">2026 台灣設計展以桃園為展覽城市，青埔展區以桃園會展中心、桃園市立圖書館青埔智慧科技分館為主要場域，共有 14 個主題展覽。A7《好市有戲》與 A9《桃園演算室》都是位於桃園會展中心的重要展區。</p><p id="3ef4ce22-6f10-8011-80e0-d38c5012cb99" class="" dir="auto">兩個展區雖然都以「城市」與「生活」為出發點，但採取非常不同的設計方式：</p><ul id="3ef4ce22-6f10-8041-9e2a-c3791057db8f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>A7《好市有戲》</strong>：從市場、商圈與地方生活出發，透過空間、視覺與故事呈現「人與地方」。</li></ul><ul id="3ef4ce22-6f10-80b3-b12b-f3779e0dfe7c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>A9《桃園演算室》</strong>：從能源、碳排與數據出發，透過科技、演算與互動體驗呈現「人與城市環境」。</li></ul><p id="3ef4ce22-6f10-809f-9f8f-ffc463708ab0" class="" dir="auto">因此，在看展前，我特別期待比較兩個展區如何利用不同的設計手法傳達各自的主題。</p><hr id="3ef4ce22-6f10-8035-8004-c67d40aa5f36" dir="auto"/><h1 id="3ef4ce22-6f10-80fa-bd41-c2045f98ed63" class="" dir="auto">二、A9《桃園演算室》</h1><h2 id="3ef4ce22-6f10-80eb-8fa1-d6ee12f29eb3" class="" dir="auto">1. 展覽基本資料</h2><h3 id="3ef4ce22-6f10-808a-8138-ee59adfed162" class="" dir="auto">主題</h3><p id="3ef4ce22-6f10-801c-b545-d885854dbf07" class="" dir="auto"><strong>《桃園演算室 TAOYUAN RE:CODE》</strong></p><h3 id="3ef4ce22-6f10-8021-beab-c17cf19d8949" class="" dir="auto">副標</h3><p id="3ef4ce22-6f10-80d4-8cca-d85d096dfec4" class="" dir="auto"><strong>行動流</strong></p><h3 id="3ef4ce22-6f10-80fc-a16d-e5931dd33036" class="" dir="auto">地點</h3><p id="3ef4ce22-6f10-8015-a8a1-c3996d9bf71b" class="" dir="auto">桃園會展中心</p><h3 id="3ef4ce22-6f10-80d0-9427-ed49c8fdbb7a" class="" dir="auto">策展單位</h3><p id="3ef4ce22-6f10-803a-9e87-fa2cce828ad0" class="" dir="auto"><strong>留白計畫 blank plan</strong></p><p id="3ef4ce22-6f10-8002-aa61-cefc417db695" class="" dir="auto">留白計畫成立於 2021 年，關注生命體驗與永續生活，以內容與設計為核心，透過展覽策劃、空間營運、品牌孵化與體驗設計回應當代社會議題。</p><h3 id="3ef4ce22-6f10-80c3-bf05-d7f0277addac" class="" dir="auto">策展人</h3><p id="3ef4ce22-6f10-8005-b578-f17c446ec1bc" class="" dir="auto"><strong>李姿穎</strong></p><p id="3ef4ce22-6f10-8037-a6a6-d9e9bd045db2" class="" dir="auto">李姿穎為留白計畫內容長，也是《b.l!nk》總編輯，曾任文化媒體 BIOS monthly 副總編輯與藝文刊物主編。</p><h3 id="3ef4ce22-6f10-80ed-86e8-f6920c0a108f" class="" dir="auto">展場設計</h3><p id="3ef4ce22-6f10-809a-955b-da9208d07cb2" class="" dir="auto"><strong>太太設計先生</strong></p><p id="3ef4ce22-6f10-8097-aa15-c433fe794794" class="" dir="auto">空間設計由伍牧軒、吳瓊等負責。</p><p id="3ef4ce22-6f10-80bc-aab7-db78425b8c01" class="" dir="auto">此外，展覽還包含：</p><ul id="3ef4ce22-6f10-80ec-b54f-e21ba824022e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">演算藝術暨藝術指導：吳哲宇</li></ul><ul id="3ef4ce22-6f10-806d-89ba-d2ee2db851a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">新媒體裝置暨藝術指導：賴俊廷</li></ul><ul id="3ef4ce22-6f10-80d5-98eb-fa9b1d8b636e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">演算藝術製作：墨雨互動設計有限公司</li></ul><ul id="3ef4ce22-6f10-8080-b523-ec38d54e56f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">藝術裝置整合製作：知覺野人股份有限公司</li></ul><ul id="3ef4ce22-6f10-804d-981e-f784b88ded94" class="bulleted-list" dir="auto"><li style="list-style-type:disc">循環材料藝術裝置：陳湘馥</li></ul><p id="3ef4ce22-6f10-8095-b541-cd61125c7aa2" class="" dir="auto">可以看出 A9 並不是由單一設計師完成，而是由<strong>策展、空間、視覺、新媒體、互動、藝術裝置與永續顧問</strong>等不同領域共同完成。</p><hr id="3ef4ce22-6f10-80d2-a6ef-c6e6d3aff2d6" dir="auto"/><h1 id="3ef4ce22-6f10-807b-839c-d926536bec70" class="" dir="auto">三、A9 的創作動機與核心概念</h1><p id="3ef4ce22-6f10-809b-b52e-fb1370283be3" class="" dir="auto">A9 的核心概念是：</p><blockquote id="3ef4ce22-6f10-80d6-96f5-f545efdda966" class="" dir="auto"><strong>將城市視為一個持續運算的開放系統。</strong></blockquote><p id="3ef4ce22-6f10-8032-bb41-c225d416ae7b" class="" dir="auto">在現代生活中，我們每天都會：</p><ul id="3ef4ce22-6f10-80f6-8174-c8de55e20ad4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">滑手機</li></ul><ul id="3ef4ce22-6f10-8063-889b-e64397fd76a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">傳訊息</li></ul><ul id="3ef4ce22-6f10-8093-8f4a-d5f77a334931" class="bulleted-list" dir="auto"><li style="list-style-type:disc">移動</li></ul><ul id="3ef4ce22-6f10-8033-8027-c3f9f059a629" class="bulleted-list" dir="auto"><li style="list-style-type:disc">消費</li></ul><ul id="3ef4ce22-6f10-8016-b857-ec5fa256fac6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用能源</li></ul><p id="3ef4ce22-6f10-80b6-a188-de520d3c647a" class="" dir="auto">這些看似微小的行為，都可能與能源消耗與碳排放產生關係。</p><p id="3ef4ce22-6f10-80fa-8513-d386b9c4dd9c" class="" dir="auto">因此，《桃園演算室》希望把原本看不見的：</p><blockquote id="3ef4ce22-6f10-8025-a8bb-ef59210d1682" class="" dir="auto"><strong>能源使用 × 碳排放 × 日常行為</strong></blockquote><p id="3ef4ce22-6f10-8098-bb2b-c1d1c99ba84d" class="" dir="auto">轉換成觀眾可以：</p><blockquote id="3ef4ce22-6f10-8022-88d9-e3582a5a8b08" class="" dir="auto"><strong>看到、操作、感受、思考</strong></blockquote><p id="3ef4ce22-6f10-80f8-a6ca-ec461a68674a" class="" dir="auto">的體驗。</p><p id="3ef4ce22-6f10-8085-ba48-ea5dfd1630a3" class="" dir="auto">官方將整個展覽分成：</p><h3 id="3ef4ce22-6f10-80d4-9952-c16218b3315e" class="" dir="auto">① 集體演算</h3><p id="3ef4ce22-6f10-8089-aaf9-c2fa560622a6" class="" dir="auto">觀眾的選擇被轉換成城市尺度的數據脈動。</p><h3 id="3ef4ce22-6f10-80ed-9b3d-d83232db742e" class="" dir="auto">② 動態演算</h3><p id="3ef4ce22-6f10-806d-a790-f77efcce1dd4" class="" dir="auto">將產業碳排與觀眾的減碳選擇轉化為動態視覺。</p><h3 id="3ef4ce22-6f10-80ca-a896-fbbfdd5d2136" class="" dir="auto">③ 行動演算</h3><p id="3ef4ce22-6f10-80ee-b605-fc85c11a7c0f" class="" dir="auto">讓觀眾每一次選擇成為系統中的「輸入」，實際感受不同生活行動所造成的差異。</p><p id="3ef4ce22-6f10-8012-8771-d0a854e2281b" class="" dir="auto">因此，A9 並不是單純「介紹環保知識」，而是希望讓觀眾成為一名：</p><blockquote id="3ef4ce22-6f10-80ba-929b-d10572337028" class="" dir="auto"><strong>「永續演算員」</strong></blockquote><p id="3ef4ce22-6f10-8049-a747-dab56d98236c" class="" dir="auto">透過自己的選擇參與城市未來的生成。</p><hr id="3ef4ce22-6f10-801a-8da1-e60c8a046bbb" dir="auto"/><h1 id="3ef4ce22-6f10-80d3-9948-f36ac42756d9" class="" dir="auto">四、A9 重要作品與互動體驗</h1><h2 id="3ef4ce22-6f10-8046-8ca8-d1c2e817d1e6" class="" dir="auto">1. 《末日迭代——生命之樹與工業矩陣》</h2><h3 id="3ef4ce22-6f10-801c-a2f4-d9cf0368edea" class="" dir="auto">作品特色</h3><p id="3ef4ce22-6f10-808d-a711-c595f8c608c1" class="" dir="auto">這是進入 A9 後非常醒目的大型裝置，高約 <strong>5 公尺</strong>。</p><p id="3ef4ce22-6f10-80d5-bf0b-cb64d257ef8b" class="" dir="auto">作品將：</p><ul id="3ef4ce22-6f10-80f6-a200-c1c649f71b6a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">報廢車體零件</li></ul><ul id="3ef4ce22-6f10-8068-bef9-c3a337c28d8f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">數位光條</li></ul><ul id="3ef4ce22-6f10-80e6-8570-ca6ca2516f8f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">LED 螢幕</li></ul><ul id="3ef4ce22-6f10-80c5-8592-f299fb76aee1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">演算法</li></ul><ul id="3ef4ce22-6f10-800a-a89c-ff1e5c83b26d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">語言模型</li></ul><p id="3ef4ce22-6f10-80d1-867f-d0b572e09f58" class="" dir="auto">結合在一起，形成一棵具有未來感的「生命之樹」。</p><p id="3ef4ce22-6f10-8009-8233-d8c279ac8b7e" class="" dir="auto">它將「自然」與「工業」放在同一件作品中：</p><blockquote id="3ef4ce22-6f10-804f-ab7e-d479983eda2e" class="" dir="auto"><strong>生命之樹 ↔ 工業矩陣</strong></blockquote><p id="3ef4ce22-6f10-80a1-b293-f8e98635458a" class="" dir="auto">讓觀眾思考科技、工業發展與自然環境之間的關係。</p><h3 id="3ef4ce22-6f10-808b-a736-dc934bc9b2f2" class="" dir="auto">互動方式</h3><p id="3ef4ce22-6f10-80bd-b1dc-cda69dc6d7ef" class="" dir="auto">觀眾可以掃描 QR Code 參與互動。</p><p id="3ef4ce22-6f10-8040-87c7-ef31f83ecec0" class="" dir="auto">自己的輸入訊號會被轉換成裝置上的<strong>脈衝光流</strong>，最後與其他觀眾的訊號一起形成持續變化的城市集體影像。</p><p id="3ef4ce22-6f10-80cc-b13e-daea9f5367af" class="" dir="auto">也就是：</p><blockquote id="3ef4ce22-6f10-8021-b2a4-e9fcd477121e" class="" dir="auto"><strong>個人選擇 → 數據 → 光流 → 集體視覺</strong></blockquote><p id="3ef4ce22-6f10-80be-bc62-faf78d7facdd" class="" dir="auto">因此，觀眾並不是站在作品外面觀看，而是自己的行動會實際成為作品的一部分。</p><hr id="3ef4ce22-6f10-8023-a6e6-d568cd4e92b8" dir="auto"/><h2 id="3ef4ce22-6f10-806c-975d-c57161288aef" class="" dir="auto">2. 《大地與川脈的編織》</h2><p id="3ef4ce22-6f10-8037-8ffe-c53f8abe6a6d" class="" dir="auto">這件作品位於「動態演算區」，由新媒體藝術家<strong>吳哲宇</strong>創作。</p><p id="3ef4ce22-6f10-80d5-b8a7-d84466321a99" class="" dir="auto">作品使用大型環形螢幕，將：</p><ul id="3ef4ce22-6f10-805e-b0b0-c6c20e91a7e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">碳排放結構</li></ul><ul id="3ef4ce22-6f10-80d2-8e68-c7ee1523a59a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">淨零政策數據</li></ul><ul id="3ef4ce22-6f10-8018-8cad-f2e7200ada90" class="bulleted-list" dir="auto"><li style="list-style-type:disc">現場觀眾的減碳選擇</li></ul><p id="3ef4ce22-6f10-80df-9df8-d44e7cff9915" class="" dir="auto">進行即時演算，轉換成類似：</p><ul id="3ef4ce22-6f10-809a-a1ba-f540ac27f81d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">河川</li></ul><ul id="3ef4ce22-6f10-8041-ae70-c4b337c920a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">水紋</li></ul><ul id="3ef4ce22-6f10-809b-acc8-fb8dff4449e1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">埤塘</li></ul><ul id="3ef4ce22-6f10-8028-b76c-eb12170fd5c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">地景</li></ul><p id="3ef4ce22-6f10-80cb-bdeb-cd2974e5b1bd" class="" dir="auto">的動態視覺。</p><h3 id="3ef4ce22-6f10-80dc-8a45-ddf4fb64650d" class="" dir="auto">作品特色</h3><p id="3ef4ce22-6f10-8057-a704-ed08ee246472" class="" dir="auto">它很重要的一點是：</p><blockquote id="3ef4ce22-6f10-802a-ab75-fa9402f11c17" class="" dir="auto"><strong>把冰冷的數據轉換成自然景觀。</strong></blockquote><p id="3ef4ce22-6f10-80ed-a327-c492823c6758" class="" dir="auto">原本我們看到的是：</p><blockquote id="3ef4ce22-6f10-8010-af86-dd9093c177a7" class="" dir="auto">數字、比例、碳排資料</blockquote><p id="3ef4ce22-6f10-80f4-8568-ecc83703a63a" class="" dir="auto">經過設計後卻變成：</p><blockquote id="3ef4ce22-6f10-80b4-95a0-f9c9e814bc7a" class="" dir="auto">水流、地景、光影</blockquote><p id="3ef4ce22-6f10-80de-8ceb-dc23a94beeee" class="" dir="auto">讓數據不只是「資訊」，而變成具有情感與美感的視覺經驗。</p><hr id="3ef4ce22-6f10-80da-a299-e2d903b4f6a6" dir="auto"/><h1 id="3ef4ce22-6f10-8069-8e30-c98baeaa7c7a" class="" dir="auto">五、A9 最有感的互動：碳排負重</h1><p id="3ef4ce22-6f10-8009-934c-f172ea349470" class="" dir="auto">「行動演算區」把抽象的碳排數據直接轉換成<strong>實際可以感受到的重量</strong>。</p><p id="3ef4ce22-6f10-80f8-af2d-d2334f8a2f82" class="" dir="auto">整個裝置涵蓋：</p><blockquote id="3ef4ce22-6f10-8063-b066-c087491b09a8" class="" dir="auto"><strong>食 × 衣 × 住 × 行</strong></blockquote><p id="3ef4ce22-6f10-8006-94e6-e221a00417e6" class="" dir="auto">四大生活面向，共有 <strong>24 組互動模組</strong>。</p><p id="3ef4ce22-6f10-8080-8bcf-e3c3e39b4619" class="" dir="auto">例如觀眾拉動標示：</p><ul id="3ef4ce22-6f10-80d1-b789-fff2e20be007" class="bulleted-list" dir="auto"><li style="list-style-type:disc">點外送</li></ul><ul id="3ef4ce22-6f10-807f-a644-dbb86e7690e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">購買快時尚</li></ul><p id="3ef4ce22-6f10-80a0-98ef-ec7b69ff2c61" class="" dir="auto">等日常行為的拉筒時，裝置會提供相對應的拉力。</p><p id="3ef4ce22-6f10-80f3-9142-d90402d67f20" class="" dir="auto">因此原本只是：</p><blockquote id="3ef4ce22-6f10-802d-a9e7-e84ba8a7d800" class="" dir="auto">「這個行為會產生碳排。」</blockquote><p id="3ef4ce22-6f10-8033-a800-fbd9ed1c2d8e" class="" dir="auto">變成：</p><blockquote id="3ef4ce22-6f10-8022-98a6-e868040c16c1" class="" dir="auto"><strong>「我真的感受到這個行為的重量。」</strong></blockquote><p id="3ef4ce22-6f10-8043-9299-e701a8f1e12f" class="" dir="auto">因為「碳排」原本是一個看不見、摸不到的概念，但是透過身體的力量，讓我真正產生了感覺。</p><hr id="3ef4ce22-6f10-802f-b6d7-cc4928f3d78f" dir="auto"/><h1 id="3ef4ce22-6f10-8087-8088-cad0819d21bf" class="" dir="auto">六、A9 的另一項互動：城市演算</h1><p id="3ef4ce22-6f10-800e-9181-c65316b5eb11" class="" dir="auto">「城市演算」使用<strong>七巧板拼組</strong>的概念。</p><p id="3ef4ce22-6f10-8047-a05e-c24cc913f6a6" class="" dir="auto">觀眾可以透過選擇不同的減碳生活方式，進行城市拼圖式的組合。</p><p id="3ef4ce22-6f10-80a8-967d-e1661c5baf18" class="" dir="auto">例如：</p><blockquote id="3ef4ce22-6f10-801c-8dad-d08e68cb9f8a" class="" dir="auto">選擇在地蔬食等減碳生活</blockquote><p id="3ef4ce22-6f10-803c-bb2c-f96d441aeebd" class="" dir="auto">就會成為城市拼圖的一部分。</p><p id="3ef4ce22-6f10-80ea-9ff7-e26ff98f14e2" class="" dir="auto">這個設計想傳達：</p><blockquote id="3ef4ce22-6f10-804e-af4f-d752fb626353" class="" dir="auto"><strong>淨零並不是某一個人的事情，而是需要許多人的選擇共同形成。</strong></blockquote><p id="3ef4ce22-6f10-8089-9634-e1e46e20fd64" class="" dir="auto">因此可以理解成：</p><blockquote id="3ef4ce22-6f10-80d9-9022-f37222fe5b38" class="" dir="auto"><strong>個人行動 → 集體選擇 → 城市結果</strong></blockquote><hr id="3ef4ce22-6f10-8067-92d1-eabfb9a71a79" dir="auto"/><h1 id="3ef4ce22-6f10-80e4-93c9-ebbe0203032a" class="" dir="auto">七、A9：城市採礦咖啡廳</h1><p id="3ef4ce22-6f10-8018-a025-f8deb9cefb1a" class="" dir="auto">展覽最後還有「城市採礦咖啡廳」，將循環材料真正帶入生活場景。</p><p id="3ef4ce22-6f10-80f5-b8b2-e741ca9bbe74" class="" dir="auto">其中包括：</p><ul id="3ef4ce22-6f10-805e-b4bd-d383fc13b1be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">回收電子廢棄物製成的人造石吧台</li></ul><ul id="3ef4ce22-6f10-808b-a151-f8e6c27e106f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">100% 回收再生材料 3D 列印座椅</li></ul><ul id="3ef4ce22-6f10-801f-8c6d-d8e1b06605ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">廢棄尿布再生紙漿製成的吊燈《Material Flow》</li></ul><ul id="3ef4ce22-6f10-8000-9385-d67a84c5f3aa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">桃園循環杯租借服務</li></ul><ul id="3ef4ce22-6f10-807e-9e5b-f8a518683f65" class="bulleted-list" dir="auto"><li style="list-style-type:disc">咖啡生命週期碳足跡分析</li></ul><p id="3ef4ce22-6f10-8011-ac0e-e6ebe54c97f4" class="" dir="auto">這讓「循環材料」不只是展覽中的概念，而是被放到：</p><blockquote id="3ef4ce22-6f10-80fb-8641-dc70bd692b92" class="" dir="auto"><strong>喝咖啡、坐下來休息</strong></blockquote><p id="3ef4ce22-6f10-804b-8889-e82ba24b3267" class="" dir="auto">這種很日常的情境裡。</p><p id="3ef4ce22-6f10-8088-ae0d-f7ef2e1f0fd1" class="" dir="auto">因此也呼應了 A9 的核心：</p><blockquote id="3ef4ce22-6f10-80dc-a7c9-d2440b82e8ae" class="" dir="auto"><strong>永續不是遙遠的科技，而是可以回到日常生活中的選擇。</strong></blockquote><hr id="3ef4ce22-6f10-80f0-905f-e05a8354e147" dir="auto"/><h1 id="3ef4ce22-6f10-8080-9e81-c5cbec50b368" class="" dir="auto">八、實際看展：A9 的感受</h1><p id="3ef4ce22-6f10-80f5-ae88-cdb906f12fa6" class="" dir="auto">到了 A9，我實際體驗了各種互動裝置，確實感受到我們日常生活中的小事會產生許多碳排，對環境造成負擔。</p><p id="3ef4ce22-6f10-80f0-9db1-cd8c780ffed4" class="" dir="auto">原本「碳排」是一個比較抽象的概念，只看到數字時不一定能產生深刻的感受。</p><p id="3ef4ce22-6f10-808b-83ee-f5fdcb478128" class="" dir="auto">但透過互動裝置，我不只是：</p><blockquote id="3ef4ce22-6f10-8011-a5c3-d3e9ee204239" class="" dir="auto"><strong>看到資訊</strong></blockquote><p id="3ef4ce22-6f10-8097-b0b2-f914b6b148a5" class="" dir="auto">而是：</p><blockquote id="3ef4ce22-6f10-806b-9ee4-dcfecc3571a8" class="" dir="auto"><strong>親自操作 → 得到回應 → 感受到影響 → 理解理念</strong></blockquote><p id="3ef4ce22-6f10-801d-88b9-fc268e8dd1ef" class="" dir="auto">因此，我認為這些互動設計是有效且成功的。</p><p id="3ef4ce22-6f10-80cc-9429-d208181ea95b" class="" dir="auto">它沒有單純透過文字告訴觀眾「我們應該減碳」，而是將抽象的環境議題轉換成可以親身感受的體驗。</p><hr id="3ef4ce22-6f10-80d4-8732-fa4622f53928" dir="auto"/><h1 id="3ef4ce22-6f10-8099-9291-fb520567c67c" class="" dir="auto">九、A9 的反思：大型永續裝置本身是否也會產生碳排？</h1><p id="3ef4ce22-6f10-807f-8a00-d3e84f816e4a" class="" dir="auto">在參觀 5 公尺高的《末日迭代——生命之樹與工業矩陣》時，我也產生了一個疑問：</p><blockquote id="3ef4ce22-6f10-8075-8ee3-ef4918914b80" class="" dir="auto"><strong>一個以減碳、永續為核心的展覽，製作大型裝置本身是否也會產生許多碳排？</strong></blockquote><p id="3ef4ce22-6f10-80c0-98d7-c01519ca1d56" class="" dir="auto">例如大型裝置可能涉及：</p><ul id="3ef4ce22-6f10-8070-8939-c96b63aa99f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">材料取得</li></ul><ul id="3ef4ce22-6f10-80d4-ba23-c3671138e45b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">材料加工</li></ul><ul id="3ef4ce22-6f10-800c-8569-f9a8e2caa8bf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">運輸</li></ul><ul id="3ef4ce22-6f10-8062-9e48-f6a3908f387f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">製作與施工</li></ul><ul id="3ef4ce22-6f10-80b2-97fa-e5bd51e99bf9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">LED、螢幕與機械設備用電</li></ul><ul id="3ef4ce22-6f10-80b1-8930-e891350edc67" class="bulleted-list" dir="auto"><li style="list-style-type:disc">展覽期間的能源消耗</li></ul><ul id="3ef4ce22-6f10-8050-b80b-cc2b9fdb6f1f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">展覽結束後的拆除與處理</li></ul><p id="3ef4ce22-6f10-80ed-94bf-ed2454958173" class="" dir="auto">因此，雖然展覽希望讓觀眾思考「日常行為造成的環境負擔」，但展覽本身也可能存在環境成本。</p><hr id="3ef4ce22-6f10-80f3-8288-fa76223e05c6" dir="auto"/><h2 id="3ef4ce22-6f10-805e-97cc-ccb17d0cb4c7" class="" dir="auto">1. 這是否代表展覽與永續理念矛盾？</h2><p id="3ef4ce22-6f10-806e-94c6-fbf2bb942fcd" class="" dir="auto">我認為不能直接說它與永續理念完全矛盾。</p><p id="3ef4ce22-6f10-8072-bfb9-d97ce2a3ac4c" class="" dir="auto">因為《生命之樹》本身就使用了<strong>報廢車體零件</strong>等材料，而展覽其他部分也使用電子廢棄物、再生材料與廢棄尿布再生紙漿等循環材料。</p><p id="3ef4ce22-6f10-80d3-be03-eb48f09f7103" class="" dir="auto">但這仍然讓我想到：</p><blockquote id="3ef4ce22-6f10-8069-bd20-e519ce3e106d" class="" dir="auto"><strong>使用回收材料，不代表作品完全沒有碳排。</strong></blockquote><p id="3ef4ce22-6f10-80e1-81aa-edb24e243443" class="" dir="auto">因此，我認為更值得思考的是：</p><blockquote id="3ef4ce22-6f10-8099-919a-fdb657877b3e" class="" dir="auto"><strong>一件永續設計是否應該考慮從製作、運輸、使用到拆除的完整生命週期？</strong></blockquote><p id="3ef4ce22-6f10-80df-8642-ca122f7b1199" class="" dir="auto">這讓我從原本的「欣賞設計」進一步開始思考：</p><blockquote id="3ef4ce22-6f10-8081-909b-e767909742cf" class="" dir="auto"><strong>設計本身是不是也應該對自己的環境影響負責？</strong></blockquote><h2 id="3f64ce22-6f10-80d7-92aa-fcdd988e400e" class="" dir="auto">2. 對「永續設計」的重新理解</h2><p id="3f64ce22-6f10-8021-afb2-df46af40891b" class="" dir="auto">這次參觀讓我發現，永續設計不只是：</p><blockquote id="3f64ce22-6f10-80c3-9a77-e0707133f961" class="" dir="auto">使用回收材料<p id="3f64ce22-6f10-8061-a847-f8e9119d6638" class="" dir="auto">＋</p><p id="3f64ce22-6f10-8015-aa48-cad058236f68" class="" dir="auto">呈現環保概念</p></blockquote><p id="3f64ce22-6f10-8063-b1ec-da5e42917999" class="" dir="auto">而是可以進一步思考：</p><blockquote id="3f64ce22-6f10-800d-84e6-eb95e102ec36" class="" dir="auto"><strong>一件作品從誕生到結束，是否都盡可能減少對環境的負擔？</strong></blockquote><p id="3f64ce22-6f10-8058-82dd-e3f049de3b9d" class="" dir="auto">因此，未來如果看到類似的永續展覽，我也會開始注意：</p><ul id="3f64ce22-6f10-808b-852d-fca76ed2d546" class="bulleted-list" dir="auto"><li style="list-style-type:disc">裝置使用什麼材料？</li></ul><ul id="3f64ce22-6f10-80a2-9f3f-d8d79ed5a433" class="bulleted-list" dir="auto"><li style="list-style-type:disc">材料是否能再次使用？</li></ul><ul id="3f64ce22-6f10-8037-b585-f64c7038fbc1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">裝置需要多少能源？</li></ul><ul id="3f64ce22-6f10-80d6-9805-f938619529d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">展覽結束後作品去哪裡？</li></ul><ul id="3f64ce22-6f10-80d9-a690-c305501b2ba5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">是否有公開展覽本身的碳足跡？</li></ul><p id="3f64ce22-6f10-80a9-ae58-e5fd3dd38b3e" class="" dir="auto">這讓我從「欣賞設計」進一步開始思考「設計本身」。</p><hr id="3ef4ce22-6f10-8082-972f-ed9a8cca0248" dir="auto"/><h1 id="3ef4ce22-6f10-802b-8ed1-d2bbaa2232b4" class="" dir="auto">十、A7《好市有戲》</h1><h2 id="3ef4ce22-6f10-80bd-9386-cf9566d04fad" class="" dir="auto">1. 展覽基本資料</h2><h3 id="3ef4ce22-6f10-8043-b30a-d660f42bd6d9" class="" dir="auto">主題</h3><p id="3ef4ce22-6f10-80ee-ba50-f151be918c90" class="" dir="auto"><strong>《好市有戲》</strong></p><h3 id="3ef4ce22-6f10-80db-8727-fe81260872a1" class="" dir="auto">副標</h3><p id="3ef4ce22-6f10-807c-a547-de28c4f91ffc" class="" dir="auto"><strong>賣動流</strong></p><h3 id="3ef4ce22-6f10-8057-83bc-d539e280f737" class="" dir="auto">地點</h3><p id="3ef4ce22-6f10-8037-bec2-e800c675176d" class="" dir="auto">桃園會展中心</p><h3 id="3ef4ce22-6f10-8026-b0d6-feba8374f958" class="" dir="auto">策展單位</h3><p id="3ef4ce22-6f10-8090-9afa-d45b0d84e20c" class="" dir="auto"><strong>平凡製作 studio ordinary</strong></p><p id="3ef4ce22-6f10-80e2-b558-c2896ea4a9e7" class="" dir="auto">平凡製作擅長透過編輯與企畫方式整理內容，將看似平凡的日常轉化成具有故事性的展覽體驗。</p><h3 id="3ef4ce22-6f10-8033-865a-d8addf74c640" class="" dir="auto">策展人</h3><p id="3ef4ce22-6f10-8031-a438-d78b8ee23c96" class="" dir="auto"><strong>黃銘彰</strong></p><p id="3ef4ce22-6f10-8082-bc2d-df444b33f154" class="" dir="auto">黃銘彰為平凡製作創辦人暨創意總監，長期關注地方，擅長從內容出發整理地方故事，並轉化為現場展覽。</p><h3 id="3ef4ce22-6f10-807d-a60d-e40f48d0cab9" class="" dir="auto">展場設計</h3><p id="3ef4ce22-6f10-80bb-a317-f0942e9a15d9" class="" dir="auto"><strong>草原市務所 UMEADOW</strong></p><p id="3ef4ce22-6f10-80ef-ba3e-c3be4ccf0f82" class="" dir="auto">草原市務所專注於建築專業與策展思維，擅長將議題轉化為容易體驗的空間，讓人與內容產生連結。</p><h3 id="3ef4ce22-6f10-805c-8f91-d08458969d94" class="" dir="auto">其他創作團隊</h3><ul id="3ef4ce22-6f10-80c9-9420-f0c864b2f1a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主視覺與展場視覺設計：童園婷</li></ul><ul id="3ef4ce22-6f10-805d-be7b-d1553a6ddf0d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">人物插畫：陳宏蕓</li></ul><ul id="3ef4ce22-6f10-80d0-ba66-dc634652f947" class="bulleted-list" dir="auto"><li style="list-style-type:disc">音訊剪輯：9m</li></ul><ul id="3ef4ce22-6f10-8062-8784-deb181b89e56" class="bulleted-list" dir="auto"><li style="list-style-type:disc">展場視覺應用：張翔</li></ul><ul id="3ef4ce22-6f10-801a-899c-edc1007525ef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">展覽影像製作：黑鳥音像、艾迪雀影像有限公司</li></ul><p id="3ef4ce22-6f10-8029-a4ce-f307f17d5bad" class="" dir="auto">因此，A7 同樣不是單純由一位設計師完成，而是由：</p><blockquote id="3ef4ce22-6f10-8028-b36a-ed9e66f1c983" class="" dir="auto"><strong>策展 × 空間 × 視覺 × 插畫 × 音訊 × 影像</strong></blockquote><p id="3ef4ce22-6f10-80e5-930c-e4a35756e2e7" class="" dir="auto">共同建立完整的展覽體驗。</p><hr id="3ef4ce22-6f10-8017-90f0-f1e6155fe312" dir="auto"/><h1 id="3ef4ce22-6f10-8020-8d4d-fb2661c22dbb" class="" dir="auto">十一、A7 的創作動機與核心概念</h1><p id="3ef4ce22-6f10-800b-ab91-df988eb3dd3f" class="" dir="auto">A7 從桃園出發，走進台灣不同的代表性商圈與市場。</p><p id="3ef4ce22-6f10-80d4-8fea-eb5bf934bb67" class="" dir="auto">它把市場想像成：</p><blockquote id="3ef4ce22-6f10-8051-8e63-e2eeee8f524c" class="" dir="auto"><strong>一座城市舞台。</strong></blockquote><p id="3ef4ce22-6f10-8022-b573-f231554f739b" class="" dir="auto">每天都有不同的人登場：</p><ul id="3ef4ce22-6f10-807e-9ab1-e001fdeaa258" class="bulleted-list" dir="auto"><li style="list-style-type:disc">店家開門</li></ul><ul id="3ef4ce22-6f10-80a4-9aa4-d9ebee70c7d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">攤商進貨</li></ul><ul id="3ef4ce22-6f10-8094-8bb5-e95db6b3c64c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">消費者購物</li></ul><ul id="3ef4ce22-6f10-807d-90f6-f62bb1fb2582" class="bulleted-list" dir="auto"><li style="list-style-type:disc">居民經過</li></ul><ul id="3ef4ce22-6f10-80c3-8ea3-c9489452c3b1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設計師加入</li></ul><ul id="3ef4ce22-6f10-8087-9280-e9cb0131d5d4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">新的服務出現</li></ul><p id="3ef4ce22-6f10-80da-a185-f8c0a0000151" class="" dir="auto">因此市場不只是「買東西的地方」，而是一個由：</p><blockquote id="3ef4ce22-6f10-804d-a6fe-e8be75d6ec1f" class="" dir="auto"><strong>人 × 場域 × 服務</strong></blockquote><p id="3ef4ce22-6f10-80c3-936c-eff7920f4505" class="" dir="auto">共同形成的生活空間。</p><p id="3ef4ce22-6f10-8082-bfe0-f94d2f6f8ae6" class="" dir="auto">官方也將展覽描述為從經營者、消費者與設計師等不同角度，看見設計、空間與人的故事如何改變商圈與市場的日常。</p><hr id="3ef4ce22-6f10-8030-8fcf-f6fffc4be911" dir="auto"/><h1 id="3ef4ce22-6f10-80b7-9a36-cc12eb5563a7" class="" dir="auto">十二、A7 的展場設計：菜籃成為空間</h1><p id="3ef4ce22-6f10-8098-a464-f78c0f3fd930" class="" dir="auto">A7 最具辨識度的設計之一，就是使用<strong>市場常見的菜籃</strong>作為展場設計元素。</p><p id="3ef4ce22-6f10-804d-86c3-c8d6998b746e" class="" dir="auto">原本的菜籃是：</p><blockquote id="3ef4ce22-6f10-808a-a387-e9921efeec63" class="" dir="auto"><strong>市場中的功能性物件</strong></blockquote><p id="3ef4ce22-6f10-806c-93fa-e4e1e43d6589" class="" dir="auto">經過設計之後變成：</p><blockquote id="3ef4ce22-6f10-80f7-975d-fb664e23c9db" class="" dir="auto"><strong>展場中的空間與視覺元素</strong></blockquote><p id="3ef4ce22-6f10-8026-80d4-c5e99eebddf6" class="" dir="auto">也就是：</p><blockquote id="3ef4ce22-6f10-80fb-9c18-d2838a8a26f2" class="" dir="auto"><strong>日常物件 → 設計素材 → 空間語言</strong></blockquote><p id="3ef4ce22-6f10-8004-8c98-eef2edec10c2" class="" dir="auto">官方也特別指出，展場運用市場常見的菜籃，打造開放式的觀展體驗。</p><p id="3ef4ce22-6f10-805b-80a0-d5a94f9a736f" class="" dir="auto">這是一個很有意思的設計轉譯：</p><p id="3ef4ce22-6f10-8072-af8f-c98248c1aec7" class="" dir="auto">設計師不需要另外創造一個「看起來像市場」的裝置，而是直接把市場裡真實存在的物件帶進展覽。</p><hr id="3ef4ce22-6f10-807e-9f9d-f42355f6645b" dir="auto"/><h1 id="3ef4ce22-6f10-8007-803e-d056ca28efca" class="" dir="auto">十三、A7 的色彩觀察：綠色與黃色菜籃</h1><p id="3ef4ce22-6f10-80ce-a8a8-f08ee649bcb9" class="" dir="auto">我在現場注意到，A7 大量使用<strong>綠色菜籃</strong>，並穿插少量<strong>黃色菜籃</strong>。</p><p id="3ef4ce22-6f10-803d-b305-c2dd9ee229e1" class="" dir="auto">目前官方資料沒有明確說明兩種顏色各自代表什麼，因此以下主要是從視覺設計角度進行觀察。</p><h2 id="3ef4ce22-6f10-80b4-b79e-fa4543bd5750" class="" dir="auto">1. 綠色</h2><p id="3ef4ce22-6f10-809c-a065-ed55eb87e215" class="" dir="auto">大量綠色容易讓人聯想到：</p><ul id="3ef4ce22-6f10-80fd-94e8-e6a2829a8067" class="bulleted-list" dir="auto"><li style="list-style-type:disc">自然</li></ul><ul id="3ef4ce22-6f10-8000-96fe-cf5441b72c6c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">生鮮</li></ul><ul id="3ef4ce22-6f10-8057-8082-c0f5a4699ffc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">蔬菜</li></ul><ul id="3ef4ce22-6f10-80d6-bbd7-da20fceeee17" class="bulleted-list" dir="auto"><li style="list-style-type:disc">健康</li></ul><ul id="3ef4ce22-6f10-8002-82a7-f583c43e38e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活力</li></ul><ul id="3ef4ce22-6f10-8093-94fa-ea2b27e27142" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日常生活</li></ul><p id="3ef4ce22-6f10-8032-a670-f5b86b6ab305" class="" dir="auto">而這些元素都與市場十分接近。</p><p id="3ef4ce22-6f10-80ac-a83e-dfb948b9ba7c" class="" dir="auto">因此可以形成：</p><blockquote id="3ef4ce22-6f10-8018-ab51-dd2c73681684" class="" dir="auto"><strong>綠色 → 生鮮 → 市場 → 日常生活</strong></blockquote><p id="3ef4ce22-6f10-8038-b374-e1752916ab4a" class="" dir="auto">的視覺聯想。</p><hr id="3ef4ce22-6f10-809a-b574-e2e6b4a4f585" dir="auto"/><h2 id="3ef4ce22-6f10-80af-9072-dca032e25e67" class="" dir="auto">2. 黃色</h2><p id="3ef4ce22-6f10-8069-a042-fbcc9be48234" class="" dir="auto">黃色菜籃數量相對較少，因此在大量綠色之中會形成視覺焦點。</p><p id="3ef4ce22-6f10-8025-87a6-d1cfc55a09da" class="" dir="auto">可以理解為：</p><blockquote id="3ef4ce22-6f10-80d1-8583-c0126eb18fee" class="" dir="auto"><strong>綠色＝主要視覺語言</strong><p id="3ef4ce22-6f10-80b1-9de1-d04dd3dc5a34" class="" dir="auto"><strong>黃色＝少量強調色</strong></p></blockquote><p id="3ef4ce22-6f10-807f-a57d-e1d2bf4fbedc" class="" dir="auto">這樣的搭配可以讓空間產生：</p><ul id="3ef4ce22-6f10-8001-88cb-d994e8f6162e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">視覺層次</li></ul><ul id="3ef4ce22-6f10-8048-8916-c05ba9e87f12" class="bulleted-list" dir="auto"><li style="list-style-type:disc">節奏</li></ul><ul id="3ef4ce22-6f10-807e-9dbb-d7dab3f872a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活潑感</li></ul><ul id="3ef4ce22-6f10-806f-947a-c03c6d6f1136" class="bulleted-list" dir="auto"><li style="list-style-type:disc">視線焦點</li></ul><p id="3ef4ce22-6f10-80bc-92ec-f0cf0c8c9595" class="" dir="auto">因此，我認為黃色不一定需要具有特定象徵意義，也可能主要是為了在大量綠色中製造變化。</p><hr id="3ef4ce22-6f10-800a-896e-e239773b5e72" dir="auto"/><h1 id="3ef4ce22-6f10-80e8-aa5c-f82f1297f3f1" class="" dir="auto">十四、A7 如何呈現台灣各地市場？</h1><p id="3ef4ce22-6f10-8083-97f8-d6d408cdee34" class="" dir="auto">A7 並不是只介紹桃園。</p><p id="3ef4ce22-6f10-807f-901e-ef6138d74eb4" class="" dir="auto">展覽串聯了：</p><ul id="3ef4ce22-6f10-80cd-be5d-e3377dcf4dd5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">桃園中原商圈</li></ul><ul id="3ef4ce22-6f10-80c1-96d2-c226375f1647" class="bulleted-list" dir="auto"><li style="list-style-type:disc">臺北水源市場</li></ul><ul id="3ef4ce22-6f10-8051-a9b0-fd7e94bc1503" class="bulleted-list" dir="auto"><li style="list-style-type:disc">新北平溪商圈</li></ul><ul id="3ef4ce22-6f10-80e5-8858-c61c901ef030" class="bulleted-list" dir="auto"><li style="list-style-type:disc">宜蘭南方澳商圈</li></ul><ul id="3ef4ce22-6f10-8054-8a5b-f4b263bc3e69" class="bulleted-list" dir="auto"><li style="list-style-type:disc">臺中第二市場</li></ul><ul id="3ef4ce22-6f10-80ad-b1bd-f73d16e88ea9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">彰化小西商圈</li></ul><ul id="3ef4ce22-6f10-80cd-b71c-e1731c55c832" class="bulleted-list" dir="auto"><li style="list-style-type:disc">臺南國華友愛商圈</li></ul><ul id="3ef4ce22-6f10-805d-b14a-f8934b9e5e89" class="bulleted-list" dir="auto"><li style="list-style-type:disc">臺南孔廟商圈</li></ul><ul id="3ef4ce22-6f10-80e0-8b59-cf93814ee326" class="bulleted-list" dir="auto"><li style="list-style-type:disc">高雄哈瑪星商圈</li></ul><ul id="3ef4ce22-6f10-80ee-bf73-c950afdfc579" class="bulleted-list" dir="auto"><li style="list-style-type:disc">高雄旗山商圈</li></ul><ul id="3ef4ce22-6f10-80ee-b38e-fda971cbc04a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">屏東勝利商圈</li></ul><p id="3ef4ce22-6f10-80c7-bd6a-e5d6b69a2a6a" class="" dir="auto">透過這些不同地方，讓觀眾看到：</p><blockquote id="3ef4ce22-6f10-8080-ae49-f720557a05bb" class="" dir="auto"><strong>每個市場都有自己的地方特色，但背後都存在人、空間、商業與生活之間的關係。</strong></blockquote><hr id="3ef4ce22-6f10-80e6-980e-ee38cf9f22b5" dir="auto"/><h1 id="3ef4ce22-6f10-805d-873d-f27866a02a40" class="" dir="auto">十五、A7 的互動與呈現方式</h1><blockquote id="3ef4ce22-6f10-806c-a974-f82dd2a1914d" class="" dir="auto"><strong>A7 比較偏向觀看與閱讀</strong></blockquote><p id="3ef4ce22-6f10-8081-af8e-c30ea87c6a01" class="" dir="auto">A7 主要透過：</p><ul id="3ef4ce22-6f10-8073-ab2d-fce442bb4706" class="bulleted-list" dir="auto"><li style="list-style-type:disc">空間設計</li></ul><ul id="3ef4ce22-6f10-80c0-97db-e7f1356c8443" class="bulleted-list" dir="auto"><li style="list-style-type:disc">菜籃</li></ul><ul id="3ef4ce22-6f10-80c6-9557-d61b7e853ac7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海報</li></ul><ul id="3ef4ce22-6f10-80ee-a49d-daf249835961" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字</li></ul><ul id="3ef4ce22-6f10-80b8-99aa-c0d09947ad87" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖片</li></ul><ul id="3ef4ce22-6f10-80d1-bb6a-c1a41d60fb9d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">地方故事</li></ul><ul id="3ef4ce22-6f10-8080-86b9-eeb28eadee5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">市場案例</li></ul><p id="3ef4ce22-6f10-80db-9831-ea2b040a5e9c" class="" dir="auto">來傳達內容。</p><p id="3ef4ce22-6f10-803d-8a6b-e9733c757e1c" class="" dir="auto">因此觀眾比較像：</p><blockquote id="3ef4ce22-6f10-80d6-a36e-fc4881d5eb52" class="" dir="auto"><strong>觀看者、閱讀者。</strong></blockquote><hr id="3ef4ce22-6f10-8045-abe7-f424574458e1" dir="auto"/><h1 id="3ef4ce22-6f10-805a-acb5-c8b33c54fdc6" class="" dir="auto">十六、A7 的反思與看法</h1><p id="3ef4ce22-6f10-800f-ba08-dcde73b6cdaf" class="" dir="auto">我覺得 A7 整個展區的外觀設計很有特色，但是相比 A9，少了一些互動設計，多是觀看海報上的文字與圖片來理解內容。</p><p id="3ef4ce22-6f10-8061-9273-f9f06c3f24c5" class="" dir="auto">雖然這樣的方式可以完整傳遞資訊，但相較之下少了一些體驗感，因此我認為：</p><blockquote id="3ef4ce22-6f10-80c4-a392-c85963526843" class="" dir="auto"><strong>觀眾的感受與記憶可能會比較不深刻。</strong></blockquote><p id="3ef4ce22-6f10-80a4-9166-c5cb4a9585f4" class="" dir="auto">這也讓我開始思考：</p><blockquote id="3ef4ce22-6f10-801f-bf14-d792e408518f" class="" dir="auto"><strong>如果增加互動設計，是不是會比單純透過視覺呈現更有效果，也更有趣？</strong></blockquote><p id="3ef4ce22-6f10-809e-b61c-f366ed618e86" class="" dir="auto">例如可以增加：</p><ul id="3ef4ce22-6f10-80c6-980e-f4ae4c305cc3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">模擬市場經營的互動</li></ul><ul id="3ef4ce22-6f10-80aa-a0d8-e9509c4fe9ef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓觀眾選擇自己熟悉的市場</li></ul><ul id="3ef4ce22-6f10-809b-8505-dc9c5a4d3eab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">聆聽不同攤商的故事</li></ul><ul id="3ef4ce22-6f10-8038-87e2-d1eacb981447" class="bulleted-list" dir="auto"><li style="list-style-type:disc">模擬市場動線</li></ul><ul id="3ef4ce22-6f10-80fe-8919-d162d4fe8ec1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">分享自己的市場記憶</li></ul><p id="3ef4ce22-6f10-80ac-8482-dc8f8ff4cba6" class="" dir="auto">如此一來，就可以從：</p><blockquote id="3ef4ce22-6f10-808f-87cf-c5dd0340a27c" class="" dir="auto"><strong>「觀看市場」</strong></blockquote><p id="3ef4ce22-6f10-80a5-9aba-e04c212137ee" class="" dir="auto">變成：</p><blockquote id="3ef4ce22-6f10-8070-86f1-f3d973778221" class="" dir="auto"><strong>「參與市場」</strong></blockquote><p id="3ef4ce22-6f10-807d-9bf1-fdd69a3e0f33" class="" dir="auto">讓觀眾與地方產生更直接的連結。</p><hr id="3ef4ce22-6f10-800e-a3df-c507f3594d03" dir="auto"/><h1 id="3ef4ce22-6f10-80b1-bed8-e08ba49f1d26" class="" dir="auto">十七、互動並不是越多越好</h1><p id="3ef4ce22-6f10-80cc-adeb-dbda418d9781" class="" dir="auto">這次比較 A7 與 A9 後，我也發現：</p><blockquote id="3ef4ce22-6f10-80d2-a4c5-dc35d7f83674" class="" dir="auto"><strong>互動設計並不是越多越好。</strong></blockquote><p id="3ef4ce22-6f10-8091-be53-fb76f773156d" class="" dir="auto">如果互動只是為了讓觀眾「玩」，卻沒有與展覽主題產生關係，反而可能讓觀眾只記得遊戲，而忘記展覽真正想傳達的內容。</p><p id="3ef4ce22-6f10-80e1-8f8d-cde275906d0e" class="" dir="auto">A9 的互動之所以讓我印象深刻，是因為：</p><blockquote id="3ef4ce22-6f10-8010-a7ce-f48162259de7" class="" dir="auto"><strong>互動本身就是理念的一部分。</strong></blockquote><p id="3ef4ce22-6f10-802b-b2ba-e68d094d5e8f" class="" dir="auto">例如「碳排負重」不是單純讓觀眾玩拉力裝置，而是透過「重量」讓觀眾理解碳排。</p><p id="3ef4ce22-6f10-80b0-964b-e0eb5669e977" class="" dir="auto">因此，如果 A7 要增加互動，我認為也應該讓互動與：</p><blockquote id="3ef4ce22-6f10-80db-b5ff-cc005c0119b8" class="" dir="auto"><strong>市場 × 商圈 × 地方記憶 × 人與人的關係</strong></blockquote><p id="3ef4ce22-6f10-801f-8b0b-db343d81a443" class="" dir="auto">產生直接連結。</p><hr id="3ef4ce22-6f10-8066-b4c6-e7f4cc1c7f65" dir="auto"/><h1 id="3ef4ce22-6f10-8073-b7d3-fa24aefdb0c6" class="" dir="auto">十八、A7 × A9：創作與體驗方式比較</h1><table id="3ef4ce22-6f10-80f4-873f-dc6928c5b1bc" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3ef4ce22-6f10-8011-9fb0-c8f592578b0a" dir="ltr"><th id="hPVZ" class="simple-table-header-color simple-table-header">比較項目</th><th id="EDqe" class="simple-table-header-color simple-table-header">A7《好市有戲》</th><th id="uK&gt;P" class="simple-table-header-color simple-table-header">A9《桃園演算室》</th></tr></thead><tbody><tr id="3ef4ce22-6f10-8019-b6e1-ff9f5c02cf62" dir="ltr"><td id="hPVZ" class="">核心主題</td><td id="EDqe" class="">市場、商圈、地方生活</td><td id="uK&gt;P" class="">數據、科技、環境、永續</td></tr><tr id="3ef4ce22-6f10-8064-b8d4-dfeecd678009" dir="ltr"><td id="hPVZ" class="">策展單位</td><td id="EDqe" class="">平凡製作</td><td id="uK&gt;P" class="">留白計畫</td></tr><tr id="3ef4ce22-6f10-8009-9357-c26456637045" dir="ltr"><td id="hPVZ" class="">策展人</td><td id="EDqe" class="">黃銘彰</td><td id="uK&gt;P" class="">李姿穎</td></tr><tr id="3ef4ce22-6f10-8090-a080-c3d09409474a" dir="ltr"><td id="hPVZ" class="">空間設計</td><td id="EDqe" class="">草原市務所</td><td id="uK&gt;P" class="">太太設計先生</td></tr><tr id="3ef4ce22-6f10-80e8-814f-ea40481fa318" dir="ltr"><td id="hPVZ" class="">主要素材</td><td id="EDqe" class="">菜籃、市場元素、地方故事</td><td id="uK&gt;P" class="">數據、光影、螢幕、循環材料</td></tr><tr id="3ef4ce22-6f10-80c1-9a45-ec3029021e00" dir="ltr"><td id="hPVZ" class="">創作出發點</td><td id="EDqe" class="">從日常市場理解地方</td><td id="uK&gt;P" class="">從日常行為理解碳排與城市</td></tr><tr id="3ef4ce22-6f10-80cc-8fe3-feefbaf3bc4d" dir="ltr"><td id="hPVZ" class="">主要呈現</td><td id="EDqe" class="">空間、文字、圖片、故事</td><td id="uK&gt;P" class="">互動、演算、新媒體、裝置</td></tr><tr id="3ef4ce22-6f10-80b9-9248-eef476355623" dir="ltr"><td id="hPVZ" class="">觀眾角色</td><td id="EDqe" class="">觀看者、閱讀者</td><td id="uK&gt;P" class="">操作者、參與者</td></tr><tr id="3ef4ce22-6f10-802f-889b-e3f254e522cb" dir="ltr"><td id="hPVZ" class="">設計特色</td><td id="EDqe" class="">平凡物件重新轉化</td><td id="uK&gt;P" class="">抽象數據轉化成體驗</td></tr><tr id="3ef4ce22-6f10-809e-81d5-fb4cb531c301" dir="ltr"><td id="hPVZ" class="">主要互動</td><td id="EDqe" class="">相對較少</td><td id="uK&gt;P" class="">非常豐富</td></tr><tr id="3ef4ce22-6f10-80f5-a4a5-ecb8d701940a" dir="ltr"><td id="hPVZ" class="">記憶方式</td><td id="EDqe" class="">視覺與故事</td><td id="uK&gt;P" class="">身體感受與即時回饋</td></tr><tr id="3ef4ce22-6f10-8085-8566-c8e53b98008c" dir="ltr"><td id="hPVZ" class="">我的感受</td><td id="EDqe" class="">外觀特色強，但體驗感較少</td><td id="uK&gt;P" class="">互動性高，理念容易被感受到</td></tr><tr id="3ef4ce22-6f10-80e3-afd3-fb6191089583" dir="ltr"><td id="hPVZ" class="">可以思考的問題</td><td id="EDqe" class="">如何讓觀看變成參與？</td><td id="uK&gt;P" class="">如何讓永續理念與設計本身一致？</td></tr></tbody></table><hr id="3ef4ce22-6f10-80a9-9f59-ee1dc0f53259" dir="auto"/><h1 id="3ef4ce22-6f10-80b3-be23-d76a4aacfc6a" class="" dir="auto">十九、從兩個展區看到的設計方法</h1><p id="3ef4ce22-6f10-809f-a0fc-d971288b97d9" class="" dir="auto">透過 A7 與 A9，我開始發現設計不只是「把東西做得漂亮」，而是可以使用不同方式傳達理念。</p><h2 id="3ef4ce22-6f10-8057-ade0-cb637e60f49f" class="" dir="auto">① 把抽象概念變具體</h2><p id="3ef4ce22-6f10-80a0-84f5-edd9ddf2d40e" class="" dir="auto">A9：</p><blockquote id="3ef4ce22-6f10-80f1-9e3a-de401f7fb3b8" class="" dir="auto"><strong>碳排、數據 → 互動、重量、光影</strong></blockquote><p id="3ef4ce22-6f10-8079-8eac-d6b476aead9f" class="" dir="auto">讓原本看不到的東西變得可以感受到。</p><hr id="3ef4ce22-6f10-8075-b68a-c244fba79de6" dir="auto"/><h2 id="3ef4ce22-6f10-80f3-976b-c8c5f763fe48" class="" dir="auto">② 把平凡物件重新詮釋</h2><p id="3ef4ce22-6f10-80f8-bdb6-d719b786b1e3" class="" dir="auto">A7：</p><blockquote id="3ef4ce22-6f10-8080-8e1a-ee530a1bf6b3" class="" dir="auto"><strong>普通菜籃 → 展場空間 → 市場意象</strong></blockquote><p id="3ef4ce22-6f10-8003-9528-e0dc332a043a" class="" dir="auto">讓原本不起眼的日常物件成為設計的一部分。</p><hr id="3ef4ce22-6f10-80cd-8095-f48470e18baf" dir="auto"/><h2 id="3ef4ce22-6f10-8060-95be-c9970d5aa7ff" class="" dir="auto">③ 讓觀眾參與作品</h2><p id="3ef4ce22-6f10-80e6-850b-c72f22f7fc07" class="" dir="auto">A9：</p><blockquote id="3ef4ce22-6f10-80d9-b6fe-fde26599f79a" class="" dir="auto"><strong>觀眾選擇 → 系統演算 → 即時回饋</strong></blockquote><p id="3ef4ce22-6f10-8066-a6fd-e5d86ccf412c" class="" dir="auto">觀眾不再只是觀看者，而成為作品的一部分。</p><hr id="3ef4ce22-6f10-8070-85fc-e1954ffcb67d" dir="auto"/><h2 id="3ef4ce22-6f10-8038-8217-da70fccf72bc" class="" dir="auto">④ 利用色彩建立主題聯想</h2><p id="3ef4ce22-6f10-8014-a8b9-c70ef3abb6e9" class="" dir="auto">A7：</p><blockquote id="3ef4ce22-6f10-80e9-a138-c8a367e9d0da" class="" dir="auto"><strong>綠色＋黃色 → 生鮮、自然、活力、生活感</strong></blockquote><p id="3ef4ce22-6f10-80a0-89a8-d8c6c122e134" class="" dir="auto">色彩不只是裝飾，也能協助建立場域的氣氛與辨識度。</p><hr id="3ef4ce22-6f10-804a-806f-c14885082192" dir="auto"/><h2 id="3ef4ce22-6f10-8097-908d-cbf324cc38c4" class="" dir="auto">⑤ 透過空間進行故事敘事</h2><p id="3ef4ce22-6f10-80c8-9cd2-dab41b48c07f" class="" dir="auto">A7：</p><blockquote id="3ef4ce22-6f10-8062-aa8c-f65594f82ecc" class="" dir="auto"><strong>菜籃 → 市場 → 商圈 → 人 → 地方故事</strong></blockquote><p id="3ef4ce22-6f10-80c9-872c-d429c43028a4" class="" dir="auto">觀眾不是只從文字理解內容，而是在移動與觀看空間的過程中逐漸建立對市場的想像。</p><hr id="3ef4ce22-6f10-8022-b272-dd3b78423ea7" dir="auto"/><h2 id="3ef4ce22-6f10-8019-ac98-c558caece628" class="" dir="auto">⑥ 透過身體感受傳達理念</h2><p id="3ef4ce22-6f10-80f9-86de-cbcb4ca59548" class="" dir="auto">A9：</p><blockquote id="3ef4ce22-6f10-80c2-b282-f832b2bbfa71" class="" dir="auto"><strong>拉動裝置 → 感受到重量 → 理解碳排</strong></blockquote><p id="3ef4ce22-6f10-80dd-b5c9-d1a25e359236" class="" dir="auto">這是我認為 A9 最成功的設計之一。</p><p id="3ef4ce22-6f10-802c-a6d3-d3897f164714" class="" dir="auto">它讓「理解」不只是發生在大腦，而是發生在身體上。</p><hr id="3ef4ce22-6f10-8097-b13d-c5f627413fb7" dir="auto"/><h1 id="3ef4ce22-6f10-80d2-a00f-eb75612be34b" class="" dir="auto">生成圖卡</h1><figure id="3ef4ce22-6f10-8073-8cd7-f526eba9ecfc" class="image" style="text-align:left" data-notion-image="2026%E5%8F%B0%E7%81%A3%E8%A8%AD%E8%A8%88%E5%B1%95%E5%8F%83%E8%A7%80%E7%B4%80%E9%8C%84%E8%88%87%E5%BF%83%E5%BE%97.png" dir="ltr"><a href="2026%E5%8F%B0%E7%81%A3%E8%A8%AD%E8%A8%88%E5%B1%95%E5%8F%83%E8%A7%80%E7%B4%80%E9%8C%84%E8%88%87%E5%BF%83%E5%BE%97.png"><img style="width:384px" src="2026%E5%8F%B0%E7%81%A3%E8%A8%AD%E8%A8%88%E5%B1%95%E5%8F%83%E8%A7%80%E7%B4%80%E9%8C%84%E8%88%87%E5%BF%83%E5%BE%97.png"/></a></figure><hr id="3ef4ce22-6f10-8099-b3a7-cd451bf388e9" dir="auto"/><h1 id="3ef4ce22-6f10-80f3-8ed0-eee6fd3f494e" class="" dir="auto">現場拍攝照片</h1><div id="3ef4ce22-6f10-80ea-a103-d9889808bc7e" class="column-list" data-notion-column-list="" dir="auto"><div id="3ef4ce22-6f10-800a-a166-d96e59916186" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3ef4ce22-6f10-80a8-9e28-e7db4534b1d4" class="image" data-notion-image="333557.jpg" dir="ltr"><a href="333557.jpg"><img style="width:288px" src="333557.jpg"/></a><figcaption>桃園會展中心入口</figcaption></figure><figure id="3ef4ce22-6f10-80db-93cc-d48f8de36691" class="image" data-notion-image="333564.jpg" dir="ltr"><a href="333564.jpg"><img style="width:288px" src="333564.jpg"/></a><figcaption>A9《桃園演算室》</figcaption></figure><figure id="3ef4ce22-6f10-8038-ae70-fc727f396a7a" class="image" data-notion-image="333560.jpg" dir="ltr"><a href="333560.jpg"><img style="width:288px" src="333560.jpg"/></a><figcaption>海報說明</figcaption></figure><figure id="3ef4ce22-6f10-8014-b8a2-e732a90a3cb0" class="image" data-notion-image="333563.jpg" dir="ltr"><a href="333563.jpg"><img style="width:288px" src="333563.jpg"/></a><figcaption>城市採礦咖啡廳</figcaption></figure><figure id="3ef4ce22-6f10-80d4-8677-e0d155d3b691" class="image" data-notion-image="333566.jpg" dir="ltr"><a href="333566.jpg"><img style="width:288px" src="333566.jpg"/></a><figcaption>A7《好市有戲》</figcaption></figure><figure id="3ef4ce22-6f10-803d-80c4-eb929c157e30" class="image" data-notion-image="333567.jpg" dir="ltr"><a href="333567.jpg"><img style="width:288px" src="333567.jpg"/></a><figcaption>海報呈現</figcaption></figure><figure id="3ef4ce22-6f10-800e-981b-d7eef04d458a" class="image" data-notion-image="333568.jpg" dir="ltr"><a href="333568.jpg"><img style="width:288px" src="333568.jpg"/></a><figcaption>菜籃佈展</figcaption></figure><figure id="3ef4ce22-6f10-8053-845a-fffca26f89d8" class="image" data-notion-image="333572.jpg" dir="ltr"><a href="333572.jpg"><img style="width:288px" src="333572.jpg"/></a><figcaption>A3<strong>匯流之橋</strong></figcaption></figure><figure id="3ef4ce22-6f10-8086-a711-f36c46a4caff" class="image" data-notion-image="333574.jpg" dir="ltr"><a href="333574.jpg"><img style="width:288px" src="333574.jpg"/></a><figcaption>體驗結果</figcaption></figure></div><div id="3ef4ce22-6f10-80bb-bf1d-cb8ef260832b" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3ef4ce22-6f10-8019-a5f4-fb5b78a7410d" class="image" data-notion-image="333558.jpg" dir="ltr"><a href="333558.jpg"><img style="width:288px" src="333558.jpg"/></a><figcaption>與主視覺合照</figcaption></figure><figure id="3ef4ce22-6f10-807f-853b-ccaff3ad32b7" class="image" data-notion-image="333562.jpg" dir="ltr"><a href="333562.jpg"><img style="width:288px" src="333562.jpg"/></a><figcaption>行動演算區 碳排負重體驗</figcaption></figure><figure id="3ef4ce22-6f10-8091-bb32-fdab19980131" class="image" data-notion-image="333559.jpg" dir="ltr"><a href="333559.jpg"><img style="width:288px" src="333559.jpg"/></a><figcaption>七巧板拼組概念</figcaption></figure><figure id="3ef4ce22-6f10-80d8-91b9-d5283c58d8ff" class="image" data-notion-image="333565.jpg" dir="ltr"><a href="333565.jpg"><img style="width:288px" src="333565.jpg"/></a><figcaption>藝術裝置《末日迭代——生命之樹與工業矩陣》</figcaption></figure><figure id="3ef4ce22-6f10-80dd-bd34-c889e620e514" class="image" data-notion-image="333571.jpg" dir="ltr"><a href="333571.jpg"><img style="width:288px" src="333571.jpg"/></a><figcaption>A7《好市有戲》</figcaption></figure><figure id="3ef4ce22-6f10-8078-8175-d925b521ca32" class="image" data-notion-image="333570.jpg" dir="ltr"><a href="333570.jpg"><img style="width:288px" src="333570.jpg"/></a><figcaption>體驗裝置</figcaption></figure><figure id="3ef4ce22-6f10-806d-8f10-e2bbfe91d378" class="image" data-notion-image="333569.jpg" dir="ltr"><a href="333569.jpg"><img style="width:288px" src="333569.jpg"/></a><figcaption>打卡牆</figcaption></figure><figure id="3ef4ce22-6f10-8003-97d8-d4cafc7a3aed" class="image" data-notion-image="333573.jpg" dir="ltr"><a href="333573.jpg"><img style="width:288px" src="333573.jpg"/></a><figcaption>A13<strong>#桃園POV</strong></figcaption></figure><figure id="3ef4ce22-6f10-8009-a87f-d93e878cf333" class="image" data-notion-image="333575.jpg" dir="ltr"><a href="333575.jpg"><img style="width:288px" src="333575.jpg"/></a><figcaption>紀念品區</figcaption></figure></div></div><hr id="3ef4ce22-6f10-800d-a9b5-d9bd0c782251" dir="auto"/><h1 id="3ef4ce22-6f10-8032-84fe-f41266948548" class="" dir="auto">心得分享</h1><p id="3ef4ce22-6f10-8075-a0d8-f62be246ac51" class="" dir="auto">這是我第一次參觀台灣設計展，整體展區空間與規模非常大，展覽主題也相當多元與豐富。剛進去的時候，工作人員給我們一個手環，可以掃描現場的互動裝置，最後參觀完所有主題後，可以看到自己的角色，是其中一個有趣的體驗。我覺得這個展不像一般的展覽大多以觀看為主，而是包含了許多小遊戲與互動裝置，讓參展者可以實際體驗，感受到各個展區想傳達的理念，同時也增加了趣味性。然而，有一些展區的裝置會讓我不太理解跟主題的關聯，例如A3的彩色玻璃橋，是想聯結桃園的觀光特色，它的外觀很絢麗、燈光與聲音也很吸引人，但我走完以後，其實不太知道想表達甚麼，也沒有獲得太多對景點的認識，這會是讓我比較困惑的地方。而我印象比較深刻，也是整場展覽中我比較喜歡的裝置，是A9桃園演算室的「碳排負重抽屜」，它將我們在日常生活中的各種行為與習慣所產生的碳排放量，轉換成相對應的重量，讓我們實際去拉動。這使我們很直接地感受到，平時看似微不足道的行為，竟然會對環境造成如此沉重的負擔，因此我認為這是一個很成功的設計。此外，該展區還有其他體驗，包括七巧板拼圖、淨零運算鑰匙圈等，也都蠻有趣的。最後還有一個利用回收再生材料建立的咖啡廳，整體看起來很有設計感，也很漂亮，要近看才會發現居然是用廢棄物做成的，這也是以不同的呈現樣態，傳達出淨零、減少碳排的理念。</p><p id="3ef4ce22-6f10-80ce-b0c5-f973d796b7b0" class="" dir="auto">另外一個我有興趣的展區是A7「好市有戲」，剛開始在官網上看，以及跟AI討論時，我就有被這個主題和海報設計吸引。我覺得色彩搭配很鮮明，並且運用菜籃搭建出展區，是很有特色的空間設計元素，讓人很快就能聯想到市場，也因此具有高識別度，能跟其他展區有很大的視覺上區別，也使我在現場馬上就注意到，想去一探究竟。而展覽內容也介紹了許多台灣傳統市場的改造案例，讓我認識到各地商圈與市場的文化特色，我覺得這部分很有價值、也讓我留下很深刻的印象。</p><p id="3ef4ce22-6f10-802d-b984-c242b76e020e" class="" dir="auto">走之前的最後一個展區A13「#桃園POV」，是我在去之前沒有特別感興趣的主題。不過到了現場，看到來自世界各地不同國家的人，對桃園這座城市有不同的理解，這些作品描繪著他們眼中的桃園，讓我覺得好神奇，這些國家的設計師居然會注意到桃園這個城市，也因此透過這些作品，讓我深深感受到桃園是台灣與世界交流的大門，也是重要的連結。</p><p id="3ef4ce22-6f10-80a3-8e29-e9fce04f9147" class="" dir="auto">我認為這次的觀展經驗很充實，從出發前先跟AI討論，對台灣設計展有了基本的認識，並且深入地去了解幾個有興趣的主題，能幫助我到現場後快速進入狀況，也比較能帶著目標去觀看，知道自己應該特別注意這個展區的哪些看點。而不是像以前去看展覽，通常只知道大概的資訊就出發，到了現場往往會感到無所適從，有一知半解的感覺。雖然到現場後，可能會發現有些展區沒有AI描述得那麼完美，甚至有點小失望，但同時也會遇到一些意想不到的體驗。因此，我認為AI確實能提供我們很多資訊，但還是要親自去參觀、體驗，才能獲得最真實的感受，並且每個人的感覺與感知也有所不同，AI的看法不能代表一切，也不是唯一的答案，所以，實際地參觀仍然相當重要，對我們的學習上也更有幫助！</p><hr id="3ef4ce22-6f10-80d2-bf29-db57b96634df" dir="auto"/><h1 id="3ef4ce22-6f10-80ca-bce9-c4a2622ab691" class="" dir="auto">AI討論原始連結</h1><p id="3ef4ce22-6f10-80a7-8a32-fdb471af3176" class="" dir="auto"><a href="https://chatgpt.com/share/6ac1f4bb-21a0-83e8-a2fe-890c466a191c">https://chatgpt.com/share/6ac1f4bb-21a0-83e8-a2fe-890c466a191c</a></p><p id="3ef4ce22-6f10-8015-afb7-eb1cb7dfdb7c" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
