@@ -1,0 +1,817 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>無標題</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="4064ce22-6f10-80ae-8786-ed1558c8963a" class="page sans"><header><h1 class="page-title" dir="auto"></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="4094ce22-6f10-80a0-b1fd-e72f9b50b685" class="" dir="auto">Canva 範例設計</h1><h1 id="4094ce22-6f10-80d0-8a4e-f3bea2647355" class="" dir="auto">一、圖檔</h1><p id="4094ce22-6f10-8023-8187-ecf1f975d12d" class="" dir="auto">
+</p><div id="4094ce22-6f10-802a-ab72-e2c16c63cfdf" class="column-list" data-notion-column-list="" dir="auto"><div id="4094ce22-6f10-807c-bc71-dcc7a919a202" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="4094ce22-6f10-80d6-8c78-e225b2aa3599" class="image" data-notion-image="%E7%AF%84%E4%BE%8B%E8%A8%AD%E8%A8%881.png" dir="ltr"><a href="%E7%AF%84%E4%BE%8B%E8%A8%AD%E8%A8%881.png"><img style="width:320.9895935058594px" src="%E7%AF%84%E4%BE%8B%E8%A8%AD%E8%A8%881.png"/></a><figcaption>海報設計</figcaption></figure></div><div id="4094ce22-6f10-80c3-806d-d34bd45288f4" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="4094ce22-6f10-80d0-8511-f8bc5f6ece36" class="image" data-notion-image="%E7%AF%84%E4%BE%8B%E8%A8%AD%E8%A8%882.png" dir="ltr"><a href="%E7%AF%84%E4%BE%8B%E8%A8%AD%E8%A8%882.png"><img style="width:320.9895935058594px" src="%E7%AF%84%E4%BE%8B%E8%A8%AD%E8%A8%882.png"/></a><figcaption>邀請函設計</figcaption></figure></div></div><h1 id="4094ce22-6f10-80fb-9511-d35bf82a3797" class="" dir="auto">二、Canva分享連結</h1><p id="4094ce22-6f10-80d8-b31a-e788b227efcc" class="" dir="auto"><a href="https://canva.link/o4oqvbbiih76h00">https://canva.link/o4oqvbbiih76h00</a></p><p id="4094ce22-6f10-809d-b0cd-e119ba1dea9c" class="" dir="auto"><a href="https://canva.link/qdtzlhogljyz8yc">https://canva.link/qdtzlhogljyz8yc</a></p><p id="4094ce22-6f10-807b-a27a-f964cbaebb84" class="" dir="auto">
+</p><hr id="4094ce22-6f10-8096-9cdf-db456ca823c2" dir="auto"/><h1 id="4064ce22-6f10-8081-9590-ebe9c53702fd" class="" dir="auto">與AI共學：Canva</h1><h1 id="4064ce22-6f10-809e-a3cc-f5d8ab696c64" class="" dir="auto">一、Canva 與視覺設計概述</h1><h2 id="4064ce22-6f10-80ba-81b5-d601cb02a350" class="" dir="auto">1.1 Canva 是什麼？</h2><p id="4064ce22-6f10-80ca-bb5e-fef348418983" class="" dir="auto">Canva 是一款線上視覺設計工具，提供範本、圖片、文字、圖形、排版、動畫及 AI 等功能，讓使用者可以透過拖曳與編輯元素完成設計作品。</p><p id="4064ce22-6f10-8039-94d6-c1824445cdff" class="" dir="auto">常見的應用包括：</p><ul id="4064ce22-6f10-800f-b6c3-ca4131048a12" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群媒體貼文與廣告</li></ul><ul id="4064ce22-6f10-80f2-8eda-d5bdaf8cf427" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海報、傳單與活動宣傳</li></ul><ul id="4064ce22-6f10-8080-a1c1-dc53adc0d5f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡報與資訊圖表</li></ul><ul id="4064ce22-6f10-80c1-aa9e-f02d7b5bd180" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌視覺與 Logo 概念</li></ul><ul id="4064ce22-6f10-8063-833f-c1007814302c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">邀請卡、明信片與封面</li></ul><ul id="4064ce22-6f10-80e7-b3bd-ee1fc4511666" class="bulleted-list" dir="auto"><li style="list-style-type:disc">短影音、動畫與簡易影片</li></ul><ul id="4064ce22-6f10-808b-b341-fa0a91fa4e6c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">履歷、報告與電子文件</li></ul><h2 id="4064ce22-6f10-8096-b15e-d229575f9458" class="" dir="auto">1.2 Canva 與視覺設計的關係</h2><p id="4064ce22-6f10-80db-98a8-c2b3b7101bdd" class="" dir="auto">Canva 提供的是設計工具，但視覺設計仍需要經過思考與判斷。</p><p id="4064ce22-6f10-8041-a23a-c0efeede8692" class="" dir="auto">例如，製作一張飲料廣告時，不只是把飲料照片、品牌名稱與促銷文字放在畫面上，還需要考慮：</p><ul id="4064ce22-6f10-8027-8396-f85aadf3e225" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設計的目的是什麼？</li></ul><ul id="4064ce22-6f10-80bd-a859-eafc7536c619" class="bulleted-list" dir="auto"><li style="list-style-type:disc">希望吸引哪一類受眾？</li></ul><ul id="4064ce22-6f10-8085-aaab-c32d06edef4f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">哪個資訊最重要？</li></ul><ul id="4064ce22-6f10-8081-89ee-d244ab7f6ba7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">什麼樣的配色能傳達品牌形象？</li></ul><ul id="4064ce22-6f10-8088-a12e-fd8598ae6ae2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字體與圖片是否符合整體風格？</li></ul><ul id="4064ce22-6f10-80b4-b781-dc35eb4ce807" class="bulleted-list" dir="auto"><li style="list-style-type:disc">版面是否容易閱讀？</li></ul><h2 id="4064ce22-6f10-80fe-a3b9-dbab1cec14b8" class="" dir="auto">1.3 視覺設計的五個核心原則</h2><table id="4064ce22-6f10-8032-9ce5-faac0af84ec0" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4064ce22-6f10-80e2-aba8-cf348b4ff234" dir="ltr"><th id="ePrn" class="simple-table-header-color simple-table-header">設計原則</th><th id="ytk{" class="simple-table-header-color simple-table-header">說明</th><th id="Cvr;" class="simple-table-header-color simple-table-header">Canva 中的應用</th></tr></thead><tbody><tr id="4064ce22-6f10-8024-aba8-dba08c7f0e3e" dir="ltr"><td id="ePrn" class="">視覺層級</td><td id="ytk{" class="">安排資訊的重要順序</td><td id="Cvr;" class="">調整字體大小、粗細、顏色</td></tr><tr id="4064ce22-6f10-805a-a5d6-e0f8cce9651a" dir="ltr"><td id="ePrn" class="">對齊</td><td id="ytk{" class="">建立整齊、有秩序的版面</td><td id="Cvr;" class="">使用位置、對齊與格線功能</td></tr><tr id="4064ce22-6f10-807d-b069-e51aab08ad0b" dir="ltr"><td id="ePrn" class="">留白</td><td id="ytk{" class="">讓內容保有適當的空間</td><td id="Cvr;" class="">調整元素間距與頁面邊界</td></tr><tr id="4064ce22-6f10-8013-846b-f8bf6080df8a" dir="ltr"><td id="ePrn" class="">對比</td><td id="ytk{" class="">讓重要資訊更加突出</td><td id="Cvr;" class="">比較色彩、大小、粗細與明暗</td></tr><tr id="4064ce22-6f10-80fe-884f-c2429b92c7c4" dir="ltr"><td id="ePrn" class="">一致性</td><td id="ytk{" class="">讓不同元素具有統一的視覺風格</td><td id="Cvr;" class="">統一字體、配色、圖形與版面</td></tr></tbody></table><hr id="4064ce22-6f10-80a6-a07f-c9bd67161df8" dir="auto"/><h1 id="4064ce22-6f10-8062-b24a-c44dca37af4e" class="" dir="auto">二、Canva 初學者基本操作</h1><h2 id="4064ce22-6f10-8013-99f7-dfe0fbb25f8a" class="" dir="auto">2.1 認識 Canva 編輯介面</h2><p id="4064ce22-6f10-8057-a670-ced73e5930a6" class="" dir="auto">Canva 編輯器通常包含以下區域：</p><table id="4064ce22-6f10-809e-b8d2-db3d7cf8ff26" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4064ce22-6f10-802b-84ac-fefc4b60c4c4" dir="ltr"><th id="bU_&lt;" class="simple-table-header-color simple-table-header">介面區域</th><th id="g\g~" class="simple-table-header-color simple-table-header">主要功能</th></tr></thead><tbody><tr id="4064ce22-6f10-80c7-8a37-c3b90a0701f4" dir="ltr"><td id="bU_&lt;" class="">左側工具列</td><td id="g\g~" class="">範本、元素、文字、上傳、應用程式等</td></tr><tr id="4064ce22-6f10-801f-8446-e946eb4095d8" dir="ltr"><td id="bU_&lt;" class="">中央畫布</td><td id="g\g~" class="">實際製作與編輯設計的區域</td></tr><tr id="4064ce22-6f10-806a-9726-de686a3b7c01" dir="ltr"><td id="bU_&lt;" class="">上方工具列</td><td id="g\g~" class="">編輯所選元素的顏色、字體、大小等</td></tr><tr id="4064ce22-6f10-807c-ac28-e6e9e67a6842" dir="ltr"><td id="bU_&lt;" class="">位置與排列工具</td><td id="g\g~" class="">調整元素的對齊、圖層與間距</td></tr><tr id="4064ce22-6f10-80c4-a8a3-ed2414dd32e8" dir="ltr"><td id="bU_&lt;" class="">分享與下載</td><td id="g\g~" class="">分享作品或匯出檔案</td></tr></tbody></table><p id="4064ce22-6f10-8063-a683-fa2916d9583f" class="" dir="auto">不同版本的介面可能略有差異。</p><h2 id="4064ce22-6f10-80ac-a144-ed2d82898c9c" class="" dir="auto">2.2 建立新設計</h2><ol type="1" id="4064ce22-6f10-80f2-a2af-e2f5fe286836" class="numbered-list" start="1" dir="auto"><li>登入 Canva。</li></ol><ol type="1" id="4064ce22-6f10-8008-bdee-e5c201b395f8" class="numbered-list" start="2" dir="auto"><li>在首頁選擇設計類型，或輸入想製作的作品。</li></ol><ol type="1" id="4064ce22-6f10-80cb-a4e4-ec87a6fdf785" class="numbered-list" start="3" dir="auto"><li>選擇適合的尺寸，例如 Instagram 貼文、簡報或 A4 文件。</li></ol><ol type="1" id="4064ce22-6f10-8055-b538-fc406ca2fc3d" class="numbered-list" start="4" dir="auto"><li>選擇空白畫布或現成範本。</li></ol><ol type="1" id="4064ce22-6f10-8015-81ca-eda372cc7ce1" class="numbered-list" start="5" dir="auto"><li>進入編輯器開始設計。</li></ol><p id="4064ce22-6f10-8082-b9dc-d8fc6ce82bdd" class="" dir="auto">初學者可以先從範本開始，熟悉基本操作後，再嘗試自行安排版面。</p><h2 id="4064ce22-6f10-8037-987c-f84433de98da" class="" dir="auto">2.3 使用範本</h2><p id="4064ce22-6f10-80f8-b333-d3c7d79be6bb" class="" dir="auto">範本可以幫助初學者快速了解常見的設計結構。</p><p id="4064ce22-6f10-8012-92f1-c2b72b426f68" class="" dir="auto">操作方式：</p><ol type="1" id="4064ce22-6f10-809a-8761-c5ca6ae398c1" class="numbered-list" start="1" dir="auto"><li>在側邊欄點選「設計」或「範本」。</li></ol><ol type="1" id="4064ce22-6f10-8047-9491-c87f78a1e6ab" class="numbered-list" start="2" dir="auto"><li>搜尋作品類型，例如海報、飲料廣告或社群貼文。</li></ol><ol type="1" id="4064ce22-6f10-80dc-81df-e4283087bf46" class="numbered-list" start="3" dir="auto"><li>選擇喜歡的範本。</li></ol><ol type="1" id="4064ce22-6f10-800e-99f8-daffa6fb6d1a" class="numbered-list" start="4" dir="auto"><li>修改文字、圖片、顏色及其他元素。</li></ol><p id="4064ce22-6f10-8012-94f9-f787ba14c206" class="" dir="auto"><strong>學習重點：</strong> 不要只替換文字，也要觀察範本如何安排標題、主視覺、內文與留白。</p><h2 id="4064ce22-6f10-8004-b22a-dc8a987e094a" class="" dir="auto">2.4 加入文字</h2><ol type="1" id="4064ce22-6f10-808c-8111-e40dba6299bb" class="numbered-list" start="1" dir="auto"><li>點選左側「文字」。</li></ol><ol type="1" id="4064ce22-6f10-807d-98e0-f8faf8239a5e" class="numbered-list" start="2" dir="auto"><li>新增標題、副標題或內文。</li></ol><ol type="1" id="4064ce22-6f10-8057-b236-fe4011e33b3c" class="numbered-list" start="3" dir="auto"><li>修改文字內容。</li></ol><ol type="1" id="4064ce22-6f10-8017-962c-d60e1fd9adeb" class="numbered-list" start="4" dir="auto"><li>調整字體、字級、粗細、顏色與對齊方式。</li></ol><ol type="1" id="4064ce22-6f10-80c5-8d71-c58e18bbeb42" class="numbered-list" start="5" dir="auto"><li>將文字移動到合適的位置。</li></ol><h2 id="4064ce22-6f10-800e-8eb1-c179d3f62ac9" class="" dir="auto">2.5 加入圖片與圖形</h2><p id="4064ce22-6f10-80bf-be66-d92f6d50ae4d" class="" dir="auto">Canva 提供素材庫，也可以上傳自己的圖片。</p><ul id="4064ce22-6f10-808b-80a4-d7af706c5498" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>元素：</strong> 插畫、圖示、線條、幾何圖形等。</li></ul><ul id="4064ce22-6f10-80f2-ad38-e58f05a2cb22" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>上傳：</strong> 加入自己的照片、Logo 或其他素材。</li></ul><ul id="4064ce22-6f10-8057-bb3e-dcdcfd52fb3e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>圖片編輯：</strong> 依功能調整裁切、亮度、對比或套用濾鏡。</li></ul><h2 id="4064ce22-6f10-80f0-8ac5-e49da7253049" class="" dir="auto">2.6 移動與調整元素</h2><p id="4064ce22-6f10-8053-8cdf-d098a6ed480c" class="" dir="auto">選取元素後，可以進行以下操作：</p><ul id="4064ce22-6f10-8096-b77e-d90be1aea35d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">拖曳：移動位置。</li></ul><ul id="4064ce22-6f10-800c-9ccc-e139d96059fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">拉動控制點：調整大小。</li></ul><ul id="4064ce22-6f10-80a7-a907-e96178107e3c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">旋轉：改變角度。</li></ul><ul id="4064ce22-6f10-809f-a1e1-d0029fff0257" class="bulleted-list" dir="auto"><li style="list-style-type:disc">複製：快速建立相同元素。</li></ul><ul id="4064ce22-6f10-8009-bd8d-d7f328ad9f97" class="bulleted-list" dir="auto"><li style="list-style-type:disc">刪除：移除不需要的內容。</li></ul><ul id="4064ce22-6f10-80db-b613-ed88ed6f0e52" class="bulleted-list" dir="auto"><li style="list-style-type:disc">對齊：讓元素排列整齊。</li></ul><ul id="4064ce22-6f10-8019-a49a-c929a0822a14" class="bulleted-list" dir="auto"><li style="list-style-type:disc">撤銷：回復先前的操作。</li></ul><h2 id="4064ce22-6f10-800c-beed-cb13e22015e7" class="" dir="auto">2.7 匯出作品</h2><p id="4064ce22-6f10-8081-9fd8-e05b3dbdff2b" class="" dir="auto">完成設計後，點選「分享」或「下載」，再選擇適合的格式。</p><table id="4064ce22-6f10-80e5-abcb-c77e7b8c484c" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4064ce22-6f10-8005-84ae-d8abca460dba" dir="ltr"><th id="dU~u" class="simple-table-header-color simple-table-header">格式</th><th id="JHY;" class="simple-table-header-color simple-table-header">常見用途</th></tr></thead><tbody><tr id="4064ce22-6f10-806c-a654-c23137603c36" dir="ltr"><td id="dU~u" class="">PNG</td><td id="JHY;" class="">社群圖片、需要較清晰圖像的作品</td></tr><tr id="4064ce22-6f10-8012-8be8-e4ce1b581fed" dir="ltr"><td id="dU~u" class="">JPG</td><td id="JHY;" class="">一般照片與網路圖片</td></tr><tr id="4064ce22-6f10-80f0-b1a8-c85e0749d45a" dir="ltr"><td id="dU~u" class="">PDF</td><td id="JHY;" class="">文件、報告、列印用設計</td></tr><tr id="4064ce22-6f10-801c-9c77-c60b9d64be34" dir="ltr"><td id="dU~u" class="">MP4</td><td id="JHY;" class="">影片與動畫作品</td></tr></tbody></table><p id="4064ce22-6f10-80ba-a310-f55238e1aa61" class="" dir="auto">匯出前要確認尺寸、畫質、頁面範圍與用途。</p><h2 id="4064ce22-6f10-80d9-8d30-fe09868d0a39" class="" dir="auto">2.8 初學者練習</h2><p id="4064ce22-6f10-8097-a4cd-d0712d1b97ae" class="" dir="auto">製作一張簡單的茶飲宣傳貼文。</p><p id="4064ce22-6f10-80c5-a079-dfc713f99b6b" class="" dir="auto"><strong>練習文字：</strong></p><p id="4064ce22-6f10-8033-8068-f6d9e91c1674" class="" dir="auto">「今日茶香，剛剛好。」</p><p id="4064ce22-6f10-8092-a599-d05ca1f9740b" class="" dir="auto"><strong>設計設定：</strong></p><ul id="4064ce22-6f10-8006-b3ab-c539df225bf8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">背景：米白色</li></ul><ul id="4064ce22-6f10-802d-98e5-f13b019e1a15" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主色：深綠色</li></ul><ul id="4064ce22-6f10-8045-a4c5-d57a613ff157" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主標題：放在畫面中央</li></ul><ul id="4064ce22-6f10-8025-8631-cf2afa392229" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖像：茶杯或茶葉</li></ul><ul id="4064ce22-6f10-80f8-818c-f5120d0fe720" class="bulleted-list" dir="auto"><li style="list-style-type:disc">版面：簡潔、留白充足</li></ul><p id="4064ce22-6f10-807b-ba55-d99e1c8c3cab" class="" dir="auto">完成後，觀察文字與圖片是否容易辨識，以及整體是否具有清楚的視覺重點。</p><hr id="4064ce22-6f10-8058-aa14-f8f4b1921ba9" dir="auto"/><h1 id="4064ce22-6f10-8040-aaab-fa50bc70a580" class="" dir="auto">三、Canva 進階操作</h1><h2 id="4064ce22-6f10-8032-abb0-c8243ddf195d" class="" dir="auto">3.1 圖層管理</h2><p id="4064ce22-6f10-8054-97c2-ce813fdda9bd" class="" dir="auto">當畫面包含多個元素時，需要安排前後順序。</p><p id="4064ce22-6f10-80ef-871c-c9faebbc986f" class="" dir="auto">例如：</p><ol type="1" id="4064ce22-6f10-80cb-9d2e-db4da7c09671" class="numbered-list" start="1" dir="auto"><li>背景色塊放在最底層。</li></ol><ol type="1" id="4064ce22-6f10-8019-940c-fcc9ae9ed665" class="numbered-list" start="2" dir="auto"><li>裝飾圖形放在背景上方。</li></ol><ol type="1" id="4064ce22-6f10-80b7-80a2-f6159093a11e" class="numbered-list" start="3" dir="auto"><li>產品圖片放在主要視覺位置。</li></ol><ol type="1" id="4064ce22-6f10-807a-8dec-d0422386967e" class="numbered-list" start="4" dir="auto"><li>標題與內文放在適當的上層。</li></ol><p id="4064ce22-6f10-80ad-ae3f-ea66990a03be" class="" dir="auto">可利用「位置」或圖層排列功能調整元素順序。</p><h2 id="4064ce22-6f10-80a5-80e8-e6c393ad02d2" class="" dir="auto">3.2 群組功能</h2><p id="4064ce22-6f10-8060-b29b-d7beb80222a0" class="" dir="auto">當多個元素需要一起移動時，可以將它們群組。</p><p id="4064ce22-6f10-80ad-91a0-d757bc296b49" class="" dir="auto">適合群組的元素包括：</p><ul id="4064ce22-6f10-8092-a52f-f98219047c32" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖示與說明文字</li></ul><ul id="4064ce22-6f10-80d5-aa1f-e969d9723f8d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">產品照片與裝飾線條</li></ul><ul id="4064ce22-6f10-8010-9fa0-f92378897f2b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標題與副標題</li></ul><ul id="4064ce22-6f10-8044-a682-df69b4c601cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌 Logo 的組成元素</li></ul><p id="4064ce22-6f10-80f4-9797-dcdb9232bab6" class="" dir="auto">群組可以減少移動時的錯位問題，但不代表所有元素都應該群組。</p><h2 id="4064ce22-6f10-8057-bd93-e089691fe15b" class="" dir="auto">3.3 精準對齊與間距</h2><p id="4064ce22-6f10-8084-9055-f34e71a66b75" class="" dir="auto">進階排版不能只依靠目測，還需要建立規律。</p><p id="4064ce22-6f10-8024-8cb5-dffd72ba2e86" class="" dir="auto">可運用：</p><ul id="4064ce22-6f10-801f-8ada-c009460fcff3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">水平與垂直對齊</li></ul><ul id="4064ce22-6f10-807d-a79b-edb37990f7ee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">等距排列</li></ul><ul id="4064ce22-6f10-80a9-bc2b-c845d34d7e62" class="bulleted-list" dir="auto"><li style="list-style-type:disc">格線與參考線</li></ul><ul id="4064ce22-6f10-802f-824b-d3ae1642d3f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">邊界與安全範圍</li></ul><ul id="4064ce22-6f10-80ad-8015-fd3dc266b3b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">元素間距的統一</li></ul><p id="4064ce22-6f10-80bc-98ec-f1728dc09960" class="" dir="auto">例如，海報上的三段說明文字如果使用相同的間距，就能形成更有秩序的閱讀節奏。</p><h2 id="4064ce22-6f10-8064-a517-dfc0ab615f51" class="" dir="auto">3.4 圖片編輯</h2><p id="4064ce22-6f10-8011-b7de-d267cc218f04" class="" dir="auto">Canva 的圖片編輯功能可協助調整素材的呈現方式。</p><p id="4064ce22-6f10-80dc-887c-ead60694183e" class="" dir="auto">常見操作包括：</p><ul id="4064ce22-6f10-8006-8015-e6aa988137a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">裁切圖片</li></ul><ul id="4064ce22-6f10-80cc-bc9a-d0c4d8735358" class="bulleted-list" dir="auto"><li style="list-style-type:disc">調整亮度、對比與飽和度</li></ul><ul id="4064ce22-6f10-8074-bbc2-d87c749b2009" class="bulleted-list" dir="auto"><li style="list-style-type:disc">套用濾鏡</li></ul><ul id="4064ce22-6f10-80a4-b0eb-c34309d37647" class="bulleted-list" dir="auto"><li style="list-style-type:disc">移除背景（依方案與功能資格）</li></ul><ul id="4064ce22-6f10-8032-9ab4-ccff520bd50f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用 AI 修改圖片</li></ul><ul id="4064ce22-6f10-8092-b01d-cfddba92ebb7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">擷取圖片主體（依功能支援情況）</li></ul><h2 id="4064ce22-6f10-8086-99af-f8d5e3bc7077" class="" dir="auto">3.5 品牌工具與視覺統一</h2><p id="4064ce22-6f10-8067-a155-c5b398b0a6cf" class="" dir="auto">部分方案提供 Brand Kit 等品牌工具，可集中管理品牌的：</p><ul id="4064ce22-6f10-80d7-a176-f119bee01930" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Logo</li></ul><ul id="4064ce22-6f10-80d3-98ca-c73b9455dbdf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌色彩</li></ul><ul id="4064ce22-6f10-8047-8510-f439b3f123bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌字體</li></ul><ul id="4064ce22-6f10-809e-adf2-cce313739342" class="bulleted-list" dir="auto"><li style="list-style-type:disc">其他識別素材</li></ul><p id="4064ce22-6f10-807e-bd5d-f799aaece6f6" class="" dir="auto">如果需要製作同一品牌的多張貼文、海報或簡報，統一管理素材可以減少重複設定。</p><h2 id="4064ce22-6f10-80ef-9ad2-ef34ee1efeb1" class="" dir="auto">3.6 動畫與轉場</h2><p id="4064ce22-6f10-80fd-92f3-e4b9d3712b9d" class="" dir="auto">Canva 也能製作簡單的動態視覺。</p><p id="4064ce22-6f10-80c2-880d-f2d26393dda7" class="" dir="auto">常見應用：</p><ul id="4064ce22-6f10-805a-b91a-e5d854bdd101" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標題淡入</li></ul><ul id="4064ce22-6f10-800d-ac50-f07967e1634c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖片移動</li></ul><ul id="4064ce22-6f10-8041-8462-e64fe79910d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">元素出現或消失</li></ul><ul id="4064ce22-6f10-8001-8e3c-c7d8d158d164" class="bulleted-list" dir="auto"><li style="list-style-type:disc">頁面轉場</li></ul><ul id="4064ce22-6f10-8033-89ec-d7c5aa37845e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">動態社群貼文與簡報</li></ul><p id="4064ce22-6f10-800a-9eae-fe6edbfa7a05" class="" dir="auto">動畫應該幫助資訊傳達，而不是讓每個元素都不斷移動。</p><h2 id="4064ce22-6f10-804c-bda7-ec9b84056186" class="" dir="auto">3.7 調整尺寸與批量製作</h2><p id="4064ce22-6f10-80a5-9ff6-e70deb40e51f" class="" dir="auto">部分進階功能可協助將同一設計調整成不同尺寸，或根據資料大量產生不同版本。</p><p id="4064ce22-6f10-8049-a74c-fe968b757444" class="" dir="auto">例如：</p><ul id="4064ce22-6f10-804a-bb30-d6366e8a6220" class="bulleted-list" dir="auto"><li style="list-style-type:disc">同一張廣告改成不同社群平台尺寸。</li></ul><ul id="4064ce22-6f10-803a-be19-f787b6507d99" class="bulleted-list" dir="auto"><li style="list-style-type:disc">製作多張具有相同風格的活動宣傳圖。</li></ul><ul id="4064ce22-6f10-805e-9fa4-e9268c46ebc6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">根據名單產生不同姓名的卡片。</li></ul><p id="4064ce22-6f10-8044-a86e-e8566139cc27" class="" dir="auto">部分功能可能受到付費方案限制。</p><hr id="4064ce22-6f10-8075-b71a-c0a9cad26276" dir="auto"/><h1 id="4064ce22-6f10-803b-a2ca-db988cbb6644" class="" dir="auto">四、字體搭配與文字特效</h1><h2 id="4064ce22-6f10-8091-bfe7-df329c50b9dd" class="" dir="auto">4.1 常見字體類型</h2><table id="4064ce22-6f10-80cb-9e96-dee37e706a69" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4064ce22-6f10-803e-97e5-f879ab613109" dir="ltr"><th id="`c&gt;R" class="simple-table-header-color simple-table-header">字體類型</th><th id="kPDe" class="simple-table-header-color simple-table-header">視覺特徵</th><th id="UbrB" class="simple-table-header-color simple-table-header">適合用途</th></tr></thead><tbody><tr id="4064ce22-6f10-8065-9652-c2b606492768" dir="ltr"><td id="`c&gt;R" class="">襯線體</td><td id="kPDe" class="">筆畫具有裝飾性，常帶有典雅感</td><td id="UbrB" class="">編輯設計、正式標題、文藝風格</td></tr><tr id="4064ce22-6f10-801d-ba57-ec4cdce3e1ae" dir="ltr"><td id="`c&gt;R" class="">無襯線體</td><td id="kPDe" class="">線條簡潔，通常容易閱讀</td><td id="UbrB" class="">現代設計、簡報、資訊文字</td></tr><tr id="4064ce22-6f10-80f9-b764-f27a446ef2b7" dir="ltr"><td id="`c&gt;R" class="">手寫體</td><td id="kPDe" class="">模擬手寫筆跡</td><td id="UbrB" class="">生活感、溫暖、個性化設計</td></tr><tr id="4064ce22-6f10-80ce-8b41-e0dd0fe6b955" dir="ltr"><td id="`c&gt;R" class="">展示字體</td><td id="kPDe" class="">造型鮮明、辨識度高</td><td id="UbrB" class="">海報標題、短句、品牌視覺</td></tr></tbody></table><p id="4064ce22-6f10-803f-b94c-cb691ef1749c" class="" dir="auto">不同字體傳達的氣質不同，因此選字時應考慮設計目的，而不是只挑選自己喜歡的字體。</p><h2 id="4064ce22-6f10-802f-913a-c94c5cdf54da" class="" dir="auto">4.2 字體搭配原則</h2><h3 id="4064ce22-6f10-80b4-8a0e-dfd91b8cbcd0" class="" dir="auto">原則一：控制字體種類</h3><p id="4064ce22-6f10-80a6-b4ca-c05645d20e9f" class="" dir="auto">一張設計通常可以先從兩種字體開始：</p><ul id="4064ce22-6f10-8003-8716-e42ef7dd70e4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">一種用於標題。</li></ul><ul id="4064ce22-6f10-8005-bcb1-c7daca27f136" class="bulleted-list" dir="auto"><li style="list-style-type:disc">一種用於內文。</li></ul><p id="4064ce22-6f10-80d1-89ee-e6ed70a628c1" class="" dir="auto">如果使用太多不同字體，容易讓畫面顯得混亂。</p><h3 id="4064ce22-6f10-8065-b100-d94887033568" class="" dir="auto">原則二：建立清楚的文字層級</h3><p id="4064ce22-6f10-8057-ba4e-df37144ce2b7" class="" dir="auto">可以利用以下方式區分資訊的重要性：</p><ul id="4064ce22-6f10-8012-9b8c-dc235a8e0450" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字體大小</li></ul><ul id="4064ce22-6f10-802a-8953-ffb8c9c3ca69" class="bulleted-list" dir="auto"><li style="list-style-type:disc">粗細</li></ul><ul id="4064ce22-6f10-8011-8b8c-e78f3efa3f8c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">顏色</li></ul><ul id="4064ce22-6f10-80bd-8db3-de7154ba7588" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字距</li></ul><ul id="4064ce22-6f10-8075-a6ce-ce5f20f0dd3e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">行距</li></ul><ul id="4064ce22-6f10-800b-a8b8-d719c370a264" class="bulleted-list" dir="auto"><li style="list-style-type:disc">對齊方式</li></ul><p id="4064ce22-6f10-80e2-a8f7-d6018e5eca8d" class="" dir="auto">例如，主標題使用較大的字級，副標題次之，補充資訊使用較小的字級。</p><h3 id="4064ce22-6f10-8091-95bb-e9c5752b130e" class="" dir="auto">原則三：考慮文字的閱讀功能</h3><p id="4064ce22-6f10-80b6-b923-cba47690bb1b" class="" dir="auto">標題可以較有個性，但長篇內文應優先考慮閱讀舒適度。</p><h2 id="4064ce22-6f10-8068-8a82-c887f95a34f4" class="" dir="auto">4.3 Canva 文字特效</h2><p id="4064ce22-6f10-80c7-bd85-d2b18013e582" class="" dir="auto">Canva 可能提供陰影、描邊、背景、曲線等文字效果，實際選項依版本而異。</p><table id="4064ce22-6f10-8093-a619-c65b1f1bcfd8" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4064ce22-6f10-8088-a8af-ecb65b417da2" dir="ltr"><th id="M&gt;`p" class="simple-table-header-color simple-table-header">文字效果</th><th id="~{vY" class="simple-table-header-color simple-table-header">視覺作用</th><th id="it]l" class="simple-table-header-color simple-table-header">注意事項</th></tr></thead><tbody><tr id="4064ce22-6f10-8016-8020-dcc42a332fa9" dir="ltr"><td id="M&gt;`p" class="">陰影</td><td id="~{vY" class="">增加立體感或與背景的區隔</td><td id="it]l" class="">避免陰影過重</td></tr><tr id="4064ce22-6f10-80d6-8bc9-fc4d2fb54f1e" dir="ltr"><td id="M&gt;`p" class="">描邊</td><td id="~{vY" class="">強化文字輪廓</td><td id="it]l" class="">避免讓字體變得難讀</td></tr><tr id="4064ce22-6f10-8092-84da-d06aca5d8a59" dir="ltr"><td id="M&gt;`p" class="">背景</td><td id="~{vY" class="">增加文字與底圖的對比</td><td id="it]l" class="">留意色塊與文字的比例</td></tr><tr id="4064ce22-6f10-80f9-8ea6-ff3a0251f713" dir="ltr"><td id="M&gt;`p" class="">曲線</td><td id="~{vY" class="">讓文字沿弧線排列</td><td id="it]l" class="">適合短標題或裝飾文字</td></tr><tr id="4064ce22-6f10-805d-a34b-d95ad3c0d66c" dir="ltr"><td id="M&gt;`p" class="">字距調整</td><td id="~{vY" class="">改變文字的疏密與節奏</td><td id="it]l" class="">需兼顧閱讀性</td></tr></tbody></table><h2 id="4064ce22-6f10-800d-b04e-e460a2eb252f" class="" dir="auto">4.4 字體搭配練習</h2><p id="4064ce22-6f10-8040-8c01-c9e4cac8240b" class="" dir="auto">選擇同一段文字，製作三個版本：</p><ol type="1" id="4064ce22-6f10-8000-ae27-fcb38542058d" class="numbered-list" start="1" dir="auto"><li>現代簡約風格。</li></ol><ol type="1" id="4064ce22-6f10-8009-ada6-c2b8e72bb06f" class="numbered-list" start="2" dir="auto"><li>復古文藝風格。</li></ol><ol type="1" id="4064ce22-6f10-80e4-b4bd-c02a79d70777" class="numbered-list" start="3" dir="auto"><li>活潑可愛風格。</li></ol><p id="4064ce22-6f10-80b7-ba40-c42df818a26d" class="" dir="auto">每個版本都使用不同的字體搭配與文字效果，再比較它們傳達的感受是否符合設定的風格。</p><hr id="4064ce22-6f10-8096-89eb-c87f600e69f7" dir="auto"/><h1 id="4064ce22-6f10-80a5-ae04-f731b0bb0b5c" class="" dir="auto">五、維持作品一致的視覺風格</h1><h2 id="4064ce22-6f10-8068-bd54-e8a99cd9fe21" class="" dir="auto">5.1 什麼是視覺一致性？</h2><p id="4064ce22-6f10-8059-b484-efb68e7576f0" class="" dir="auto">視覺一致性是指作品中的色彩、字體、圖片、版面與裝飾元素具有相近的設計邏輯。</p><p id="4064ce22-6f10-808d-980f-dff812ef13a0" class="" dir="auto">例如，同一品牌製作五張社群貼文，即使內容不同，也應該讓人感受到它們屬於同一個品牌。</p><h2 id="4064ce22-6f10-809c-93ea-e81c21311a6a" class="" dir="auto">5.2 建立一致性的五個方法</h2><h3 id="4064ce22-6f10-8054-81df-c34c62e8070a" class="" dir="auto">方法一：建立固定配色</h3><p id="4064ce22-6f10-809c-a1d2-f8cabc918217" class="" dir="auto">先決定：</p><ul id="4064ce22-6f10-80b6-847b-cbab94aab6df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主色：主要代表品牌或主題。</li></ul><ul id="4064ce22-6f10-8041-8aac-f54df18cba4c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">輔助色：協助畫面形成層次。</li></ul><ul id="4064ce22-6f10-807c-afbb-daa7d6c1727a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">強調色：用來突出重要資訊。</li></ul><ul id="4064ce22-6f10-80b0-ab29-e6bd0daacb2b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中性色：背景、內文或分隔區域使用。</li></ul><p id="4064ce22-6f10-80f8-b60c-d26b077bf1ec" class="" dir="auto">建議先建立一套精簡的配色，再依照不同作品調整比例。</p><h3 id="4064ce22-6f10-80e9-a461-d259c5f50907" class="" dir="auto">方法二：建立字體規範</h3><p id="4064ce22-6f10-80dd-b876-dc1560b500b0" class="" dir="auto">固定使用：</p><ul id="4064ce22-6f10-80f2-a93a-db099656eedf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標題字體</li></ul><ul id="4064ce22-6f10-8068-9689-f4f2bb4a60d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">內文字體</li></ul><ul id="4064ce22-6f10-80bd-a809-d5dc0f258d74" class="bulleted-list" dir="auto"><li style="list-style-type:disc">必要時使用的裝飾字體</li></ul><p id="4064ce22-6f10-80ff-aab6-ed8665b0fce8" class="" dir="auto">同時設定標題、副標題、內文的字級與粗細。</p><h3 id="4064ce22-6f10-8033-b90a-f8fd1e4a1d23" class="" dir="auto">方法三：建立版面規則</h3><p id="4064ce22-6f10-8024-84f9-c1b29846ebea" class="" dir="auto">例如：</p><ul id="4064ce22-6f10-80d7-a64b-efbe8d96661a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Logo 固定出現在左上角。</li></ul><ul id="4064ce22-6f10-8091-9c88-ee205c4c8ca2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標題使用相同的對齊方式。</li></ul><ul id="4064ce22-6f10-8047-9f69-eaa778f29749" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖片與文字維持固定的間距。</li></ul><ul id="4064ce22-6f10-80ec-9a25-c8348d15f3ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每張貼文保留相近的邊界。</li></ul><h3 id="4064ce22-6f10-80e5-a0a1-fbfabc9120eb" class="" dir="auto">方法四：統一圖片風格</h3><p id="4064ce22-6f10-8007-a505-e438ae21291e" class="" dir="auto">避免同一組作品同時混用差異太大的圖片風格。</p><p id="4064ce22-6f10-8072-a43f-df91d2448532" class="" dir="auto">可以統一：</p><ul id="4064ce22-6f10-801c-9a8f-c6756b46ef5e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">攝影或插畫形式</li></ul><ul id="4064ce22-6f10-8051-9d5b-d0d423bd0d1b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色彩與明暗</li></ul><ul id="4064ce22-6f10-80ba-ad41-cd1c07597c1f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">光線</li></ul><ul id="4064ce22-6f10-8040-871b-e4f7c6cec43e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖片的裁切方式</li></ul><ul id="4064ce22-6f10-80cc-8d1d-f4bc53636a09" class="bulleted-list" dir="auto"><li style="list-style-type:disc">裝飾圖形的表現方式</li></ul><h3 id="4064ce22-6f10-8074-b504-c62d79f8f01e" class="" dir="auto">方法五：重複使用視覺元素</h3><p id="4064ce22-6f10-8060-92b2-eb902867ce94" class="" dir="auto">例如固定使用某種線條、圓角、圖示或裝飾圖形，形成可辨識的視覺特色。</p><h2 id="4064ce22-6f10-8026-a005-e87efae0be5d" class="" dir="auto">5.3 建立簡易視覺風格指南</h2><p id="4064ce22-6f10-80cb-8e91-c5a17243c355" class="" dir="auto">開始設計前，可以先整理一頁風格指南：</p><table id="4064ce22-6f10-80ca-bf99-f350ddc8b6c5" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4064ce22-6f10-8086-b8f4-f87612dc0d2e" dir="ltr"><th id="j@=x" class="simple-table-header-color simple-table-header">項目</th><th id="KAgK" class="simple-table-header-color simple-table-header">設定內容</th></tr></thead><tbody><tr id="4064ce22-6f10-8065-a06a-d21bfd5dd2e1" dir="ltr"><td id="j@=x" class="">品牌／主題</td><td id="KAgK" class="">作品要傳達的核心概念</td></tr><tr id="4064ce22-6f10-801e-bdac-e1aee4422824" dir="ltr"><td id="j@=x" class="">色彩</td><td id="KAgK" class="">主色、輔助色、強調色</td></tr><tr id="4064ce22-6f10-80b7-9b1e-d8b889f87390" dir="ltr"><td id="j@=x" class="">字體</td><td id="KAgK" class="">標題字體、內文字體</td></tr><tr id="4064ce22-6f10-80ee-be1f-c57951de2a21" dir="ltr"><td id="j@=x" class="">圖片</td><td id="KAgK" class="">攝影、插畫或其他風格</td></tr><tr id="4064ce22-6f10-803d-b4fc-ca77448860c2" dir="ltr"><td id="j@=x" class="">版面</td><td id="KAgK" class="">對齊方式、留白、資訊層級</td></tr><tr id="4064ce22-6f10-8072-acbf-d9a73585aa27" dir="ltr"><td id="j@=x" class="">裝飾</td><td id="KAgK" class="">線條、圖示、色塊等</td></tr><tr id="4064ce22-6f10-800e-8896-e9c37af3d6af" dir="ltr"><td id="j@=x" class="">使用情境</td><td id="KAgK" class="">社群貼文、海報、簡報等</td></tr></tbody></table><h2 id="4064ce22-6f10-80cc-ac74-e48e70d3dd16" class="" dir="auto">5.4 一致性不等於完全相同</h2><p id="4064ce22-6f10-80e7-87c8-c4e1f19f2008" class="" dir="auto">一致性並不代表每一張作品都要使用完全相同的構圖。</p><p id="4064ce22-6f10-80c1-97da-dcac9ce90292" class="" dir="auto">真正需要維持的是整體的設計邏輯；不同作品仍然可以依照內容調整版面。</p><hr id="4064ce22-6f10-8096-b880-cefd0f439c29" dir="auto"/><h1 id="4064ce22-6f10-8040-9bc5-c585601de3cd" class="" dir="auto">六、排版練習方法</h1><h2 id="4064ce22-6f10-8088-9f1b-fc0c338b7883" class="" dir="auto">6.1 排版的五個核心原則</h2><table id="4064ce22-6f10-8016-8e74-d77da0967cc7" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4064ce22-6f10-8072-a87d-fdbdbeb35b67" dir="ltr"><th id="Z?J{" class="simple-table-header-color simple-table-header">原則</th><th id="H=s^" class="simple-table-header-color simple-table-header">練習方向</th></tr></thead><tbody><tr id="4064ce22-6f10-80b0-b903-dbca593e32d9" dir="ltr"><td id="Z?J{" class="">視覺層級</td><td id="H=s^" class="">區分主標題、副標題與內文</td></tr><tr id="4064ce22-6f10-805f-b0a3-fb9eb7843052" dir="ltr"><td id="Z?J{" class="">對齊</td><td id="H=s^" class="">讓文字與圖片具有共同的排列基準</td></tr><tr id="4064ce22-6f10-80fd-80d1-e5cdea17836e" dir="ltr"><td id="Z?J{" class="">留白</td><td id="H=s^" class="">避免元素過度擁擠</td></tr><tr id="4064ce22-6f10-8042-805a-ff1612d21b08" dir="ltr"><td id="Z?J{" class="">平衡</td><td id="H=s^" class="">調整左右、上下或視覺重量的分配</td></tr><tr id="4064ce22-6f10-80bd-891e-fdd404f4ab7f" dir="ltr"><td id="Z?J{" class="">對比</td><td id="H=s^" class="">利用大小、顏色與粗細建立重點</td></tr></tbody></table><h2 id="4064ce22-6f10-803d-83e6-e6103193fafe" class="" dir="auto">6.2 同一份內容製作三種版面</h2><p id="4064ce22-6f10-80e9-a8ee-e459c52bf7e9" class="" dir="auto">選擇同一段文案與圖片，分別製作：</p><h3 id="4064ce22-6f10-8001-8150-d52d6f312f1a" class="" dir="auto">版本 A：置中構圖</h3><ul id="4064ce22-6f10-8098-8f41-dc8d30cbfc5e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標題與主視覺集中在畫面中央。</li></ul><ul id="4064ce22-6f10-80da-b5d8-c7d23ef0c865" class="bulleted-list" dir="auto"><li style="list-style-type:disc">左右留白較為對稱。</li></ul><ul id="4064ce22-6f10-80b8-abe0-cbdca611a1a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">適合簡潔、穩定的設計。</li></ul><h3 id="4064ce22-6f10-80a1-989e-d77c0ff38988" class="" dir="auto">版本 B：左右分欄</h3><ul id="4064ce22-6f10-8032-930f-ea5641150562" class="bulleted-list" dir="auto"><li style="list-style-type:disc">一側放置圖片。</li></ul><ul id="4064ce22-6f10-802d-a29c-cedc5e9abcdb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">另一側放置標題與文字。</li></ul><ul id="4064ce22-6f10-8010-985f-d38034847dff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">適合資訊清楚、閱讀順序明確的設計。</li></ul><h3 id="4064ce22-6f10-80a0-9159-f945c8840cb7" class="" dir="auto">版本 C：不對稱構圖</h3><ul id="4064ce22-6f10-80fe-a1be-f03cd0d3d53e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓主視覺偏向一側。</li></ul><ul id="4064ce22-6f10-8088-b8ce-f33b9d950a59" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過文字、色塊或其他元素取得平衡。</li></ul><ul id="4064ce22-6f10-8093-ad41-e659339c5eb1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">適合較具動態感與個性的設計。</li></ul><p id="4064ce22-6f10-80eb-9e8d-f3ecbddbdbc7" class="" dir="auto">完成後比較三種版面的差異，而不是只選自己第一眼最喜歡的版本。</p><h2 id="4064ce22-6f10-80ad-9131-c02b973fa1c1" class="" dir="auto">6.3 七天排版練習計畫</h2><table id="4064ce22-6f10-8001-80e0-c2677f9b7779" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4064ce22-6f10-80c3-95fd-e9e52337f506" dir="ltr"><th id="^PBv" class="simple-table-header-color simple-table-header">天數</th><th id="jqWP" class="simple-table-header-color simple-table-header">練習主題</th><th id="]Hv[" class="simple-table-header-color simple-table-header">目標</th></tr></thead><tbody><tr id="4064ce22-6f10-80ee-8e79-dbdb17f05697" dir="ltr"><td id="^PBv" class="">第一天</td><td id="jqWP" class="">視覺層級</td><td id="]Hv[" class="">練習標題、內文與補充資訊的區分</td></tr><tr id="4064ce22-6f10-80cd-a194-ebe64ad14c59" dir="ltr"><td id="^PBv" class="">第二天</td><td id="jqWP" class="">對齊</td><td id="]Hv[" class="">建立整齊的文字與圖片排列</td></tr><tr id="4064ce22-6f10-80ae-8ebb-ec65e25389b9" dir="ltr"><td id="^PBv" class="">第三天</td><td id="jqWP" class="">留白</td><td id="]Hv[" class="">減少多餘元素，提升閱讀舒適度</td></tr><tr id="4064ce22-6f10-8041-840f-fa8f25bace22" dir="ltr"><td id="^PBv" class="">第四天</td><td id="jqWP" class="">對比</td><td id="]Hv[" class="">練習色彩、大小與粗細的變化</td></tr><tr id="4064ce22-6f10-8012-964d-edf7acae8d4c" dir="ltr"><td id="^PBv" class="">第五天</td><td id="jqWP" class="">配色</td><td id="]Hv[" class="">建立一致且適合主題的色彩組合</td></tr><tr id="4064ce22-6f10-800c-8390-f4225d8dcbd0" dir="ltr"><td id="^PBv" class="">第六天</td><td id="jqWP" class="">圖文配置</td><td id="]Hv[" class="">嘗試圖片主導與文字主導的版面</td></tr><tr id="4064ce22-6f10-8045-93e4-edd6434cad3e" dir="ltr"><td id="^PBv" class="">第七天</td><td id="jqWP" class="">綜合練習</td><td id="]Hv[" class="">完成一張海報並進行自我檢查</td></tr></tbody></table><hr id="4064ce22-6f10-80ce-862f-f074be11a39f" dir="auto"/><h1 id="4064ce22-6f10-8099-af23-ca701515faa1" class="" dir="auto">七、進階視覺設計練習</h1><h2 id="4064ce22-6f10-80a6-bb7f-cbf7a445e82d" class="" dir="auto">7.1 字體實驗</h2><p id="4064ce22-6f10-80c3-b544-e49417e1cc88" class="" dir="auto">選擇同一句文字，使用不同字體、字距、行距與特效製作多個版本。</p><p id="4064ce22-6f10-8089-8ffc-ece447e2f053" class="" dir="auto">觀察：</p><ul id="4064ce22-6f10-8098-b6c3-c93dc6754ac1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">哪一種字體最符合主題？</li></ul><ul id="4064ce22-6f10-8073-9380-f9295a4c6e42" class="bulleted-list" dir="auto"><li style="list-style-type:disc">哪一種最容易閱讀？</li></ul><ul id="4064ce22-6f10-80a3-8979-ce4b484d8bbb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字體的造型是否改變文字的情緒？</li></ul><ul id="4064ce22-6f10-8098-b4fe-dab380c4e38d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">特效是否有助於表達，還是只增加裝飾？</li></ul><h2 id="4064ce22-6f10-808a-9a32-fcf3539c6eef" class="" dir="auto">7.2 格線與不對稱排版</h2><p id="4064ce22-6f10-8000-bec5-da81245de040" class="" dir="auto">嘗試運用格線規劃版面，再刻意突破原本的排列方式。</p><p id="4064ce22-6f10-8015-a430-caab6fd72768" class="" dir="auto">練習重點：</p><ul id="4064ce22-6f10-800f-af9c-e49146544d14" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立共同的對齊基準。</li></ul><ul id="4064ce22-6f10-80c5-9509-d11737a3ed8d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">控制元素之間的間距。</li></ul><ul id="4064ce22-6f10-80c6-8430-e7849ceb2b7a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">嘗試不對稱構圖。</li></ul><ul id="4064ce22-6f10-804d-b791-d57f67e6363f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">在變化中維持閱讀順序與視覺平衡。</li></ul><h2 id="4064ce22-6f10-809f-9bc0-f4bb6675c21c" class="" dir="auto">7.3 概念式設計</h2><p id="4064ce22-6f10-804d-a598-d9bdf258aeeb" class="" dir="auto">先確定一個概念，再思考如何透過視覺表現它。</p><p id="4064ce22-6f10-80b8-bbda-f2736333f843" class="" dir="auto">例如，以「自然」為主題，不一定只能使用樹木或葉子，也可以透過：</p><ul id="4064ce22-6f10-80d1-a6fc-e61785a2056e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色彩</li></ul><ul id="4064ce22-6f10-80ff-89d9-ee0b3b46f228" class="bulleted-list" dir="auto"><li style="list-style-type:disc">形狀</li></ul><ul id="4064ce22-6f10-8078-978f-c877e021303d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">材質</li></ul><ul id="4064ce22-6f10-8030-b05a-f6463ee39eb7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">光影</li></ul><ul id="4064ce22-6f10-808c-804c-dae819fae65e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖形的隱喻</li></ul><p id="4064ce22-6f10-80ab-b7d7-e6eae1add114" class="" dir="auto">讓觀眾聯想到自然。</p><h2 id="4064ce22-6f10-80c1-bc4a-c4b8ad8955e9" class="" dir="auto">7.4 品牌視覺系統</h2><p id="4064ce22-6f10-80fe-a591-c082591fe48b" class="" dir="auto">以一個虛構品牌為例，建立：</p><ol type="1" id="4064ce22-6f10-8060-bae5-f016d58ff409" class="numbered-list" start="1" dir="auto"><li>品牌核心概念。</li></ol><ol type="1" id="4064ce22-6f10-8001-8bdb-e5cebf746555" class="numbered-list" start="2" dir="auto"><li>Logo 或識別圖形。</li></ol><ol type="1" id="4064ce22-6f10-8019-91e6-dc503099f9b4" class="numbered-list" start="3" dir="auto"><li>品牌配色。</li></ol><ol type="1" id="4064ce22-6f10-8059-8482-c075b25d6fde" class="numbered-list" start="4" dir="auto"><li>標題與內文字體。</li></ol><ol type="1" id="4064ce22-6f10-80a0-bc8e-febda9323cf1" class="numbered-list" start="5" dir="auto"><li>社群貼文版型。</li></ol><ol type="1" id="4064ce22-6f10-8064-b54f-d0743dfba440" class="numbered-list" start="6" dir="auto"><li>宣傳海報。</li></ol><ol type="1" id="4064ce22-6f10-80ce-bce2-ccd56fe37783" class="numbered-list" start="7" dir="auto"><li>延伸使用的視覺元素。</li></ol><p id="4064ce22-6f10-8055-8ecf-cb765f4e9ac6" class="" dir="auto">重點在於不同作品是否具有共同的品牌特徵。</p><h2 id="4064ce22-6f10-804b-8f45-feeedf89c475" class="" dir="auto">7.5 編輯與資訊編排</h2><p id="4064ce22-6f10-80e6-9c14-e3f124dc14c9" class="" dir="auto">將較多的文字整理成易於閱讀的版面，例如：</p><ul id="4064ce22-6f10-80f5-8eb8-ea1ac75a63b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">專題報告</li></ul><ul id="4064ce22-6f10-8076-805a-f9281df6dc5d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">雜誌內頁</li></ul><ul id="4064ce22-6f10-8088-83ad-e3731bfd1166" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動介紹</li></ul><ul id="4064ce22-6f10-80fd-8d3d-ca8ebb221f26" class="bulleted-list" dir="auto"><li style="list-style-type:disc">資訊圖表</li></ul><p id="4064ce22-6f10-80cc-be6d-e6fa61973ca7" class="" dir="auto">練習將內容分成標題、段落、小標與補充資訊，避免把所有文字都使用相同的大小與格式。</p><h2 id="4064ce22-6f10-80f9-a959-e545205e0d3d" class="" dir="auto">7.6 同一主題製作多種風格</h2><p id="4064ce22-6f10-804c-a5f7-f8604e180b48" class="" dir="auto">選擇同一主題，例如茶飲品牌，分別製作：</p><ul id="4064ce22-6f10-8080-bc33-df3e706993db" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日系簡約風</li></ul><ul id="4064ce22-6f10-807a-80d6-dae2b4f92544" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古風</li></ul><ul id="4064ce22-6f10-80bf-a01e-ee0b3894f6fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活潑可愛風</li></ul><p id="4064ce22-6f10-80f0-acca-c43936a09e3f" class="" dir="auto">觀察同一個主題如何透過字體、色彩、構圖與圖片產生不同的視覺印象。</p><h2 id="4064ce22-6f10-80fd-a13a-d81e560c6e62" class="" dir="auto">7.7 同題三稿法</h2><p id="4064ce22-6f10-8069-8e31-cebe583c0bd5" class="" dir="auto">每次練習時，先不要急著決定唯一的設計方向。</p><ol type="1" id="4064ce22-6f10-805d-bd76-c7f4a8a6a625" class="numbered-list" start="1" dir="auto"><li>先製作三個不同的初稿。</li></ol><ol type="1" id="4064ce22-6f10-8032-a010-c49ed4a2814d" class="numbered-list" start="2" dir="auto"><li>比較各版本的優點與缺點。</li></ol><ol type="1" id="4064ce22-6f10-805a-a391-e70608e0f4ec" class="numbered-list" start="3" dir="auto"><li>選擇最符合設計目的的版本。</li></ol><ol type="1" id="4064ce22-6f10-8069-b00d-cfddf58aa2f5" class="numbered-list" start="4" dir="auto"><li>針對不足之處修改。</li></ol><ol type="1" id="4064ce22-6f10-8053-a054-f9505d7c8d9f" class="numbered-list" start="5" dir="auto"><li>記錄最後選擇的理由。</li></ol><h2 id="4064ce22-6f10-80fd-8c36-e36f0b412a4b" class="" dir="auto">7.8 自我評量表</h2><p id="4064ce22-6f10-801d-bc95-e820abbaa9a2" class="" dir="auto">每項可依照 1 至 5 分評分，分數越高代表越符合預期。</p><table id="4064ce22-6f10-803f-a8fd-f9ff962e42a8" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4064ce22-6f10-8020-b1c4-dc2b146119d5" dir="ltr"><th id="CATg" class="simple-table-header-color simple-table-header">評量項目</th><th id="Pfgc" class="simple-table-header-color simple-table-header">自我檢查問題</th></tr></thead><tbody><tr id="4064ce22-6f10-80f7-a636-c232a6f708a6" dir="ltr"><td id="CATg" class="">設計目的</td><td id="Pfgc" class="">作品是否清楚傳達主題？</td></tr><tr id="4064ce22-6f10-80c2-83f2-ed5e49944da3" dir="ltr"><td id="CATg" class="">視覺層級</td><td id="Pfgc" class="">第一眼是否能找到重點？</td></tr><tr id="4064ce22-6f10-8076-b0c7-d32100ef91fc" dir="ltr"><td id="CATg" class="">排版</td><td id="Pfgc" class="">元素排列是否有秩序？</td></tr><tr id="4064ce22-6f10-808b-976c-c854fdd24ca0" dir="ltr"><td id="CATg" class="">字體</td><td id="Pfgc" class="">字體搭配是否適合主題？</td></tr><tr id="4064ce22-6f10-809c-b1b4-cec5f675326d" dir="ltr"><td id="CATg" class="">配色</td><td id="Pfgc" class="">色彩是否協調且具有辨識度？</td></tr><tr id="4064ce22-6f10-80e5-9d21-c2b599c3b20a" dir="ltr"><td id="CATg" class="">一致性</td><td id="Pfgc" class="">各元素是否屬於同一套視覺風格？</td></tr><tr id="4064ce22-6f10-804d-a9c6-ef66241479d9" dir="ltr"><td id="CATg" class="">閱讀性</td><td id="Pfgc" class="">文字是否清楚、容易閱讀？</td></tr><tr id="4064ce22-6f10-8036-bb4b-c04f33e5b22f" dir="ltr"><td id="CATg" class="">完成度</td><td id="Pfgc" class="">細節與輸出品質是否符合需求？</td></tr></tbody></table><hr id="4064ce22-6f10-80bf-884c-e645a3e1f689" dir="auto"/><h1 id="4064ce22-6f10-8041-a659-ca9fb3fe678f" class="" dir="auto">八、一般視覺設計流程與 Canva 操作對應</h1><p id="4064ce22-6f10-800d-8898-dd8cae5abfde" class="" dir="auto">視覺設計並不是從打開 Canva 開始，而是先釐清問題，再決定如何使用工具。</p><h2 id="4064ce22-6f10-80c9-baa5-de653c3f57a7" class="" dir="auto">8.1 完整設計流程</h2><h3 id="4064ce22-6f10-80b0-aed7-ce66f4fe5fbc" class="" dir="auto">步驟 01：需求分析</h3><p id="4064ce22-6f10-8077-882c-ebe7e051d1b9" class="" dir="auto"><strong>主要工作：</strong></p><ul id="4064ce22-6f10-8054-ae41-e3ea77caa432" class="bulleted-list" dir="auto"><li style="list-style-type:disc">確認設計目的。</li></ul><ul id="4064ce22-6f10-802b-90a4-d9ab9b7ca5c9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">確認目標受眾。</li></ul><ul id="4064ce22-6f10-8072-8b05-fd56e2b43009" class="bulleted-list" dir="auto"><li style="list-style-type:disc">確認作品尺寸與使用情境。</li></ul><ul id="4064ce22-6f10-80af-bf2e-c42fb3f55cb6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">整理必要文字與素材。</li></ul><p id="4064ce22-6f10-80a1-ba96-d9c56d8e8e58" class="" dir="auto"><strong>Canva 對應操作：</strong></p><ul id="4064ce22-6f10-8038-884f-d7753a63e392" class="bulleted-list" dir="auto"><li style="list-style-type:disc">選擇適合的設計類型。</li></ul><ul id="4064ce22-6f10-80f0-a3d4-c319a582266f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立自訂尺寸或選擇預設尺寸。</li></ul><ul id="4064ce22-6f10-8054-ac6c-d099ce8899a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">整理文案與素材。</li></ul><h3 id="4064ce22-6f10-8031-bfa8-c180976a2ef9" class="" dir="auto">步驟 02：資料蒐集與參考分析</h3><p id="4064ce22-6f10-80c0-9c78-e403f097985c" class="" dir="auto"><strong>主要工作：</strong></p><ul id="4064ce22-6f10-80a1-ba78-c05935ae6dd2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">蒐集相關設計案例。</li></ul><ul id="4064ce22-6f10-8022-86cb-d7c9772d1fb5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">分析配色、字體與構圖。</li></ul><ul id="4064ce22-6f10-802c-ac41-ebe2411da8c9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">了解受眾偏好與作品風格。</li></ul><p id="4064ce22-6f10-80d0-901f-d39740b759b9" class="" dir="auto"><strong>Canva 對應操作：</strong></p><ul id="4064ce22-6f10-806b-91ba-c81ee0cbe294" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用範本作為版面參考。</li></ul><ul id="4064ce22-6f10-801c-950b-cadf03705259" class="bulleted-list" dir="auto"><li style="list-style-type:disc">蒐集並上傳參考圖片。</li></ul><ul id="4064ce22-6f10-8063-acbf-d4a6342d016b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立素材頁面。</li></ul><h3 id="4064ce22-6f10-80fa-aeb1-d47b2f7daf29" class="" dir="auto">步驟 03：概念發想</h3><p id="4064ce22-6f10-8081-803f-df675352936d" class="" dir="auto"><strong>主要工作：</strong></p><ul id="4064ce22-6f10-80ea-80bc-eed3ae98c9d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">確定核心概念。</li></ul><ul id="4064ce22-6f10-808d-9289-c0945049ca48" class="bulleted-list" dir="auto"><li style="list-style-type:disc">思考如何透過圖像表現概念。</li></ul><ul id="4064ce22-6f10-8054-ba0e-e1b5ec6fc246" class="bulleted-list" dir="auto"><li style="list-style-type:disc">嘗試不同的創意方向。</li></ul><p id="4064ce22-6f10-8069-8d07-ffd319bac78c" class="" dir="auto"><strong>Canva 對應操作：</strong></p><ul id="4064ce22-6f10-8074-a4eb-fb0f46425927" class="bulleted-list" dir="auto"><li style="list-style-type:disc">嘗試不同範本。</li></ul><ul id="4064ce22-6f10-800f-8d5e-c037cc4128b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用文字、圖形與圖片製作草稿。</li></ul><ul id="4064ce22-6f10-80cc-8168-f1aaf3aa96f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">運用 AI 輔助發想或生成初稿。</li></ul><h3 id="4064ce22-6f10-80ff-bd45-c94da4224f04" class="" dir="auto">步驟 04：視覺規劃</h3><p id="4064ce22-6f10-80b4-a4e8-e094b2f3cb67" class="" dir="auto"><strong>主要工作：</strong></p><ul id="4064ce22-6f10-80e5-90c0-fd18df8659b6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">決定配色。</li></ul><ul id="4064ce22-6f10-80fb-b210-c62fbf7035c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">決定字體。</li></ul><ul id="4064ce22-6f10-801f-bd49-f3e165bdb8a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立視覺層級。</li></ul><ul id="4064ce22-6f10-8048-8582-dafdc6605bcf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">規劃圖片與文字的配置。</li></ul><p id="4064ce22-6f10-8036-acba-d0b805985c3a" class="" dir="auto"><strong>Canva 對應操作：</strong></p><ul id="4064ce22-6f10-8069-85a3-e81bf95662a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用色彩選擇工具。</li></ul><ul id="4064ce22-6f10-80f6-9647-dcfe871fb66e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設定字體與字級。</li></ul><ul id="4064ce22-6f10-8006-892c-ff9afe8ff20b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立格線與對齊基準。</li></ul><ul id="4064ce22-6f10-8036-9dd2-cde182411c70" class="bulleted-list" dir="auto"><li style="list-style-type:disc">選擇圖片與裝飾元素。</li></ul><h3 id="4064ce22-6f10-8030-8ee1-db7bcb360dcb" class="" dir="auto">步驟 05：版面製作</h3><p id="4064ce22-6f10-80bb-bfc5-f01692064750" class="" dir="auto"><strong>主要工作：</strong></p><ul id="4064ce22-6f10-8096-a791-fd7214c0d654" class="bulleted-list" dir="auto"><li style="list-style-type:disc">放置主視覺。</li></ul><ul id="4064ce22-6f10-800d-9a23-f6ad330391ef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">安排標題、內文與補充資訊。</li></ul><ul id="4064ce22-6f10-80d4-b23c-f5813a115ec8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">整合圖形與裝飾。</li></ul><ul id="4064ce22-6f10-8040-ae12-c2a2ed3728ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立清楚的閱讀順序。</li></ul><p id="4064ce22-6f10-803f-bedb-fdb834defd5a" class="" dir="auto"><strong>Canva 對應操作：</strong></p><ul id="4064ce22-6f10-8083-9a23-c2b9cf8fe89a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用文字、元素、上傳等工具。</li></ul><ul id="4064ce22-6f10-8036-9567-f3490f0a84b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">調整圖層與群組。</li></ul><ul id="4064ce22-6f10-80b1-8dd7-e20083e0b65e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用對齊、位置與間距功能。</li></ul><h3 id="4064ce22-6f10-80e4-a397-c79061c4b2d6" class="" dir="auto">步驟 06：細節修正</h3><p id="4064ce22-6f10-80a7-8cbb-e9ac2f454bdf" class="" dir="auto"><strong>主要工作：</strong></p><ul id="4064ce22-6f10-80b8-95de-fb0b3112945c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">檢查對比與可讀性。</li></ul><ul id="4064ce22-6f10-8012-9c59-effc05fcf3ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">調整留白。</li></ul><ul id="4064ce22-6f10-801b-828d-f8016876d06a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">修正字體與色彩。</li></ul><ul id="4064ce22-6f10-80a7-a8f1-c7e867a3fc45" class="bulleted-list" dir="auto"><li style="list-style-type:disc">刪除不必要的元素。</li></ul><p id="4064ce22-6f10-802a-98a5-d465cc3c48a7" class="" dir="auto"><strong>Canva 對應操作：</strong></p><ul id="4064ce22-6f10-8029-a869-fb8e210bad21" class="bulleted-list" dir="auto"><li style="list-style-type:disc">調整字級、行距與字距。</li></ul><ul id="4064ce22-6f10-8087-8dab-f73a182f64e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">修改顏色與圖片效果。</li></ul><ul id="4064ce22-6f10-8016-9573-dd8c88523d7f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">調整元素位置。</li></ul><ul id="4064ce22-6f10-80ff-b076-f393e09da420" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用圖片編輯功能。</li></ul><h3 id="4064ce22-6f10-8075-a4ef-d94311298a58" class="" dir="auto">步驟 07：測試與修正</h3><p id="4064ce22-6f10-80b4-aae0-d4a992e2507e" class="" dir="auto"><strong>主要工作：</strong></p><ul id="4064ce22-6f10-808a-a8c1-d9c4b36b8465" class="bulleted-list" dir="auto"><li style="list-style-type:disc">比較不同版本。</li></ul><ul id="4064ce22-6f10-80a8-9406-eaa71eed13c0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">檢查作品是否符合原本的目的。</li></ul><ul id="4064ce22-6f10-8081-acef-c0be576bc876" class="bulleted-list" dir="auto"><li style="list-style-type:disc">確認資訊正確且容易閱讀。</li></ul><p id="4064ce22-6f10-80a7-9ff1-d8963a8ec7ce" class="" dir="auto"><strong>Canva 對應操作：</strong></p><ul id="4064ce22-6f10-8015-8f4b-ee0a650788b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">複製頁面製作不同版本。</li></ul><ul id="4064ce22-6f10-806a-bb90-de7e921eb6ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">比較不同的字體、配色與版面。</li></ul><ul id="4064ce22-6f10-8028-9758-d71628c1e26d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">進行最後的修改。</li></ul><h3 id="4064ce22-6f10-8055-94e6-e372d9f8a12e" class="" dir="auto">步驟 08：輸出與應用</h3><p id="4064ce22-6f10-8057-8804-f03b60b3105a" class="" dir="auto"><strong>主要工作：</strong></p><ul id="4064ce22-6f10-80df-bf36-f3a784b01378" class="bulleted-list" dir="auto"><li style="list-style-type:disc">確認作品尺寸與格式。</li></ul><ul id="4064ce22-6f10-80d4-972b-ff44acf5629e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">檢查文字、圖片與邊界。</li></ul><ul id="4064ce22-6f10-80bb-82ab-e463753b1e9c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">匯出適合用途的檔案。</li></ul><p id="4064ce22-6f10-80d1-ae2c-edd7a1a04be5" class="" dir="auto"><strong>Canva 對應操作：</strong></p><ul id="4064ce22-6f10-8082-9f2a-e04d0a5951d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">選擇 PNG、JPG、PDF 或 MP4。</li></ul><ul id="4064ce22-6f10-80ef-9892-ca6ba56a8468" class="bulleted-list" dir="auto"><li style="list-style-type:disc">確認頁面範圍與輸出設定。</li></ul><ul id="4064ce22-6f10-809e-abde-c60d7f9fe98b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">下載或分享作品。</li></ul><h2 id="4064ce22-6f10-807e-950e-fd6665147ec5" class="" dir="auto">8.2 設計流程的核心觀念</h2><table id="4064ce22-6f10-80e4-940c-cc0109fe771b" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4064ce22-6f10-8084-8a0a-e0fa006dffcf" dir="ltr"><th id="xp=c" class="simple-table-header-color simple-table-header">設計思考</th><th id="XkKD" class="simple-table-header-color simple-table-header">Canva 工具</th></tr></thead><tbody><tr id="4064ce22-6f10-803c-b234-ef86c17a80e7" dir="ltr"><td id="xp=c" class="">我要傳達什麼？</td><td id="XkKD" class="">需求分析與文案規劃</td></tr><tr id="4064ce22-6f10-80c2-acda-c64502db35ea" dir="ltr"><td id="xp=c" class="">我要用什麼方式表現？</td><td id="XkKD" class="">概念發想、參考分析</td></tr><tr id="4064ce22-6f10-80ae-8516-e56c1ad3a49d" dir="ltr"><td id="xp=c" class="">我要如何安排畫面？</td><td id="XkKD" class="">字體、配色、格線與版面</td></tr><tr id="4064ce22-6f10-8018-82b1-f4396331f551" dir="ltr"><td id="xp=c" class="">如何讓作品更好？</td><td id="XkKD" class="">編輯、比較、修改</td></tr><tr id="4064ce22-6f10-809d-9722-d08a8573834c" dir="ltr"><td id="xp=c" class="">如何交付作品？</td><td id="XkKD" class="">匯出與分享</td></tr></tbody></table><p id="4064ce22-6f10-8007-9624-c5a8e9abc5c7" class="" dir="auto"><strong>重點：設計流程是思考與決策的順序，Canva 操作則是實現這些決策的工具。</strong></p><hr id="4064ce22-6f10-80b4-8b21-f8897f2bb1d2" dir="auto"/><h1 id="4064ce22-6f10-801c-b949-c84f53451ee9" class="" dir="auto">九、Canva AI 功能與操作方法</h1><h2 id="4064ce22-6f10-80f3-a792-c183cbcc9d2e" class="" dir="auto">9.1 Canva AI 的用途</h2><p id="4064ce22-6f10-8016-b11b-cfc5dc5c2aeb" class="" dir="auto">Canva AI 可以協助進行設計發想、文字生成、圖片生成與圖片修改。</p><p id="4064ce22-6f10-8089-b679-e0c3534ecb42" class="" dir="auto">常見用途包括：</p><ul id="4064ce22-6f10-80db-90c2-eaed8c985475" class="bulleted-list" dir="auto"><li style="list-style-type:disc">快速產生設計初稿。</li></ul><ul id="4064ce22-6f10-8093-9aa3-e5b616826e90" class="bulleted-list" dir="auto"><li style="list-style-type:disc">生成圖片或插畫。</li></ul><ul id="4064ce22-6f10-8086-b043-c2d176829763" class="bulleted-list" dir="auto"><li style="list-style-type:disc">撰寫標題與廣告文案。</li></ul><ul id="4064ce22-6f10-80e7-aa97-f99ef9c990ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">修改既有圖片。</li></ul><ul id="4064ce22-6f10-802f-a823-d6278e846dec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">嘗試不同的設計方向。</li></ul><p id="4064ce22-6f10-80f8-aadb-de66e89a50c3" class="" dir="auto">不同功能的名稱與位置可能因 Canva 版本、語言與帳號方案而有所不同。</p><h2 id="4064ce22-6f10-807a-a2e3-d75a1ab5cfc6" class="" dir="auto">9.2 Magic Design：AI 設計</h2><p id="4064ce22-6f10-801f-a7d6-c847c902609e" class="" dir="auto"><strong>用途：</strong> 依照文字描述或提供的素材，協助生成設計初稿。</p><p id="4064ce22-6f10-802f-885e-c73c34b4f6e9" class="" dir="auto"><strong>操作流程：</strong></p><ol type="1" id="4064ce22-6f10-8066-8815-c5e457576747" class="numbered-list" start="1" dir="auto"><li>登入 Canva。</li></ol><ol type="1" id="4064ce22-6f10-80b7-80ea-fba883d5de79" class="numbered-list" start="2" dir="auto"><li>在首頁尋找 Canva AI 或 Magic Design 相關入口。</li></ol><ol type="1" id="4064ce22-6f10-80e1-a4dd-f22ce7b6731d" class="numbered-list" start="3" dir="auto"><li>輸入設計需求。</li></ol><ol type="1" id="4064ce22-6f10-80cb-9bc4-cacee5c27a00" class="numbered-list" start="4" dir="auto"><li>查看 AI 生成的設計。</li></ol><ol type="1" id="4064ce22-6f10-801f-945b-cec7c0a6e52a" class="numbered-list" start="5" dir="auto"><li>選擇適合的版本。</li></ol><ol type="1" id="4064ce22-6f10-8005-8f32-f601dc4c4b74" class="numbered-list" start="6" dir="auto"><li>進入編輯器修改。</li></ol><p id="4064ce22-6f10-800b-8a82-c80c28c79409" class="" dir="auto"><strong>提示詞範例：</strong></p><blockquote id="4064ce22-6f10-8099-a0fa-d39fd90cf28b" class="" dir="auto">請設計一張手搖飲品牌的 Instagram 宣傳貼文，主打高山茶飲。整體風格清新自然，以莫蘭迪綠色、米白色為主，搭配茶葉、茶杯與自然光影。標題清楚醒目，文字與圖片有明確的層次，版面簡潔、留白充足，適合年輕族群。</blockquote><h2 id="4064ce22-6f10-80b4-9ef4-f39632d4ec89" class="" dir="auto">9.3 Magic Media：AI 圖片生成</h2><p id="4064ce22-6f10-8001-a9e6-e880a0ea991b" class="" dir="auto"><strong>用途：</strong> 依照文字描述生成圖片或插畫。</p><p id="4064ce22-6f10-808c-9b1d-c577aab4f8e4" class="" dir="auto"><strong>操作流程：</strong></p><ol type="1" id="4064ce22-6f10-8072-88de-ddc34dbc20b5" class="numbered-list" start="1" dir="auto"><li>開啟設計編輯器。</li></ol><ol type="1" id="4064ce22-6f10-803d-b789-d89730e00504" class="numbered-list" start="2" dir="auto"><li>尋找 Magic Media，或在「應用程式」中搜尋相關工具。</li></ol><ol type="1" id="4064ce22-6f10-8041-92ce-c0264b4f1061" class="numbered-list" start="3" dir="auto"><li>選擇圖片生成。</li></ol><ol type="1" id="4064ce22-6f10-80e4-8390-c5eba75865f6" class="numbered-list" start="4" dir="auto"><li>輸入畫面描述。</li></ol><ol type="1" id="4064ce22-6f10-80b2-b0fc-f49234446e86" class="numbered-list" start="5" dir="auto"><li>選擇適合的風格。</li></ol><ol type="1" id="4064ce22-6f10-8029-8d2b-ed71a2e382fa" class="numbered-list" start="6" dir="auto"><li>生成並挑選圖片。</li></ol><ol type="1" id="4064ce22-6f10-80be-9434-e3b30da5a1f4" class="numbered-list" start="7" dir="auto"><li>將圖片放入畫布，進行排版。</li></ol><p id="4064ce22-6f10-80ef-ab02-dec27c18cb6d" class="" dir="auto"><strong>提示詞範例：</strong></p><blockquote id="4064ce22-6f10-805e-816f-dc3de5d7bd37" class="" dir="auto">一杯透明玻璃杯裝著翠綠色茶飲，旁邊放著新鮮茶葉，背景是柔和的米白色與淺綠色，日系自然風格、柔和日光、產品攝影、簡潔構圖，適合作為飲料廣告的主視覺。</blockquote><h2 id="4064ce22-6f10-80fe-8480-de10e99532f5" class="" dir="auto">9.4 Magic Write：AI 文字生成</h2><p id="4064ce22-6f10-8032-9d9c-e30a69801ae1" class="" dir="auto"><strong>用途：</strong> 協助撰寫、擴寫、縮短或修改文字。</p><p id="4064ce22-6f10-80a0-bce4-db4bc36b9195" class="" dir="auto"><strong>操作流程：</strong></p><ol type="1" id="4064ce22-6f10-8056-91d8-cb88fa997315" class="numbered-list" start="1" dir="auto"><li>尋找 Magic Write 或 AI 寫作工具。</li></ol><ol type="1" id="4064ce22-6f10-802a-a797-f6b8a13f02af" class="numbered-list" start="2" dir="auto"><li>輸入文案需求。</li></ol><ol type="1" id="4064ce22-6f10-80b1-af46-f610c663f06a" class="numbered-list" start="3" dir="auto"><li>指定文字用途、語氣與字數。</li></ol><ol type="1" id="4064ce22-6f10-8020-b107-fe12103cfd7f" class="numbered-list" start="4" dir="auto"><li>檢查生成結果。</li></ol><ol type="1" id="4064ce22-6f10-8066-bcf0-e0b00227c3b7" class="numbered-list" start="5" dir="auto"><li>將適合的文字加入設計。</li></ol><p id="4064ce22-6f10-80d2-939b-e74a8ac91cae" class="" dir="auto"><strong>提示詞範例：</strong></p><blockquote id="4064ce22-6f10-8059-a8f2-de70780bf09c" class="" dir="auto">請為一款主打天然茶香的手搖飲撰寫 5 個廣告標題，每個標題不超過 12 個中文字，語氣清新、有記憶點，避免過度誇張的促銷用語。</blockquote><h2 id="4064ce22-6f10-80be-a78d-e69eb606825d" class="" dir="auto">9.5 Magic Edit：AI 圖片修改</h2><p id="4064ce22-6f10-8074-91ec-d613069fc49b" class="" dir="auto"><strong>用途：</strong> 依照指令修改圖片中的部分內容。</p><p id="4064ce22-6f10-800c-a9c9-ebba514f04c8" class="" dir="auto"><strong>操作流程：</strong></p><ol type="1" id="4064ce22-6f10-80f4-bdfe-d9359a77e748" class="numbered-list" start="1" dir="auto"><li>選取圖片。</li></ol><ol type="1" id="4064ce22-6f10-80e1-a81a-f39d17b5781a" class="numbered-list" start="2" dir="auto"><li>進入圖片編輯功能。</li></ol><ol type="1" id="4064ce22-6f10-807c-ba5a-c65c91004dd6" class="numbered-list" start="3" dir="auto"><li>尋找 Magic Edit 或相應的 AI 編輯工具。</li></ol><ol type="1" id="4064ce22-6f10-8027-91f0-cd14ff7c3998" class="numbered-list" start="4" dir="auto"><li>依照介面要求選取修改區域。</li></ol><ol type="1" id="4064ce22-6f10-8006-b7df-fa86a7d63cc5" class="numbered-list" start="5" dir="auto"><li>輸入修改指令。</li></ol><ol type="1" id="4064ce22-6f10-80a5-ab42-fe8ff33be658" class="numbered-list" start="6" dir="auto"><li>比較生成結果並選擇適合的版本。</li></ol><p id="4064ce22-6f10-806d-8781-d49ab0e1f123" class="" dir="auto"><strong>提示詞範例：</strong></p><blockquote id="4064ce22-6f10-8029-8dc9-cc06cf9df478" class="" dir="auto">將背景改成柔和的淺綠色茶園，保留飲料杯作為畫面主體。</blockquote><h2 id="4064ce22-6f10-8092-8988-fdb65bdce233" class="" dir="auto">9.6 Magic Grab：AI 主體擷取</h2><p id="4064ce22-6f10-802d-b47e-de0cfb598a3f" class="" dir="auto"><strong>用途：</strong> 協助擷取圖片中的主體，方便重新安排版面。</p><p id="4064ce22-6f10-80f3-b62b-f6ed3a641f1f" class="" dir="auto">可能的應用包括：</p><ul id="4064ce22-6f10-80b3-93ef-ed9f165ffbc0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">移動產品在畫面中的位置。</li></ul><ul id="4064ce22-6f10-80ee-b9d3-f5d29b10ff4a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">調整人物與文字的相對位置。</li></ul><ul id="4064ce22-6f10-8084-a68c-d0abd5c24bea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">重新配置圖片主體與背景。</li></ul><p id="4064ce22-6f10-8004-aaa6-d05b7b28adf5" class="" dir="auto">實際可使用的操作方式依工具支援的圖片類型與帳號方案而異。</p><h2 id="4064ce22-6f10-806e-b7a7-d8d4a692c428" class="" dir="auto">9.7 使用 AI 時的注意事項</h2><ul id="4064ce22-6f10-80fb-943b-ca3a23a57e86" class="bulleted-list" dir="auto"><li style="list-style-type:disc">AI 生成結果可能需要多次調整。</li></ul><ul id="4064ce22-6f10-8065-a7f6-ceb2b37473c9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖片中的文字、細節或物件可能不完全正確。</li></ul><ul id="4064ce22-6f10-8059-bea1-e3a496338e6c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">生成的設計不一定符合實際的品牌需求。</li></ul><ul id="4064ce22-6f10-80b0-9c84-f68f5347b88a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">需要自行檢查文字、排版與視覺品質。</li></ul><ul id="4064ce22-6f10-8065-b9b9-d929324560de" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商業使用前，應確認素材授權及相關使用條款。</li></ul><hr id="4064ce22-6f10-802c-acc7-d35cc6551cc1" dir="auto"/><h1 id="4064ce22-6f10-8013-8765-cba5b9d5c0a7" class="" dir="auto">十、Canva AI 提示詞撰寫技巧</h1><h2 id="4064ce22-6f10-80e0-ac28-f2272a259c93" class="" dir="auto">10.1 提示詞的五個組成部分</h2><table id="4064ce22-6f10-80ce-8a0a-e5c3bd469f0c" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4064ce22-6f10-8049-ba3b-fda7e5334a02" dir="ltr"><th id="mPGK" class="simple-table-header-color simple-table-header">要素</th><th id="C]eY" class="simple-table-header-color simple-table-header">說明</th><th id="I\~o" class="simple-table-header-color simple-table-header">範例</th></tr></thead><tbody><tr id="4064ce22-6f10-803a-96b2-dc5b441e8201" dir="ltr"><td id="mPGK" class="">設計目的</td><td id="C]eY" class="">需要完成什麼作品</td><td id="I\~o" class="">飲料廣告、活動海報</td></tr><tr id="4064ce22-6f10-80d9-9bae-dc83908704a5" dir="ltr"><td id="mPGK" class="">目標受眾</td><td id="C]eY" class="">作品希望吸引誰</td><td id="I\~o" class="">大學生、年輕消費者</td></tr><tr id="4064ce22-6f10-8058-80eb-fddc8aa74978" dir="ltr"><td id="mPGK" class="">視覺風格</td><td id="C]eY" class="">希望呈現什麼氣質</td><td id="I\~o" class="">日系簡約、復古、手繪</td></tr><tr id="4064ce22-6f10-80a4-a4b5-fc52a9bfcd16" dir="ltr"><td id="mPGK" class="">版面要求</td><td id="C]eY" class="">如何安排資訊</td><td id="I\~o" class="">標題置頂、主視覺置中</td></tr><tr id="4064ce22-6f10-8018-907d-cdcf56d48d44" dir="ltr"><td id="mPGK" class="">必要元素</td><td id="C]eY" class="">必須包含什麼</td><td id="I\~o" class="">品牌名稱、產品照片、日期</td></tr></tbody></table><h2 id="4064ce22-6f10-80dd-b67b-db8b2713e2ea" class="" dir="auto">10.2 從模糊描述變成具體描述</h2><p id="4064ce22-6f10-801a-8252-ee517eac4ec7" class="" dir="auto"><strong>較模糊的提示詞：</strong></p><blockquote id="4064ce22-6f10-8082-8686-f49b16bf2e4b" class="" dir="auto">幫我做一張茶飲海報。</blockquote><p id="4064ce22-6f10-8093-9347-d849b4ba9474" class="" dir="auto">這樣的描述沒有說明受眾、風格、色彩與構圖，AI 可能產生差異很大的結果。</p><p id="4064ce22-6f10-80ce-a87a-c89b8a5107b2" class="" dir="auto"><strong>較完整的提示詞：</strong></p><blockquote id="4064ce22-6f10-8072-9126-ccabd9392611" class="" dir="auto">請設計一張 A4 直式茶飲宣傳海報，目標受眾為大學生。整體採用日系簡約風格，以米白色和深綠色為主，畫面中央放置一杯茶飲，標題位於上方，底部放置簡短產品介紹。文字層級清楚、留白充足，避免過多裝飾。</blockquote><h2 id="4064ce22-6f10-80d4-b319-cdbf871aa5f3" class="" dir="auto">10.3 提示詞調整方法</h2><p id="4064ce22-6f10-8043-81a7-c31789bffa67" class="" dir="auto">當生成結果不符合預期時，可以逐步修改：</p><ol type="1" id="4064ce22-6f10-8002-8370-f0d3ac39a492" class="numbered-list" start="1" dir="auto"><li><strong>風格不對：</strong> 更明確描述視覺風格。</li></ol><ol type="1" id="4064ce22-6f10-806d-b75f-e19722c05018" class="numbered-list" start="2" dir="auto"><li><strong>顏色不對：</strong> 指定主色與輔助色。</li></ol><ol type="1" id="4064ce22-6f10-807b-9181-eec11da0f457" class="numbered-list" start="3" dir="auto"><li><strong>構圖不對：</strong> 指定主體與標題的位置。</li></ol><ol type="1" id="4064ce22-6f10-804d-8855-c9a3cd61dabf" class="numbered-list" start="4" dir="auto"><li><strong>畫面太複雜：</strong> 要求簡潔、減少裝飾與增加留白。</li></ol><ol type="1" id="4064ce22-6f10-8078-95b4-efe357db7016" class="numbered-list" start="5" dir="auto"><li><strong>文字不清楚：</strong> 在 Canva 編輯器中自行重新排版文字。</li></ol><p id="4064ce22-6f10-8018-8c1e-c2c7c0bcb8ef" class="" dir="auto">與其每次完全重寫提示詞，不如一次針對一個問題進行修改，方便比較前後差異。</p><hr id="4064ce22-6f10-8010-92ec-fb3c4ce30cf7" dir="auto"/><h1 id="4064ce22-6f10-8051-82fa-eb6ad67e0d51" class="" dir="auto">十一、Canva AI 免費版與付費版</h1><h2 id="4064ce22-6f10-805d-973b-f1d47109eed0" class="" dir="auto">11.1 免費版與付費版的差異</h2><p id="4064ce22-6f10-800e-9880-fec1e15690de" class="" dir="auto">Canva 提供免費版與付費方案，但各種 AI 功能的使用限制並不完全相同。</p><table id="4064ce22-6f10-801b-963e-d26bdf89dab2" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4064ce22-6f10-8009-adf8-f546d6b5b5b1" dir="ltr"><th id="xjP?" class="simple-table-header-color simple-table-header">比較項目</th><th id="b\L{" class="simple-table-header-color simple-table-header">免費版</th><th id="s|u}" class="simple-table-header-color simple-table-header">付費方案</th></tr></thead><tbody><tr id="4064ce22-6f10-804b-ac54-c2a6834f2926" dir="ltr"><td id="xjP?" class="">AI 功能</td><td id="b\L{" class="">可使用部分功能</td><td id="s|u}" class="">可使用更多進階功能</td></tr><tr id="4064ce22-6f10-809f-88c9-d1f6a79b2685" dir="ltr"><td id="xjP?" class="">AI 使用額度</td><td id="b\L{" class="">通常較少</td><td id="s|u}" class="">通常較多</td></tr><tr id="4064ce22-6f10-806e-a2f5-cc276d7b7bc7" dir="ltr"><td id="xjP?" class="">進階圖片編輯</td><td id="b\L{" class="">部分功能可能無法使用</td><td id="s|u}" class="">可使用更多相關功能</td></tr><tr id="4064ce22-6f10-808b-abdf-d908cfaf9004" dir="ltr"><td id="xjP?" class="">適合對象</td><td id="b\L{" class="">初學者、一般課堂作業</td><td id="s|u}" class="">經常設計或需要進階功能的人</td></tr></tbody></table><h2 id="4064ce22-6f10-805e-a72b-e794c99b1d09" class="" dir="auto">11.2 AI 使用次數與額度</h2><p id="4064ce22-6f10-8005-a77c-c56d62a14b86" class="" dir="auto">需要注意：</p><ul id="4064ce22-6f10-804b-b8e0-e73b2c6780de" class="bulleted-list" dir="auto"><li style="list-style-type:disc">部分 AI 功能有使用次數或額度限制。</li></ul><ul id="4064ce22-6f10-805b-b05d-ce5f8c6ba41d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同工具可能採用不同的額度計算方式。</li></ul><ul id="4064ce22-6f10-80a9-b47c-e630a9d770f8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">免費版與付費版的使用額度可能不同。</li></ul><ul id="4064ce22-6f10-8063-a807-f1421dc98b1f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">生成圖片的次數不一定等於可使用的 AI 額度。</li></ul><ul id="4064ce22-6f10-8073-ab7e-f21cffccecf3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">方案權益、價格與限制可能隨官方政策調整。</li></ul><p id="4064ce22-6f10-80d7-b5b5-faa665801111" class="" dir="auto">因此，不宜把某一個工具的使用次數直接套用到所有 Canva AI 功能。</p><h2 id="4064ce22-6f10-80cb-810f-c2b1cd3887ea" class="" dir="auto">11.3 如何查看自己的使用額度？</h2><p id="4064ce22-6f10-80b0-ac02-f6d5859cba7d" class="" dir="auto">可以依照以下方式確認：</p><ol type="1" id="4064ce22-6f10-803e-9a9a-cdc88512ad65" class="numbered-list" start="1" dir="auto"><li>登入 Canva。</li></ol><ol type="1" id="4064ce22-6f10-8025-8349-cab2a2e1d2a3" class="numbered-list" start="2" dir="auto"><li>點選個人檔案圖示。</li></ol><ol type="1" id="4064ce22-6f10-809d-9ef3-c6f90fed7f77" class="numbered-list" start="3" dir="auto"><li>進入設定或帳號方案相關頁面。</li></ol><ol type="1" id="4064ce22-6f10-802d-b4e4-ce1e87849449" class="numbered-list" start="4" dir="auto"><li>尋找 AI 使用次數、額度或方案資訊。</li></ol><ol type="1" id="4064ce22-6f10-8014-ab70-c4742e39085a" class="numbered-list" start="5" dir="auto"><li>若找不到，可透過 Canva 官方說明頁面查詢。</li></ol><p id="4064ce22-6f10-80d1-bdeb-c5f3df59e46a" class="" dir="auto">不同版本的介面位置可能不同。</p><h2 id="4064ce22-6f10-808e-81ca-c7601582a650" class="" dir="auto">11.4 初學者是否需要付費？</h2><p id="4064ce22-6f10-801f-a266-dca51c244769" class="" dir="auto">建議先從免費版開始。</p><p id="4064ce22-6f10-8051-9500-d12bb9aae2f2" class="" dir="auto">可以先練習：</p><ol type="1" id="4064ce22-6f10-80e3-940e-f578947e2a29" class="numbered-list" start="1" dir="auto"><li>使用 AI 生成海報或社群貼文。</li></ol><ol type="1" id="4064ce22-6f10-800c-bd40-c6397a2c3cbc" class="numbered-list" start="2" dir="auto"><li>使用 AI 生成圖片。</li></ol><ol type="1" id="4064ce22-6f10-80f5-b43a-e6806078c107" class="numbered-list" start="3" dir="auto"><li>自己修改字體、色彩與排版。</li></ol><ol type="1" id="4064ce22-6f10-80ae-a897-c89587b2f729" class="numbered-list" start="4" dir="auto"><li>比較 AI 初稿與修改後的差異。</li></ol><ol type="1" id="4064ce22-6f10-806a-85bc-efa35e028550" class="numbered-list" start="5" dir="auto"><li>確認是否經常遇到額度不足。</li></ol><p id="4064ce22-6f10-8044-a19c-fe22bbc6a7ac" class="" dir="auto">當確實需要特定進階功能，或免費額度已經影響日常工作時，再評估是否升級。</p><h3 id="4064ce22-6f10-807a-b2f5-d64feeed3d83" class="" dir="auto">官方參考資源</h3><ul id="4064ce22-6f10-8019-a514-da4ccbd5bbee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Canva 官方網站：<a href="https://www.canva.com/">https://www.canva.com/</a></li></ul><ul id="4064ce22-6f10-80e9-95e3-f8d46c643bff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Canva AI 使用額度說明：<a href="https://www.canva.com/zh_tw/help/ai-access-variantb/">https://www.canva.com/zh_tw/help/ai-access-variantb/</a></li></ul><ul id="4064ce22-6f10-80ae-8231-fdb69ae7c57f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Canva Magic Media 說明：<a href="https://www.canva.com/help/using-magic-media/">https://www.canva.com/help/using-magic-media/</a></li></ul><blockquote id="4064ce22-6f10-8064-981e-c2d73c5f9b64" class="" dir="auto">注意：AI 功能、使用額度、方案權益及價格可能變動，應以 Canva 官方最新公告與個人帳號頁面為準。</blockquote><hr id="4064ce22-6f10-80e9-a9fe-f7734b637b65" dir="auto"/><h1 id="4064ce22-6f10-805e-ba32-cf770d4bbeab" class="" dir="auto">十二、綜合練習與學習建議</h1><h2 id="4064ce22-6f10-806d-bb8a-f6dacd3ebf36" class="" dir="auto">12.1 綜合練習：完成一套茶飲品牌視覺設計</h2><p id="4064ce22-6f10-8032-a917-c026d9bf6203" class="" dir="auto">以茶飲品牌為主題，從需求分析開始，運用 Canva 完成一套視覺作品。</p><h3 id="4064ce22-6f10-80e1-a52e-f7366492ad76" class="" dir="auto">第一階段：需求分析</h3><ul id="4064ce22-6f10-8023-9021-efedd0b9f17f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">確認品牌定位。</li></ul><ul id="4064ce22-6f10-80fc-ab30-fd2dd6166393" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設定目標受眾。</li></ul><ul id="4064ce22-6f10-80d1-a803-e3c7b4bd8666" class="bulleted-list" dir="auto"><li style="list-style-type:disc">確認作品用途。</li></ul><ul id="4064ce22-6f10-80ce-96ea-dfa395a5e3f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">整理必要文字與素材。</li></ul><h3 id="4064ce22-6f10-8092-be8d-cdeef02f7878" class="" dir="auto">第二階段：概念發想</h3><ul id="4064ce22-6f10-8022-aae9-e8a447ccc0ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">選擇一個核心概念。</li></ul><ul id="4064ce22-6f10-8073-8a74-c0ce9821edac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">蒐集相關視覺參考。</li></ul><ul id="4064ce22-6f10-80cb-926f-c0fdf6c0eee9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">嘗試不同的風格方向。</li></ul><ul id="4064ce22-6f10-80a4-b638-e377fad86969" class="bulleted-list" dir="auto"><li style="list-style-type:disc">必要時使用 AI 協助發想。</li></ul><h3 id="4064ce22-6f10-80d3-bf1f-e6f1c5fb8170" class="" dir="auto">第三階段：視覺規劃</h3><ul id="4064ce22-6f10-80ff-9f84-fcd538a3a077" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立主色、輔助色與強調色。</li></ul><ul id="4064ce22-6f10-80c6-bd9d-caa8a0719982" class="bulleted-list" dir="auto"><li style="list-style-type:disc">選擇標題與內文字體。</li></ul><ul id="4064ce22-6f10-803a-9dea-cdf4c0913b6f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">規劃標題、圖片與內文的層級。</li></ul><ul id="4064ce22-6f10-8088-b5f0-ddec0943a5da" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立版面格線與留白規則。</li></ul><h3 id="4064ce22-6f10-8045-a6c5-d2ff2bc374ff" class="" dir="auto">第四階段：製作作品</h3><p id="4064ce22-6f10-8027-a86e-ff212de19edb" class="" dir="auto">使用 Canva 製作：</p><ol type="1" id="4064ce22-6f10-803f-9dfe-e9ef72449d4c" class="numbered-list" start="1" dir="auto"><li>一張品牌宣傳海報。</li></ol><ol type="1" id="4064ce22-6f10-80bd-ac74-e286d1173179" class="numbered-list" start="2" dir="auto"><li>一張社群貼文。</li></ol><ol type="1" id="4064ce22-6f10-8027-a8eb-fb8084e2309f" class="numbered-list" start="3" dir="auto"><li>一張產品介紹圖。</li></ol><p id="4064ce22-6f10-8007-b4b6-cf153ce9c18d" class="" dir="auto">三張作品可以使用不同構圖，但應保有共同的配色、字體與視覺元素。</p><h3 id="4064ce22-6f10-80e3-a666-f0c6c06a5b6e" class="" dir="auto">第五階段：比較與修改</h3><ul id="4064ce22-6f10-801d-86f7-ca970b1e2a92" class="bulleted-list" dir="auto"><li style="list-style-type:disc">比較不同版本的視覺效果。</li></ul><ul id="4064ce22-6f10-8048-95d5-f383392f2a85" class="bulleted-list" dir="auto"><li style="list-style-type:disc">檢查資訊是否清楚。</li></ul><ul id="4064ce22-6f10-80a3-8baa-d04f932356c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">調整字體、配色與版面。</li></ul><ul id="4064ce22-6f10-806c-8949-f33e4ef0f774" class="bulleted-list" dir="auto"><li style="list-style-type:disc">刪除不必要的裝飾。</li></ul><ul id="4064ce22-6f10-8088-815d-debaa847b289" class="bulleted-list" dir="auto"><li style="list-style-type:disc">確認三張作品是否具有一致性。</li></ul><h3 id="4064ce22-6f10-8015-9164-e1378ea692e0" class="" dir="auto">第六階段：輸出與整理</h3><ul id="4064ce22-6f10-80b6-afea-e849940abd25" class="bulleted-list" dir="auto"><li style="list-style-type:disc">匯出適合用途的檔案。</li></ul><ul id="4064ce22-6f10-8050-907c-de6800245050" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保存設計初稿與修改稿。</li></ul><ul id="4064ce22-6f10-805a-a190-ed3fac4c66f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">記錄修改原因。</li></ul><ul id="4064ce22-6f10-80c7-a7d9-fb0c929ec043" class="bulleted-list" dir="auto"><li style="list-style-type:disc">整理作品使用的字體、色彩與版面規則。</li></ul><h2 id="4064ce22-6f10-8077-ad86-d84f4a3675c4" class="" dir="auto">12.2 建議的學習順序</h2><table id="4064ce22-6f10-805a-89d8-e246fcb106fc" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4064ce22-6f10-80fb-be06-c7e6284b397f" dir="ltr"><th id="JBX@" class="simple-table-header-color simple-table-header">階段</th><th id="DPbp" class="simple-table-header-color simple-table-header">學習重點</th><th id="vuS`" class="simple-table-header-color simple-table-header">目標</th></tr></thead><tbody><tr id="4064ce22-6f10-80b0-8870-e5de2427e68c" dir="ltr"><td id="JBX@" class="">第一階段</td><td id="DPbp" class="">基本操作</td><td id="vuS`" class="">熟悉 Canva 編輯器</td></tr><tr id="4064ce22-6f10-8043-9a93-c56f4e629d14" dir="ltr"><td id="JBX@" class="">第二階段</td><td id="DPbp" class="">字體與配色</td><td id="vuS`" class="">理解視覺語氣與層級</td></tr><tr id="4064ce22-6f10-8031-8f13-f44cbae48f27" dir="ltr"><td id="JBX@" class="">第三階段</td><td id="DPbp" class="">排版與格線</td><td id="vuS`" class="">建立清楚、有秩序的版面</td></tr><tr id="4064ce22-6f10-80b5-b846-ec212b50a607" dir="ltr"><td id="JBX@" class="">第四階段</td><td id="DPbp" class="">視覺一致性</td><td id="vuS`" class="">建立固定的設計規則</td></tr><tr id="4064ce22-6f10-80e3-830b-d7ea2c31f39a" dir="ltr"><td id="JBX@" class="">第五階段</td><td id="DPbp" class="">進階操作</td><td id="vuS`" class="">熟悉圖層、群組與圖片編輯</td></tr><tr id="4064ce22-6f10-8050-8854-ed8b088eae1a" dir="ltr"><td id="JBX@" class="">第六階段</td><td id="DPbp" class="">AI 輔助設計</td><td id="vuS`" class="">練習生成、修改與比較</td></tr><tr id="4064ce22-6f10-8048-901d-e40015fb9297" dir="ltr"><td id="JBX@" class="">第七階段</td><td id="DPbp" class="">綜合專題</td><td id="vuS`" class="">完成一套具有一致性的視覺作品</td></tr></tbody></table><h2 id="4064ce22-6f10-80c9-b1bf-dc01aa460eb3" class="" dir="auto">12.3 最重要的學習觀念</h2><p id="4064ce22-6f10-80b0-bd15-d4a4cd5a1108" class="" dir="auto">Canva 的操作技巧與 AI 功能可以提升設計效率，但真正的視覺設計能力，仍來自對設計原則的理解與實際練習。</p><p id="4064ce22-6f10-80b6-bf10-d9ab2148ceab" class="" dir="auto">學習時可以持續問自己：</p><ul id="4064ce22-6f10-8033-9453-fdfcc647321a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">為什麼選擇這種字體？</li></ul><ul id="4064ce22-6f10-809b-b073-e8da67123627" class="bulleted-list" dir="auto"><li style="list-style-type:disc">為什麼使用這組配色？</li></ul><ul id="4064ce22-6f10-8081-b471-f790234e34d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">為什麼把標題放在這個位置？</li></ul><ul id="4064ce22-6f10-800f-b96b-c260581be797" class="bulleted-list" dir="auto"><li style="list-style-type:disc">為什麼這張圖片比另一張更適合？</li></ul><ul id="4064ce22-6f10-80cd-bf2c-c445cc8eb54d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">這個設計是否符合目標受眾？</li></ul><ul id="4064ce22-6f10-8052-a242-c6d2c234bd90" class="bulleted-list" dir="auto"><li style="list-style-type:disc">AI 生成的結果有哪些值得保留、哪些需要修改？</li></ul><p id="4064ce22-6f10-802c-b67d-c630933bdb0d" class="" dir="auto"><strong>最終目標不是只學會操作 Canva，而是能夠運用 Canva 的工具，獨立思考、規劃、製作並評估一件完整的視覺設計作品。</strong></p><hr id="4064ce22-6f10-8042-b465-fc16c6c49490" dir="auto"/><h1 id="4064ce22-6f10-80d7-8a18-f9aa9e9d2956" class="" dir="auto">原始對話連結</h1><p id="4064ce22-6f10-80bf-8421-c37e47f59725" class="" dir="auto"><a href="https://chatgpt.com/share/6ae0c235-d1c8-83ec-a3bc-a5b82d4f6b74">https://chatgpt.com/share/6ae0c235-d1c8-83ec-a3bc-a5b82d4f6b74</a></p><hr id="4064ce22-6f10-8046-8eff-ff99779de2f5" dir="auto"/><h1 id="4064ce22-6f10-80b8-b6e3-f74f6605273c" class="" dir="auto">心得</h1><p id="4064ce22-6f10-8065-b6d9-fafcfdcbd5ab" class="" dir="auto">透過這次跟AI討論如何運用Canva進行視覺設計，讓我更深入地了解Canva的各種操作與功能。以前在設計時，通常會很直覺性的去使用工具，只覺得畫面順眼、好看就好，但在和AI共學後，我發現使用Canva設計其實有一套邏輯與流程，按照這樣的設計流程確實讓我在練習時比較好上手，也更容易完成理想中的作品。</p><p id="4064ce22-6f10-8066-be84-ca254807be30" class="" dir="auto">此外，我也認識到Canva中一些更進階的功能，例如，讓多個設計維持一致的視覺風格，可利用品牌工具統一相關設定，就不用每次都要重新調整。另外，Canva AI也是我之前沒有使用過的，透過這次討論了解到AI有許多強大的功能可以幫助我設計。在練習中學習到很多關於Canva的使用技巧，希望能在之後的視覺設計中加以利用，以完成更好的成果。</p><p id="4064ce22-6f10-8089-aafa-eafbeaa629b6" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
