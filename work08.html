@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>與AI共學：個人介紹網站與名片設計討論整理</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41b4ce22-6f10-80de-9991-ef040a2d3c4b" class="page sans"><header><h1 class="page-title" dir="auto">與AI共學：個人介紹網站與名片設計討論整理</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h2 id="41b4ce22-6f10-80a3-aec4-e9daea55638b" class="" dir="auto">一、專案起點：學習網頁 UI／UX 設計</h2><h3 id="41b4ce22-6f10-8015-ba23-f23d165d7464" class="" dir="auto">1. 學習目標</h3><p id="41b4ce22-6f10-8062-90b2-c38754f1e0c8" class="" dir="auto">希望透過 AI 協助學習網頁 UI／UX 設計，並實際製作一個個人介紹網站。</p><p id="41b4ce22-6f10-80c6-b5dd-f009206034e9" class="" dir="auto">這次不只是完成一個網站，也希望藉由實作了解網頁設計的基本概念，包括：</p><ul id="41b4ce22-6f10-80fd-8e31-e8758ba8d4b1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">UI（User Interface）：使用者介面的視覺呈現，例如版面配置、字體、色彩、按鈕及圖示。</li></ul><ul id="41b4ce22-6f10-8073-931c-db79c7298dca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">UX（User Experience）：使用者體驗，例如資訊是否容易理解、操作是否直覺、瀏覽流程是否流暢。</li></ul><ul id="41b4ce22-6f10-8014-a8bd-d1a1be246c5a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網頁架構：如何安排不同區塊及內容順序。</li></ul><ul id="41b4ce22-6f10-8021-9294-fc218d253b23" class="bulleted-list" dir="auto"><li style="list-style-type:disc">視覺設計：如何透過字體、色彩、留白與排版建立一致的風格。</li></ul><ul id="41b4ce22-6f10-80a5-a285-c818492bb3eb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">互動設計：如何讓使用者透過按鈕、導覽列及作品卡片進行操作。</li></ul><ul id="41b4ce22-6f10-80c2-85fd-c0479e1a4a0b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">響應式設計：讓網站在電腦、平板及手機上都能正常瀏覽。</li></ul><h3 id="41b4ce22-6f10-80fc-b914-f410ace337ca" class="" dir="auto">2. 實作方向</h3><p id="41b4ce22-6f10-809e-8fae-e0a2de9519ec" class="" dir="auto">以個人介紹網站作為練習主題，將個人背景、學習方向、技能、作品及聯絡資訊整合在同一個網站中。</p><p id="41b4ce22-6f10-803d-b597-cb7c202ca0ea" class="" dir="auto">網站不只是單純列出個人資料，也希望呈現個人的學習歷程、設計探索及作品特色。</p><hr id="41b4ce22-6f10-8073-9265-caf884c829e7" dir="auto"/><h2 id="41b4ce22-6f10-8026-861b-dc9fe8ea7b2e" class="" dir="auto">二、個人介紹網站設計</h2><h3 id="41b4ce22-6f10-80d4-a957-f652cc1fc67f" class="" dir="auto">1. 個人基本資料</h3><table id="41b4ce22-6f10-8076-b96b-c39a8137bfcb" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41b4ce22-6f10-8056-b3a4-e24970c33df0" dir="ltr"><th id="r^f;" class="simple-table-header-color simple-table-header">項目</th><th id="@Slv" class="simple-table-header-color simple-table-header">內容</th></tr></thead><tbody><tr id="41b4ce22-6f10-80ab-bc62-c983b73d9515" dir="ltr"><td id="r^f;" class="">中文姓名</td><td id="@Slv" class="">張又臻</td></tr><tr id="41b4ce22-6f10-80b1-b1cf-d716bbe0c737" dir="ltr"><td id="r^f;" class="">英文姓名</td><td id="@Slv" class="">Alice</td></tr><tr id="41b4ce22-6f10-8020-8a55-d9e6e1efc839" dir="ltr"><td id="r^f;" class="">學校</td><td id="@Slv" class="">國立政治大學</td></tr><tr id="41b4ce22-6f10-807b-b93c-cbd0804dccc2" dir="ltr"><td id="r^f;" class="">科系</td><td id="@Slv" class="">廣告學系</td></tr><tr id="41b4ce22-6f10-80dc-a004-da44bb6065e6" dir="ltr"><td id="r^f;" class="">年級</td><td id="@Slv" class="">大三</td></tr><tr id="41b4ce22-6f10-802c-acff-f59476a0a162" dir="ltr"><td id="r^f;" class="">興趣</td><td id="@Slv" class="">看球賽、追劇、畫畫</td></tr><tr id="41b4ce22-6f10-80fa-a9b7-c2d4bb6bc580" dir="ltr"><td id="r^f;" class="">學習方向</td><td id="@Slv" class="">視覺傳達設計、設計知識與實際應用</td></tr><tr id="41b4ce22-6f10-80b8-87f4-d00968d12892" dir="ltr"><td id="r^f;" class="">技能</td><td id="@Slv" class="">設計、文字撰寫、企劃</td></tr><tr id="41b4ce22-6f10-804e-a906-c61e77dcfa3d" dir="ltr"><td id="r^f;" class="">Email</td><td id="@Slv" class=""><a href="mailto:113405016@g.nccu.edu.tw">113405016@g.nccu.edu.tw</a></td></tr></tbody></table><h3 id="41b4ce22-6f10-80fe-94f1-f14c6fa71a1e" class="" dir="auto">2. 整體視覺風格</h3><p id="41b4ce22-6f10-80d4-9e6c-fb11afaa7a18" class="" dir="auto"><strong>主要風格：日系簡約 × 編輯式／雜誌風格</strong></p><p id="41b4ce22-6f10-8009-bcbc-f74061294eda" class="" dir="auto">希望網站具有簡潔、舒服且有設計感的視覺呈現，不需要過多裝飾，而是透過字體、色彩、留白與排版建立整體質感。</p><h4 id="41b4ce22-6f10-80c6-abe7-f6bcef59de49" class="" dir="auto">配色方向</h4><ul id="41b4ce22-6f10-8006-8778-f5c1508be732" class="bulleted-list" dir="auto"><li style="list-style-type:disc">米白色：作為主要背景，營造溫和、乾淨的感覺。</li></ul><ul id="41b4ce22-6f10-80ff-a191-c879aa989225" class="bulleted-list" dir="auto"><li style="list-style-type:disc">低飽和藍色：作為重點色，增加視覺層次。</li></ul><ul id="41b4ce22-6f10-806d-8ed8-ed270bfc3ab5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">奶茶色／淺棕色：作為輔助色，讓整體更柔和。</li></ul><ul id="41b4ce22-6f10-80c3-963e-cad1b708ce69" class="bulleted-list" dir="auto"><li style="list-style-type:disc">深色文字：確保閱讀清晰。</li></ul><h4 id="41b4ce22-6f10-8019-a837-cff00c283bd5" class="" dir="auto">字體方向</h4><ul id="41b4ce22-6f10-8029-9883-d5864c1d3380" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文與英文可以使用不同字體。</li></ul><ul id="41b4ce22-6f10-804e-97a3-f57dca3aa5fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">整體以清楚、簡潔、容易閱讀為原則。</li></ul><ul id="41b4ce22-6f10-806d-8580-e975cf20a344" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可運用非襯線體呈現現代感。</li></ul><ul id="41b4ce22-6f10-80e3-a096-c326ccecb777" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標題與內文可以透過字體大小、粗細建立層次。</li></ul><h3 id="41b4ce22-6f10-80d0-9fa1-ec0edf8a4d21" class="" dir="auto">3. 網站架構</h3><p id="41b4ce22-6f10-80d2-86cd-ff458f813705" class="" dir="auto">採用單頁式網站（One-page Website），透過導覽列連結不同區塊。</p><p id="41b4ce22-6f10-8001-98d2-d545fb1621f6" class="" dir="auto">預計分成五個主要部分：</p><h4 id="41b4ce22-6f10-803c-8395-f79ffc4090cc" class="" dir="auto">（1）Home｜首頁</h4><p id="41b4ce22-6f10-80d7-bd09-ead9dd8543c6" class="" dir="auto">呈現個人姓名與簡短介紹，讓訪客第一眼就能認識網站主角。</p><p id="41b4ce22-6f10-801b-b3f4-e61a296ce26c" class="" dir="auto">內容包括：</p><ul id="41b4ce22-6f10-80f4-b32f-d5b3f14043c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文姓名與英文姓名：張又臻 Alice。</li></ul><ul id="41b4ce22-6f10-80d2-8312-f5b3b83ede34" class="bulleted-list" dir="auto"><li style="list-style-type:disc">政治大學廣告系學生。</li></ul><ul id="41b4ce22-6f10-8026-9caf-ee6f1594cb16" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡短的個人介紹或學習方向。</li></ul><ul id="41b4ce22-6f10-80ea-8500-fa80b3309170" class="bulleted-list" dir="auto"><li style="list-style-type:disc">前往 About、Portfolio 等區塊的導覽按鈕。</li></ul><p id="41b4ce22-6f10-80d4-84b2-c375912b4742" class="" dir="auto"><strong>首頁版面限制與偏好：</strong></p><ul id="41b4ce22-6f10-80bd-b208-ee9e542b916e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不採用左右兩欄的版面配置。</li></ul><ul id="41b4ce22-6f10-80be-9933-ddb7fbe216d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不需要在右側加入圖示或插畫。</li></ul><ul id="41b4ce22-6f10-802e-8fec-d7051f482195" class="bulleted-list" dir="auto"><li style="list-style-type:disc">背景可以有簡單的裝飾，但不要過度複雜。</li></ul><ul id="41b4ce22-6f10-80b5-9ed4-dde664d73610" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中英文姓名放在同一列，字級相同。</li></ul><h4 id="41b4ce22-6f10-80b9-832c-e3d5335ab378" class="" dir="auto">（2）About｜關於我</h4><p id="41b4ce22-6f10-8057-b797-ffecf8d0fa23" class="" dir="auto">介紹個人背景、興趣與學習經歷。</p><p id="41b4ce22-6f10-8013-9463-d5e0249da499" class="" dir="auto">可呈現的內容：</p><ul id="41b4ce22-6f10-80d2-b7da-d9e67792ef95" class="bulleted-list" dir="auto"><li style="list-style-type:disc">政治大學廣告系學生。</li></ul><ul id="41b4ce22-6f10-8081-accd-e07ff46c557d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">對視覺設計、文字與創意企劃的興趣。</li></ul><ul id="41b4ce22-6f10-808b-8ba7-dc9888d37428" class="bulleted-list" dir="auto"><li style="list-style-type:disc">看球賽、追劇、畫畫等個人興趣。</li></ul><ul id="41b4ce22-6f10-805e-8fb3-cdc2544456a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">持續探索不同設計領域的學習過程。</li></ul><h4 id="41b4ce22-6f10-8040-8a76-f57d6073da25" class="" dir="auto">（3）Skills｜技能與學習方向</h4><p id="41b4ce22-6f10-80af-adba-ca25b458718c" class="" dir="auto">呈現目前具備的能力與正在探索的方向。</p><table id="41b4ce22-6f10-804f-a85b-d894563320a0" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41b4ce22-6f10-8066-a0e7-e5ec6872ea34" dir="ltr"><th id="oj;C" class="simple-table-header-color simple-table-header">類別</th><th id="zb@i" class="simple-table-header-color simple-table-header">內容</th></tr></thead><tbody><tr id="41b4ce22-6f10-8066-903a-fbb4a5f072cc" dir="ltr"><td id="oj;C" class="">Design</td><td id="zb@i" class="">視覺設計、排版、色彩與字體運用</td></tr><tr id="41b4ce22-6f10-807a-9536-edaa71822d3e" dir="ltr"><td id="oj;C" class="">Writing</td><td id="zb@i" class="">文字撰寫、內容整理與表達</td></tr><tr id="41b4ce22-6f10-800b-a162-d39aced05a89" dir="ltr"><td id="oj;C" class="">Planning</td><td id="zb@i" class="">企劃發想、內容規劃</td></tr><tr id="41b4ce22-6f10-804f-8283-d0e50ac470f9" dir="ltr"><td id="oj;C" class="">Exploration</td><td id="zb@i" class="">持續探索不同的視覺表現與創意形式</td></tr></tbody></table><p id="41b4ce22-6f10-809c-8064-fcf5ef51b872" class="" dir="auto">可以搭配簡單圖示與文字，讓資訊更容易閱讀。</p><h4 id="41b4ce22-6f10-80ce-a4a3-fa4bfafa849e" class="" dir="auto">（4）Portfolio｜作品集</h4><p id="41b4ce22-6f10-802d-ad2b-fb62e6a5f549" class="" dir="auto">展示不同類型的作品與學習成果。</p><p id="41b4ce22-6f10-80a3-8f1c-f8106eabcf79" class="" dir="auto">作品集以文字卡片呈現，不放置作品圖片。</p><p id="41b4ce22-6f10-8058-930c-d41a593d2e5b" class="" dir="auto">目前可以整理的作品方向：</p><ul id="41b4ce22-6f10-80bc-a02f-f71ddb2874a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Graphic Design｜平面設計</strong><ul id="41b4ce22-6f10-8065-a980-d0a0ebff3ac8" class="bulleted-list" dir="auto"><li style="list-style-type:circle">海報設計與視覺分析</li></ul><ul id="41b4ce22-6f10-80ce-906e-e9c93652aabe" class="bulleted-list" dir="auto"><li style="list-style-type:circle">字體與配色探索</li></ul><ul id="41b4ce22-6f10-80e0-8cbf-c2efbfe13c75" class="bulleted-list" dir="auto"><li style="list-style-type:circle">包裝設計練習</li></ul></li></ul><ul id="41b4ce22-6f10-8069-b13d-e1aaec9d3c77" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Illustration｜插畫與創作</strong><ul id="41b4ce22-6f10-802d-a0be-fa1a5aea4de1" class="bulleted-list" dir="auto"><li style="list-style-type:circle">個人意象插畫</li></ul><ul id="41b4ce22-6f10-8033-9e4a-e9d1f6d5008a" class="bulleted-list" dir="auto"><li style="list-style-type:circle">插畫概念發想</li></ul></li></ul><ul id="41b4ce22-6f10-8032-bb3b-e1e42c0cfe17" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Other Works｜其他作品</strong><ul id="41b4ce22-6f10-80b2-86e9-d48b05097c90" class="bulleted-list" dir="auto"><li style="list-style-type:circle">文字與企劃相關作品</li></ul><ul id="41b4ce22-6f10-805d-a4f9-ff00d21e3166" class="bulleted-list" dir="auto"><li style="list-style-type:circle">不同課程的設計成果</li></ul></li></ul><p id="41b4ce22-6f10-8084-8be3-f2d138cf7405" class="" dir="auto">作品卡片可以設計成可點擊的形式，點擊後顯示作品介紹或詳細內容。</p><h4 id="41b4ce22-6f10-80b2-ac87-c7118467eb50" class="" dir="auto">（5）Contact｜聯絡方式</h4><p id="41b4ce22-6f10-8008-a01d-d0024ad670bc" class="" dir="auto">提供聯絡資訊，讓訪客可以透過電子郵件聯繫。</p><ul id="41b4ce22-6f10-80b9-a7ef-f71428349130" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Email：<a href="mailto:113405016@g.nccu.edu.tw">113405016@g.nccu.edu.tw</a></li></ul><ul id="41b4ce22-6f10-8081-aa56-da4d37482a0c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以使用按鈕連結至電子郵件程式。</li></ul><h3 id="41b4ce22-6f10-8003-b938-f715e72a43b3" class="" dir="auto">4. 網站互動功能</h3><p id="41b4ce22-6f10-8070-8dfd-c40a92a9aa25" class="" dir="auto">希望網站不只是靜態頁面，也具備基本互動功能。</p><table id="41b4ce22-6f10-80e5-9eca-db09c2a24efb" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41b4ce22-6f10-8073-963f-c0c81daeaaed" dir="ltr"><th id="|gIv" class="simple-table-header-color simple-table-header">功能</th><th id="cdzC" class="simple-table-header-color simple-table-header">說明</th></tr></thead><tbody><tr id="41b4ce22-6f10-80a2-b96b-f3f82def5a19" dir="ltr"><td id="|gIv" class="">導覽列</td><td id="cdzC" class="">點擊後移動至對應區塊</td></tr><tr id="41b4ce22-6f10-802b-9d92-da01261ef5ac" dir="ltr"><td id="|gIv" class="">平滑捲動</td><td id="cdzC" class="">讓頁面切換更加流暢</td></tr><tr id="41b4ce22-6f10-803c-be83-f7f7dbc05f60" dir="ltr"><td id="|gIv" class="">Hover 效果</td><td id="cdzC" class="">滑鼠移至按鈕或作品卡片時產生視覺變化</td></tr><tr id="41b4ce22-6f10-804d-a881-d11ca2ee1377" dir="ltr"><td id="|gIv" class="">作品卡片</td><td id="cdzC" class="">點擊後開啟作品詳細介紹</td></tr><tr id="41b4ce22-6f10-8059-a5d1-eac3ba86dcca" dir="ltr"><td id="|gIv" class="">聯絡按鈕</td><td id="cdzC" class="">點擊後開啟電子郵件</td></tr><tr id="41b4ce22-6f10-80eb-90a5-cd41f2a50bbc" dir="ltr"><td id="|gIv" class="">響應式設計</td><td id="cdzC" class="">適應電腦、平板及手機畫面</td></tr><tr id="41b4ce22-6f10-8087-b3de-ff5a6f24c13f" dir="ltr"><td id="|gIv" class="">手機選單</td><td id="cdzC" class="">小螢幕時使用收合式導覽選單</td></tr></tbody></table><h3 id="41b4ce22-6f10-80ed-8e76-cb7327b97919" class="" dir="auto">5. 網站設計的修改歷程</h3><h4 id="41b4ce22-6f10-8009-89e5-dd303a3b9dc2" class="" dir="auto">第一階段：初步設計</h4><p id="41b4ce22-6f10-80b1-90f9-e54ae86f0a5c" class="" dir="auto">建立網站的基本架構與視覺風格，包含：</p><ul id="41b4ce22-6f10-8082-af89-ee7e1d2bd785" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日系簡約、雜誌編輯風格。</li></ul><ul id="41b4ce22-6f10-80d1-b17c-e7d27662a67e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">米白、低飽和藍、奶茶色。</li></ul><ul id="41b4ce22-6f10-80e2-93ed-e79772168bfb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Home、About、Skills、Portfolio、Contact 五個區塊。</li></ul><ul id="41b4ce22-6f10-8064-9fd9-e1b4fe2326fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">基本互動功能與響應式設計。</li></ul><h4 id="41b4ce22-6f10-809f-a67a-d15180fb33f2" class="" dir="auto">第二階段：首頁版面調整</h4><p id="41b4ce22-6f10-8022-a12f-e0181e31d6e8" class="" dir="auto">根據預覽畫面提出修改：</p><ul id="41b4ce22-6f10-8033-853f-ca6d8717184a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">首頁不要左右分欄。</li></ul><ul id="41b4ce22-6f10-8055-9e08-c83cddad515f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不需要右側圖示或插畫。</li></ul><ul id="41b4ce22-6f10-805c-9e09-c43ecf427eef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中英文姓名同一列、相同字級。</li></ul><ul id="41b4ce22-6f10-809f-8af2-df69eab607b1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">背景可以保留簡單裝飾。</li></ul><ul id="41b4ce22-6f10-8057-b9c3-c2baebf33f09" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品集不放圖片，以文字卡片呈現。</li></ul><h4 id="41b4ce22-6f10-8062-9b9d-db0ef6de61d6" class="" dir="auto">第三階段：網站完成</h4><p id="41b4ce22-6f10-80f8-917c-f0e007476f27" class="" dir="auto">完成單頁式個人介紹網站，並產生可使用的 HTML 與 ZIP 檔案。</p><p id="41b4ce22-6f10-800c-bcf9-cbec036d4cf8" class="" dir="auto">網站使用獨立 HTML、CSS 與 JavaScript 結構，主要樣式及互動程式直接整合在 HTML 中。</p><hr id="41b4ce22-6f10-804e-87e0-f223413e1814" dir="auto"/><h2 id="41b4ce22-6f10-8097-9ae3-c6f651d326d7" class="" dir="auto">三、個人名片設計</h2><h3 id="41b4ce22-6f10-802d-8096-e07241cd9cdf" class="" dir="auto">1. 名片設計目標</h3><p id="41b4ce22-6f10-807b-87ee-c5dfb5aa5e67" class="" dir="auto">在完成個人介紹網站後，接著設計一張與網站視覺風格一致的個人名片。</p><p id="41b4ce22-6f10-802b-96b2-ed1effeaa289" class="" dir="auto">希望網站與名片具有相同的視覺識別，讓兩者在色彩、字體、排版及整體氛圍上保持一致。</p><h3 id="41b4ce22-6f10-8072-a07d-fe6c704d6298" class="" dir="auto">2. 名片基本規格</h3><table id="41b4ce22-6f10-8034-9d44-ca25d81299bf" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41b4ce22-6f10-804d-8585-d319bb2d6af9" dir="ltr"><th id="t|wV" class="simple-table-header-color simple-table-header">項目</th><th id="wCUx" class="simple-table-header-color simple-table-header">規格</th></tr></thead><tbody><tr id="41b4ce22-6f10-8037-baea-cb67c445ce17" dir="ltr"><td id="t|wV" class="">名片尺寸</td><td id="wCUx" class="">9 × 5.4 公分</td></tr><tr id="41b4ce22-6f10-8046-937f-f55281ea7b7f" dir="ltr"><td id="t|wV" class="">QR Code 尺寸</td><td id="wCUx" class="">1.8 × 1.8 公分</td></tr><tr id="41b4ce22-6f10-800d-a350-d274510ff068" dir="ltr"><td id="t|wV" class="">設計方向</td><td id="wCUx" class="">日系簡約、編輯式排版</td></tr><tr id="41b4ce22-6f10-8064-ae35-cd21785ae51b" dir="ltr"><td id="t|wV" class="">主要色彩</td><td id="wCUx" class="">米白、低飽和藍、奶茶棕</td></tr><tr id="41b4ce22-6f10-80cc-b419-f7b46534a740" dir="ltr"><td id="t|wV" class="">風格</td><td id="wCUx" class="">與個人介紹網站一致</td></tr></tbody></table><p id="41b4ce22-6f10-80a7-bf8f-c285c3aad292" class="" dir="auto">QR Code 需要保留足夠的辨識空間，避免受到裝飾或其他文字干擾。</p><h3 id="41b4ce22-6f10-8039-973b-dd2a09ab70b3" class="" dir="auto">3. 名片內容規劃</h3><h4 id="41b4ce22-6f10-800d-a30b-d9678211838d" class="" dir="auto">（1）姓名</h4><ul id="41b4ce22-6f10-80a8-90ab-ebc4fb51ffae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文姓名：張又臻</li></ul><ul id="41b4ce22-6f10-8024-aba7-efcb73a11fea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">英文姓名：Alice</li></ul><p id="41b4ce22-6f10-80f2-8210-fc56626a0360" class="" dir="auto">姓名作為名片最主要的視覺焦點。</p><h4 id="41b4ce22-6f10-80d6-bde6-c1b963aecff8" class="" dir="auto">（2）學校與科系</h4><ul id="41b4ce22-6f10-809e-ae77-f85a212771d4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文：政治大學・廣告系學生</li></ul><ul id="41b4ce22-6f10-8070-8f64-fc1fc6d3175e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">英文：National Chengchi University / Department of Advertising</li></ul><p id="41b4ce22-6f10-8068-be21-f471c6517034" class="" dir="auto">中文放在英文上方，讓主要資訊以中文呈現，英文則作為輔助。</p><h4 id="41b4ce22-6f10-8077-8af5-e4a44729d8d8" class="" dir="auto">（3）學習與探索方向</h4><p id="41b4ce22-6f10-80e9-b65c-e5bdc932f275" class="" dir="auto">希望在名片中簡單呈現個人的學習興趣及探索方向，不只是放置基本聯絡資訊。</p><p id="41b4ce22-6f10-80ca-8e58-cd118c2db607" class="" dir="auto">可以使用文字搭配簡單圖示，例如：</p><ul id="41b4ce22-6f10-804c-9e82-da0369c3b6a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">視覺設計學習</li></ul><ul id="41b4ce22-6f10-80eb-9d27-dcfbe7cc300a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">創意與多元探索</li></ul><p id="41b4ce22-6f10-80ab-bd6f-c609ed55a827" class="" dir="auto">讓名片除了介紹個人身分，也能表達目前關注的學習領域。</p><h4 id="41b4ce22-6f10-8034-aff9-d3a1899cf5c8" class="" dir="auto">（4）聯絡資訊</h4><ul id="41b4ce22-6f10-80b2-b318-e11938524f38" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Email：<a href="mailto:113405016@g.nccu.edu.tw">113405016@g.nccu.edu.tw</a></li></ul><ul id="41b4ce22-6f10-80be-a6bf-db2c1276cbb2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">地點：台灣・台北</li></ul><p id="41b4ce22-6f10-80cd-8e7c-f2d8e86b37ff" class="" dir="auto">地點放在 Email 下方。</p><h4 id="41b4ce22-6f10-80f3-aa42-e0d1099f7c4b" class="" dir="auto">（5）QR Code</h4><ul id="41b4ce22-6f10-8094-a93d-e6f392c73cd2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">尺寸：1.8 × 1.8 公分。</li></ul><ul id="41b4ce22-6f10-80aa-b8db-cbab019638d4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作為名片上的掃描入口。</li></ul><ul id="41b4ce22-6f10-8018-a07a-dab31c48d59d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">需要保留清楚的辨識區域。</li></ul><hr id="41b4ce22-6f10-801c-a05c-c52e950dd80e" dir="auto"/><h2 id="41b4ce22-6f10-80dc-866f-cef59e299a39" class="" dir="auto">四、名片設計修改歷程</h2><h3 id="41b4ce22-6f10-8042-bddc-cd42acfb297e" class="" dir="auto">第一版：初步名片設計</h3><p id="41b4ce22-6f10-80d1-ab22-d666f2e379ba" class="" dir="auto">以網站的視覺風格為基礎，建立名片版面。</p><p id="41b4ce22-6f10-8034-a21d-e00603d7a3b4" class="" dir="auto">主要方向：</p><ul id="41b4ce22-6f10-8028-89b4-eeef2e387ae7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">米白色背景。</li></ul><ul id="41b4ce22-6f10-804e-af0e-e89b960c2978" class="bulleted-list" dir="auto"><li style="list-style-type:disc">低飽和藍與奶茶棕作為輔助色。</li></ul><ul id="41b4ce22-6f10-809d-bed7-e9196455b62b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">姓名、學校資訊與聯絡方式作為主要內容。</li></ul><ul id="41b4ce22-6f10-80ba-8bac-eb0bc111fa8f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">預留 QR Code 的位置。</li></ul><h3 id="41b4ce22-6f10-800b-b9e9-d968de7128ad" class="" dir="auto">第二版：文字內容與排版調整</h3><p id="41b4ce22-6f10-806b-818a-cf560a56001d" class="" dir="auto">根據初步預覽提出以下修改：</p><h4 id="41b4ce22-6f10-8049-955a-da9ca5769546" class="" dir="auto">姓名</h4><ul id="41b4ce22-6f10-8017-8738-ccdeb7e29f84" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文姓名使用非襯線體。</li></ul><ul id="41b4ce22-6f10-80fc-97e9-d52d916f3183" class="bulleted-list" dir="auto"><li style="list-style-type:disc">英文名字 Alice 略小於中文姓名。</li></ul><ul id="41b4ce22-6f10-8042-9535-dd7aae8d28f9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文與英文姓名放在同一列。</li></ul><h4 id="41b4ce22-6f10-8035-b3b0-feabb05d31c6" class="" dir="auto">學校資訊</h4><ul id="41b4ce22-6f10-801e-8485-ed56d26a8689" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文「政治大學・廣告系學生」放在英文上方。</li></ul><ul id="41b4ce22-6f10-80fc-ba58-fc8a123cef66" class="bulleted-list" dir="auto"><li style="list-style-type:disc">英文校系資訊放在中文下方。</li></ul><h4 id="41b4ce22-6f10-8066-8cab-cdc6f4557d9a" class="" dir="auto">學習方向</h4><ul id="41b4ce22-6f10-80b1-a504-c2aa7557abf9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">加入簡單的學習與探索方向。</li></ul><ul id="41b4ce22-6f10-80f0-abf3-f71e0fe2b751" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用文字搭配圖示。</li></ul><ul id="41b4ce22-6f10-801a-9390-dbf1cbfd840c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不需要放入過多內容，以簡潔為主。</li></ul><h4 id="41b4ce22-6f10-8093-87f3-ccd127f74e46" class="" dir="auto">聯絡資訊</h4><ul id="41b4ce22-6f10-80bb-bd04-f56052c71b2e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Email 放在聯絡資訊區域。</li></ul><ul id="41b4ce22-6f10-8076-bfec-d4f3bab8ae43" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Email 下方增加地點「台灣・台北」。</li></ul><h4 id="41b4ce22-6f10-8072-9472-ff5549f827ca" class="" dir="auto">版面</h4><ul id="41b4ce22-6f10-8078-b103-fc8506b084b2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不使用分隔線。</li></ul><ul id="41b4ce22-6f10-80d8-b46a-c62d8cf46802" class="bulleted-list" dir="auto"><li style="list-style-type:disc">改以文字大小、位置、間距與對齊方式建立視覺層次。</li></ul><ul id="41b4ce22-6f10-80d6-9257-fb1aa1ae00a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">延續網站的簡約風格。</li></ul><h3 id="41b4ce22-6f10-8013-af65-f03e98b72985" class="" dir="auto">第三版：姓名對齊與留白調整</h3><p id="41b4ce22-6f10-806e-b389-eae00e83d6f3" class="" dir="auto">在第二版基礎上，進一步改善版面比例與視覺平衡。</p><h4 id="41b4ce22-6f10-80da-80f9-dfc2053dc094" class="" dir="auto">（1）姓名對齊</h4><ul id="41b4ce22-6f10-8085-8d78-e069dcabd540" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文姓名「張又臻」與英文姓名「Alice」底部對齊。</li></ul><ul id="41b4ce22-6f10-8036-a7e9-efbbc26819af" class="bulleted-list" dir="auto"><li style="list-style-type:disc">英文名字維持較小字級。</li></ul><ul id="41b4ce22-6f10-806b-851b-c62686879190" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過底部對齊，使兩者在同一視覺基準線上。</li></ul><h4 id="41b4ce22-6f10-80a4-ae30-e6c268e5a28d" class="" dir="auto">（2）背景裝飾</h4><ul id="41b4ce22-6f10-80a6-aa98-c6d9f47c1e94" class="bulleted-list" dir="auto"><li style="list-style-type:disc">原本左下方的背景圖案可以移除。</li></ul><ul id="41b4ce22-6f10-80fb-9829-d4687ff2cbe5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">或者將裝飾移至 QR Code 旁邊的空白處。</li></ul><ul id="41b4ce22-6f10-80ff-8f19-f7c6bcb96114" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免裝飾影響文字及 QR Code 的辨識。</li></ul><h4 id="41b4ce22-6f10-8049-8ddd-e7e696f4348b" class="" dir="auto">（3）中間留白</h4><ul id="41b4ce22-6f10-8080-aff3-e3c0310e24d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">原本名片中間的空白較大。</li></ul><ul id="41b4ce22-6f10-80d7-b1cc-e3e553de8f2f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">重新調整學校資訊、學習方向與聯絡資訊的位置。</li></ul><ul id="41b4ce22-6f10-80ba-a3e9-fb819c89aaea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">縮小不必要的空白，使內容更集中。</li></ul><ul id="41b4ce22-6f10-80b0-bf5c-dc031ee079a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過文字排列與間距建立層次，不使用分隔線。</li></ul><h4 id="41b4ce22-6f10-80df-8dc9-d9565df6bc26" class="" dir="auto">（4）整體風格</h4><ul id="41b4ce22-6f10-8073-88de-feb5b5ab2830" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留米白、低飽和藍與奶茶棕。</li></ul><ul id="41b4ce22-6f10-8037-8419-c17db9c78ee8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">延續網站的日系簡約與編輯式風格。</li></ul><ul id="41b4ce22-6f10-803b-b67a-e3d73377dbce" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保持乾淨、柔和且有設計感的視覺呈現。</li></ul><hr id="41b4ce22-6f10-8049-ad25-f23bc54e6b07" dir="auto"/><h2 id="41b4ce22-6f10-8088-9f0d-e55e9adb473f" class="" dir="auto">五、目前確認的最終設計方向</h2><h3 id="41b4ce22-6f10-80ca-9dc2-f27c8bba1ebe" class="" dir="auto">1. 個人介紹網站</h3><table id="41b4ce22-6f10-80ef-b844-e2cbf335ba00" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41b4ce22-6f10-808c-9c3f-e5817008249e" dir="ltr"><th id="\:oQ" class="simple-table-header-color simple-table-header">項目</th><th id="~bmj" class="simple-table-header-color simple-table-header">已確認方向</th></tr></thead><tbody><tr id="41b4ce22-6f10-8092-b766-e003b01701b5" dir="ltr"><td id="\:oQ" class="">網站形式</td><td id="~bmj" class="">單頁式網站</td></tr><tr id="41b4ce22-6f10-8026-a73f-fc40d23675ae" dir="ltr"><td id="\:oQ" class="">視覺風格</td><td id="~bmj" class="">日系簡約 × 編輯式／雜誌風</td></tr><tr id="41b4ce22-6f10-806d-a17a-d22345ce450f" dir="ltr"><td id="\:oQ" class="">配色</td><td id="~bmj" class="">米白、低飽和藍、奶茶色</td></tr><tr id="41b4ce22-6f10-803c-85b1-da3a87806f5f" dir="ltr"><td id="\:oQ" class="">主要區塊</td><td id="~bmj" class="">Home、About、Skills、Portfolio、Contact</td></tr><tr id="41b4ce22-6f10-80da-a81e-cd96978e0865" dir="ltr"><td id="\:oQ" class="">首頁</td><td id="~bmj" class="">不採左右分欄、不使用右側圖示</td></tr><tr id="41b4ce22-6f10-80b3-b592-f88e75321ee6" dir="ltr"><td id="\:oQ" class="">姓名</td><td id="~bmj" class="">中文與英文同一列、相同字級</td></tr><tr id="41b4ce22-6f10-80b0-a396-ca1bca72bf85" dir="ltr"><td id="\:oQ" class="">作品集</td><td id="~bmj" class="">文字卡片，不放圖片</td></tr><tr id="41b4ce22-6f10-80b2-9244-d4c4a1df07bf" dir="ltr"><td id="\:oQ" class="">互動</td><td id="~bmj" class="">平滑捲動、Hover、作品詳細介紹</td></tr><tr id="41b4ce22-6f10-80b4-8678-e8126c566f0a" dir="ltr"><td id="\:oQ" class="">裝置</td><td id="~bmj" class="">支援電腦、平板、手機</td></tr></tbody></table><h3 id="41b4ce22-6f10-8099-b099-e2b22cbc80b8" class="" dir="auto">2. 個人名片</h3><table id="41b4ce22-6f10-8022-bba0-e7f0e946508c" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41b4ce22-6f10-8034-b3bb-c5258dba96fa" dir="ltr"><th id="t_qd" class="simple-table-header-color simple-table-header">項目</th><th id="AGgf" class="simple-table-header-color simple-table-header">已確認方向</th></tr></thead><tbody><tr id="41b4ce22-6f10-8035-b869-f427bddb1c2d" dir="ltr"><td id="t_qd" class="">尺寸</td><td id="AGgf" class="">9 × 5.4 公分</td></tr><tr id="41b4ce22-6f10-80f3-9f51-c1729b7c53a6" dir="ltr"><td id="t_qd" class="">QR Code</td><td id="AGgf" class="">1.8 × 1.8 公分</td></tr><tr id="41b4ce22-6f10-805b-bce1-e6b17021e7c3" dir="ltr"><td id="t_qd" class="">姓名</td><td id="AGgf" class="">非襯線體</td></tr><tr id="41b4ce22-6f10-8004-9065-f1b05579528f" dir="ltr"><td id="t_qd" class="">英文姓名</td><td id="AGgf" class="">Alice，字級略小</td></tr><tr id="41b4ce22-6f10-80af-9c2c-ead8986cc230" dir="ltr"><td id="t_qd" class="">姓名對齊</td><td id="AGgf" class="">中文與英文底部對齊</td></tr><tr id="41b4ce22-6f10-80fd-87d5-c4ae5ce9d205" dir="ltr"><td id="t_qd" class="">學校資訊</td><td id="AGgf" class="">中文在上、英文在下</td></tr><tr id="41b4ce22-6f10-8010-8961-cb03d8e6a31c" dir="ltr"><td id="t_qd" class="">學習方向</td><td id="AGgf" class="">文字搭配簡單圖示</td></tr><tr id="41b4ce22-6f10-80ff-84b2-eb54fd017374" dir="ltr"><td id="t_qd" class="">聯絡資訊</td><td id="AGgf" class="">Email，下方加上台灣・台北</td></tr><tr id="41b4ce22-6f10-806c-be3d-cc6b840294cd" dir="ltr"><td id="t_qd" class="">分隔線</td><td id="AGgf" class="">不使用</td></tr><tr id="41b4ce22-6f10-80aa-a216-e246b8fc9bde" dir="ltr"><td id="t_qd" class="">背景裝飾</td><td id="AGgf" class="">可移除，或移至 QR Code 旁空白處</td></tr><tr id="41b4ce22-6f10-80f2-8ad3-cdf048aeed28" dir="ltr"><td id="t_qd" class="">版面</td><td id="AGgf" class="">縮小中間空白，讓內容更集中</td></tr><tr id="41b4ce22-6f10-80e6-99b4-cc640ec01a93" dir="ltr"><td id="t_qd" class="">整體風格</td><td id="AGgf" class="">與個人介紹網站一致</td></tr></tbody></table><hr id="41b4ce22-6f10-8082-ae71-d1e8342c4fc7" dir="auto"/><h2 id="41b4ce22-6f10-8006-9494-f314034682c1" class="" dir="auto">六、設計概念與整體視覺識別</h2><p id="41b4ce22-6f10-805c-8e6c-d5be5ae261fd" class="" dir="auto">這次個人網站與名片的設計，並不是各自獨立的作品，而是希望建立一套一致的個人視覺識別。</p><h3 id="41b4ce22-6f10-8016-aa3e-d16a22fe7192" class="" dir="auto">1. 一致的視覺語言</h3><ul id="41b4ce22-6f10-80b2-a167-ea0f6fac9bce" class="bulleted-list" dir="auto"><li style="list-style-type:disc">*色彩：**米白、低飽和藍、奶茶棕。</li></ul><ul id="41b4ce22-6f10-8007-a8ec-d54e076bb50e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">*字體：**簡潔、清楚，以非襯線體為主要方向。</li></ul><ul id="41b4ce22-6f10-80fc-8170-e58157c474f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">*排版：**利用字級、位置、留白及對齊建立層次。</li></ul><ul id="41b4ce22-6f10-80b5-bfd1-c3cb46576976" class="bulleted-list" dir="auto"><li style="list-style-type:disc">*裝飾：**簡單、適量，避免過多圖案。</li></ul><ul id="41b4ce22-6f10-804c-bc50-c2c587626bc7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">*整體氛圍：**溫和、清爽、簡約，帶有編輯式設計感。</li></ul><h3 id="41b4ce22-6f10-8004-ac3b-f8ed663bddc7" class="" dir="auto">2. 網站與名片的功能差異</h3><table id="41b4ce22-6f10-80a0-972c-cd150f4f837e" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41b4ce22-6f10-80ea-88df-c996f2f45c06" dir="ltr"><th id="=EWC" class="simple-table-header-color simple-table-header">比較</th><th id="D&lt;`x" class="simple-table-header-color simple-table-header">個人介紹網站</th><th id="oMgI" class="simple-table-header-color simple-table-header">個人名片</th></tr></thead><tbody><tr id="41b4ce22-6f10-803a-af0a-e69de1216b0a" dir="ltr"><td id="=EWC" class="">主要目的</td><td id="D&lt;`x" class="">完整介紹個人背景與作品</td><td id="oMgI" class="">快速傳達個人身分與聯絡方式</td></tr><tr id="41b4ce22-6f10-8008-92a9-d1b8345da409" dir="ltr"><td id="=EWC" class="">資訊量</td><td id="D&lt;`x" class="">較完整</td><td id="oMgI" class="">精簡</td></tr><tr id="41b4ce22-6f10-8084-be5d-e0ea0856cab6" dir="ltr"><td id="=EWC" class="">內容</td><td id="D&lt;`x" class="">個人介紹、技能、作品、聯絡資訊</td><td id="oMgI" class="">姓名、校系、學習方向、聯絡資訊</td></tr><tr id="41b4ce22-6f10-8019-824d-daacffe63328" dir="ltr"><td id="=EWC" class="">互動方式</td><td id="D&lt;`x" class="">導覽、作品點擊、電子郵件</td><td id="oMgI" class="">QR Code 掃描</td></tr><tr id="41b4ce22-6f10-803d-adf3-e2e8d0fbcda0" dir="ltr"><td id="=EWC" class="">設計重點</td><td id="D&lt;`x" class="">資訊架構與瀏覽體驗</td><td id="oMgI" class="">資訊層次與有限空間的配置</td></tr></tbody></table><h3 id="41b4ce22-6f10-80ed-97e0-ecce7f69687a" class="" dir="auto">3. 設計過程中的學習重點</h3><p id="41b4ce22-6f10-80ab-bf7a-cc6397d4d7ae" class="" dir="auto">這次從網站延伸到名片，可以觀察到同一套視覺識別如何應用在不同媒介上。</p><ul id="41b4ce22-6f10-80b5-808f-f3110786cd97" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網站需要考慮資訊架構、瀏覽流程及互動功能。</li></ul><ul id="41b4ce22-6f10-8017-9f4b-cb9b5db2f3ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">名片需要在有限的尺寸中，安排最重要的資訊。</li></ul><ul id="41b4ce22-6f10-807e-9c23-c2008d24c600" class="bulleted-list" dir="auto"><li style="list-style-type:disc">相同的色彩與字體可以維持品牌一致性。</li></ul><ul id="41b4ce22-6f10-8008-bb3a-e5bc09523721" class="bulleted-list" dir="auto"><li style="list-style-type:disc">留白並不是單純的空白，而是版面配置的一部分。</li></ul><ul id="41b4ce22-6f10-8034-82e8-e0a0b49ed917" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不使用分隔線，也能透過字級、位置、間距及對齊建立資訊層次。</li></ul><hr id="41b4ce22-6f10-8033-9c87-c0354779428e" dir="auto"/><p id="41b4ce22-6f10-80a6-9fcb-c6855e1b0b3c" class="" dir="auto">*整體專案核心：**以個人介紹網站為起點，建立一套具有一致視覺風格的個人識別系統，再將這套設計語言延伸至名片。透過網站與名片兩種不同媒介的實作，學習如何運用 UI／UX、視覺設計、資訊層次及版面配置，讓個人資訊兼具辨識度與實用性。</p><hr id="41b4ce22-6f10-8002-91d9-dae8835d965e" dir="auto"/><h1 id="41b4ce22-6f10-8096-987e-df66c14c92e0" class="" dir="auto">網站連結</h1><p id="41b4ce22-6f10-806e-9ec9-fd002fc5ebda" class="" dir="auto"><a href="https://113405016-byte.github.io/file/">https://113405016-byte.github.io/file/</a></p><hr id="41b4ce22-6f10-808a-becc-c60b98b26950" dir="auto"/><h1 id="41b4ce22-6f10-80ca-8895-dd3c6ba6e164" class="" dir="auto">名片</h1><figure id="41b4ce22-6f10-80fd-a929-ec50be38df80" class="image" style="text-align:left" data-notion-image="%E6%B5%B7%E5%A0%B1%E8%A6%96%E8%A6%BA%E8%A8%AD%E8%A8%88.png" dir="ltr"><a href="%E6%B5%B7%E5%A0%B1%E8%A6%96%E8%A6%BA%E8%A8%AD%E8%A8%88.png"><img style="width:480px" src="%E6%B5%B7%E5%A0%B1%E8%A6%96%E8%A6%BA%E8%A8%AD%E8%A8%88.png"/></a></figure><hr id="41b4ce22-6f10-800e-ad89-f0bc2e741c5f" dir="auto"/><h1 id="41b4ce22-6f10-80ef-b114-e12a2dd71b73" class="" dir="auto">原始對話連結</h1><p id="41b4ce22-6f10-809b-ad79-e8fcfe597dfc" class="" dir="auto"><a href="https://chatgpt.com/share/6afc6093-3a04-83ee-b337-3e395413d74a">https://chatgpt.com/share/6afc6093-3a04-83ee-b337-3e395413d74a</a></p><p id="41b4ce22-6f10-8004-8f00-fbac542b4635" class="" dir="auto"><a href="https://chatgpt.com/share/6afc60aa-c03c-83ee-8dd2-ccb9046152fd">https://chatgpt.com/share/6afc60aa-c03c-83ee-8dd2-ccb9046152fd</a></p><hr id="41b4ce22-6f10-8064-979c-cce626534e9a" dir="auto"/><h1 id="41b4ce22-6f10-806c-b7a2-fabb40645775" class="" dir="auto">生成圖卡</h1><figure id="41b4ce22-6f10-80f8-b79a-e94fe1ac46d7" class="image" style="text-align:left" data-notion-image="Alice_%E5%80%8B%E4%BA%BA%E7%B6%B2%E7%AB%99%E8%88%87%E5%90%8D%E7%89%87_%E5%96%AE%E5%BC%B5%E7%B8%BD%E6%95%B4%E7%90%86%E5%9C%96%E5%8D%A1.png" dir="ltr"><a href="Alice_%E5%80%8B%E4%BA%BA%E7%B6%B2%E7%AB%99%E8%88%87%E5%90%8D%E7%89%87_%E5%96%AE%E5%BC%B5%E7%B8%BD%E6%95%B4%E7%90%86%E5%9C%96%E5%8D%A1.png"><img style="width:480px" src="Alice_%E5%80%8B%E4%BA%BA%E7%B6%B2%E7%AB%99%E8%88%87%E5%90%8D%E7%89%87_%E5%96%AE%E5%BC%B5%E7%B8%BD%E6%95%B4%E7%90%86%E5%9C%96%E5%8D%A1.png"/></a></figure><hr id="41b4ce22-6f10-80fd-8bc0-e0feb01a7474" dir="auto"/><h1 id="41b4ce22-6f10-80d0-a9cf-d25830dcac9f" class="" dir="auto">心得</h1><p id="41b4ce22-6f10-80be-87fb-c6540eddad62" class="" dir="auto">這次練習設計網站，和之前的作業相比較不同，是我平常比較少接觸的領域，但透過跟AI共學，讓我能夠快速地了解網頁設計和視覺傳達設計、UI及UX之間的關聯，並且如何將這些概念實際運用到設計中。透過請AI帶著我一步步製作網站，從整體風格的構思、內容的撰寫，到以UI和UX的觀點進行視覺層級與排版規劃，讓我學習到其中的思考流程，也順利的完成屬於自己的個人網站。在製作過程中，我可以告訴AI想要的風格、配色、網頁形式及網頁的互動需求，雖然AI產出的成果會和我原本想像的有落差，但可以透過更具體的描述與不斷調整、修改，逐漸符合自己的需求。這讓此件作品不只是AI自動生成，而是在AI的協助下，加入我的想法和對視覺元素的運用而完成。這個過程可以使我更加熟悉視覺元素的應用，也學會如何更加專業的去表達設計需求，最後形成自己的設計風格，對我而言，是一次很好的學習經驗。</p><p id="41b4ce22-6f10-80c0-9d3b-ee2b78117200" class="" dir="auto">另外，在名片設計的部分，由於AI的生成跟我的預期有所落差，經過兩三次討論與溝通後，我還是不太滿意，因此我決定將AI生成的名片放到Canva中自行修改，加了一些資訊並且調整排版，讓整體視覺更有條理、好看。這讓我體會到，做設計還是不能完全依賴AI工具，有時仍需要我們親自做一些調整，才能讓作品的呈現更符合自己的風格與需求，不過，透過先跟AI討論並生成範例，可以提供我們基礎的框架，減少摸索的時間，讓後續的設計過程更有效率。</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
