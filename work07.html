@@ -1,0 +1,816 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title> 與AI共學：設計獎競賽討論</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="4174ce22-6f10-80a1-8c0c-d30abf4aff59" class="page sans"><header><h1 class="page-title" dir="auto"><strong> 與AI共學：</strong>設計獎競賽討論</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="4174ce22-6f10-80b1-b960-e83df2329bea" class="" dir="auto">臺灣國際學生創意設計大賽（TISDC）與月餅包裝設計企劃整理</h1><h2 id="4174ce22-6f10-80fd-8266-e51d2a24f8bc" class="" dir="auto">一、臺灣國際學生創意設計大賽（TISDC）介紹</h2><h3 id="4174ce22-6f10-80fd-b8c9-ce62c967774c" class="" dir="auto">1. 競賽基本介紹</h3><p id="4174ce22-6f10-8030-85ce-d2c0c8992d6f" class="" dir="auto">臺灣國際學生創意設計大賽（Taiwan International Student Design Competition，簡稱 TISDC）是以學生為主要參賽對象的國際設計競賽，由教育部主辦、國立臺灣科技大學執行。</p><p id="4174ce22-6f10-8000-be63-ce98c8e0a44c" class="" dir="auto">競賽希望透過設計交流，鼓勵學生發揮創意、關注社會議題，並將設計概念轉化為具有實際價值的作品。</p><h3 id="4174ce22-6f10-8077-bd1d-f30c91f305dd" class="" dir="auto">. 競賽類別</h3><p id="4174ce22-6f10-8090-8250-c11f33dc09b3" class="" dir="auto">主要分為五大類：</p><ol type="1" id="4174ce22-6f10-8054-8682-e5ac05485f63" class="numbered-list" start="1" dir="auto"><li>產品設計類</li></ol><ol type="1" id="4174ce22-6f10-80c0-ab84-f44ad274836d" class="numbered-list" start="2" dir="auto"><li>視覺設計類</li></ol><ol type="1" id="4174ce22-6f10-80d1-aa9a-fc0d5b524c8f" class="numbered-list" start="3" dir="auto"><li>數位動畫類</li></ol><ol type="1" id="4174ce22-6f10-807f-8b29-efd9f9f3d64a" class="numbered-list" start="4" dir="auto"><li>建築與景觀設計類</li></ol><ol type="1" id="4174ce22-6f10-809e-82ab-f6b35ebba2b3" class="numbered-list" start="5" dir="auto"><li>時尚設計類</li></ol><p id="4174ce22-6f10-803f-98c0-f9edd6187048" class="" dir="auto">其中，視覺設計類涵蓋的範圍相當廣泛，例如：</p><ul id="4174ce22-6f10-80f2-9bc0-c1ae47681297" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌識別設計</li></ul><ul id="4174ce22-6f10-8081-a22f-e1337bc252c0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">包裝設計</li></ul><ul id="4174ce22-6f10-80f3-bd27-c4915bd62f12" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海報設計</li></ul><ul id="4174ce22-6f10-80a6-b24f-e21533f09525" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字體設計</li></ul><ul id="4174ce22-6f10-8030-aad7-cc461146577b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">視覺傳達設計</li></ul><ul id="4174ce22-6f10-80e1-ba45-c4ec29e3e704" class="bulleted-list" dir="auto"><li style="list-style-type:disc">互動設計與使用者體驗</li></ul><ul id="4174ce22-6f10-8088-861e-e50e90bff834" class="bulleted-list" dir="auto"><li style="list-style-type:disc">攝影及其他視覺創作</li></ul><p id="4174ce22-6f10-80cb-9e6f-cbf081f13980" class="" dir="auto">因此，包裝設計可以作為參加視覺設計類的創作方向。</p><h3 id="4174ce22-6f10-8078-a840-efaa17e90277" class="" dir="auto">3. 2026 年競賽資訊</h3><ul id="4174ce22-6f10-80d8-aef7-f87280ac496c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">競賽主題：RESILIENCE（韌性）</li></ul><ul id="4174ce22-6f10-80b1-a591-cbf5fc57127f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">報名時間：2026 年 4 月 27 日至 7 月 15 日（延長後截止日期）</li></ul><ul id="4174ce22-6f10-808b-99f3-dfb09097084d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">參賽對象：高中職以上在學學生，並須符合當屆年齡等資格規定</li></ul><ul id="4174ce22-6f10-8001-a877-d1924309c2b1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">參賽方式：個人或團隊皆可</li></ul><ul id="4174ce22-6f10-8068-afcc-fed47a71a5b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">報名費用：免費</li></ul><ul id="4174ce22-6f10-800f-b164-c3d3819e9d6c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">026 年競賽已經截止，若準備參加下一屆，應以 2027 年官方公告為準。</li></ul><h3 id="4174ce22-6f10-80a7-af68-cf9b33f6e806" class="" dir="auto">4. 2026 年視覺設計類評審標準</h3><table id="4174ce22-6f10-8081-907b-eb98b4b4ec06" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4174ce22-6f10-8010-961a-c980eb496a66" dir="ltr"><th id="F:QY" class="simple-table-header-color simple-table-header">評審項目</th><th id="d}eS" class="simple-table-header-color simple-table-header">比重</th></tr></thead><tbody><tr id="4174ce22-6f10-80f0-9450-d63892da74c6" dir="ltr"><td id="F:QY" class="">創意性</td><td id="d}eS" class="">50%</td></tr><tr id="4174ce22-6f10-8035-904a-e5cff54a8dd8" dir="ltr"><td id="F:QY" class="">主題切合度</td><td id="d}eS" class="">30%</td></tr><tr id="4174ce22-6f10-80d8-9342-e333afecbf2a" dir="ltr"><td id="F:QY" class="">構圖與美感</td><td id="d}eS" class="">20%</td></tr></tbody></table><p id="4174ce22-6f10-8059-bf1c-d41176085e25" class="" dir="auto">這表示作品不能只有視覺上的美觀，也需要具有明確的創意概念，並能說明作品與競賽主題之間的關聯。</p><h3 id="4174ce22-6f10-8093-90f8-f99ebfa64845" class="" dir="auto">5. 參賽注意事項</h3><ul id="4174ce22-6f10-8035-a620-de32770a6fac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">026 年視覺設計類投稿規格及相關規定包括：</li></ul><ul id="4174ce22-6f10-8029-b024-f0374f6d6511" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品尺寸：A3。</li></ul><ul id="4174ce22-6f10-80a7-8fb0-eb737f3157b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">解析度：300 dpi。</li></ul><ul id="4174ce22-6f10-8007-a7f3-e7dca481ec11" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色彩模式：RGB。</li></ul><ul id="4174ce22-6f10-804f-9e85-e2d4c7a55a61" class="bulleted-list" dir="auto"><li style="list-style-type:disc">檔案格式：JPG。</li></ul><ul id="4174ce22-6f10-80ff-a8c0-fc0f8c9b636a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">單一檔案大小：5 MB 以內。</li></ul><ul id="4174ce22-6f10-80d3-94a6-d70ca85ccf5c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以單件或系列作品參賽，系列作品最多 3 張。</li></ul><p id="4174ce22-6f10-8047-8726-ff2b6854a5d3" class="" dir="auto">另外，作品必須具備原創性，使用圖片、字體、素材或 AI 生成內容時，也應注意授權及使用規範。著作權原則上歸創作者，但得獎作品須依競賽規定接受展示及非專屬授權。</p><p id="4174ce22-6f10-8084-ad1a-f1bc16decd3a" class="" dir="auto">以上為 2026 年資訊，未來投稿時仍須重新確認當屆規定。</p><hr id="4174ce22-6f10-8005-970d-d283d44f041f" dir="auto"/><h2 id="4174ce22-6f10-80d9-a509-f843ed6606ad" class="" dir="auto">二、從零開始學習包裝設計</h2><h3 id="4174ce22-6f10-8017-888d-d3697286c3b9" class="" dir="auto">1. 初步設定學習方向</h3><p id="4174ce22-6f10-807a-857e-ccf0404613a1" class="" dir="auto">一開始討論如何從零開始學習包裝設計，當時設定的方向為：</p><table id="4174ce22-6f10-808a-9c19-d4dad63a4744" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4174ce22-6f10-8014-97c8-ef3cf4035878" dir="ltr"><th id="\bdI" class="simple-table-header-color simple-table-header">項目</th><th id="|XLq" class="simple-table-header-color simple-table-header">選擇</th></tr></thead><tbody><tr id="4174ce22-6f10-804e-b743-fa5d2365fd78" dir="ltr"><td id="\bdI" class="">產品方向</td><td id="|XLq" class="">臺灣特色食品／飲品</td></tr><tr id="4174ce22-6f10-8034-9e43-ea74469ee47a" dir="ltr"><td id="\bdI" class="">設計重點</td><td id="|XLq" class="">視覺風格與插畫</td></tr><tr id="4174ce22-6f10-8074-99bc-dcceeec0e4a0" dir="ltr"><td id="\bdI" class="">學習程度</td><td id="|XLq" class="">初學者</td></tr><tr id="4174ce22-6f10-8018-9343-dda18c75ce48" dir="ltr"><td id="\bdI" class="">學習目標</td><td id="|XLq" class="">從基本包裝設計開始，逐步發展完整作品</td></tr></tbody></table><p id="4174ce22-6f10-80b8-9432-c302f1ec3759" class="" dir="auto">初期希望先熟悉包裝設計的基本概念，再逐步練習品牌識別、插畫、配色、排版及包裝結構。</p><h3 id="4174ce22-6f10-80de-ad40-cc23e3cc23e7" class="" dir="auto">. 初步練習方向：臺灣鳳梨酥禮盒</h3><p id="4174ce22-6f10-8017-b160-f87363bbbcf0" class="" dir="auto">最初曾提出以臺灣鳳梨酥作為第一個完整練習專案。</p><p id="4174ce22-6f10-805a-850f-d3976990cb36" class="" dir="auto">暫定主題：</p><p id="4174ce22-6f10-8000-ae83-ef4febc2d6d7" class="" dir="auto">「島嶼果香・臺灣鳳梨旅行記」</p><p id="4174ce22-6f10-800f-816f-f432362128d8" class="" dir="auto">設計方向：</p><ul id="4174ce22-6f10-8007-9a67-e939cc40fc9f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以臺灣水果及地方特色作為視覺元素。</li></ul><ul id="4174ce22-6f10-8021-8537-d95a5a8e1592" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過手繪插畫呈現鳳梨、水果產地及地方風景。</li></ul><ul id="4174ce22-6f10-8078-a80f-fdf152419877" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將臺灣特色與食品包裝結合。</li></ul><ul id="4174ce22-6f10-8000-aadd-e2f60c445874" class="bulleted-list" dir="auto"><li style="list-style-type:disc">從外盒開始，逐步延伸至單顆包裝與提袋。</li></ul><p id="4174ce22-6f10-80ad-8213-e3c00098f110" class="" dir="auto">曾討論的視覺風格：</p><ol type="1" id="4174ce22-6f10-800f-ae41-c434aa7cafce" class="numbered-list" start="1" dir="auto"><li>手繪自然風。</li></ol><ol type="1" id="4174ce22-6f10-8004-9c69-e028e8d14d6c" class="numbered-list" start="2" dir="auto"><li>幾何扁平插畫風。</li></ol><ol type="1" id="4174ce22-6f10-800a-8172-f1bc5cd31108" class="numbered-list" start="3" dir="auto"><li>復古旅行海報風。</li></ol><h3 id="4174ce22-6f10-80cf-a418-dc0d54416503" class="" dir="auto">3. 包裝設計的基本流程</h3><p id="4174ce22-6f10-80b0-b9f9-c6eb7d6ba3a4" class="" dir="auto">當時規劃以四週作為初步學習架構：</p><table id="4174ce22-6f10-8018-8b31-e5ed1f711644" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4174ce22-6f10-8038-b6f2-c2db59abef86" dir="ltr"><th id="rZ{u" class="simple-table-header-color simple-table-header">階段</th><th id="&gt;hNx" class="simple-table-header-color simple-table-header">學習內容</th></tr></thead><tbody><tr id="4174ce22-6f10-80c8-ba0b-eb6b8ad40eba" dir="ltr"><td id="rZ{u" class="">第 1 週</td><td id="&gt;hNx" class="">產品研究、品牌定位、市場案例分析</td></tr><tr id="4174ce22-6f10-8060-b435-edf18317c965" dir="ltr"><td id="rZ{u" class="">第 2 週</td><td id="&gt;hNx" class="">視覺風格、配色、插畫設計</td></tr><tr id="4174ce22-6f10-8066-9fee-c995f7f30a62" dir="ltr"><td id="rZ{u" class="">第 3 週</td><td id="&gt;hNx" class="">包裝平面配置、結構與展開圖</td></tr><tr id="4174ce22-6f10-80a2-9bbb-e060c6c92c61" dir="ltr"><td id="rZ{u" class="">第 4 週</td><td id="&gt;hNx" class="">完成包裝、製作 Mockup、整理作品</td></tr></tbody></table><p id="4174ce22-6f10-8083-8321-c7507fb2f101" class="" dir="auto">需要學習的基本包裝知識：</p><ul id="4174ce22-6f10-80ff-8cfa-f82fa98f4dab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">刀模線：包裝裁切的邊界。</li></ul><ul id="4174ce22-6f10-806c-b88d-e9c4e094acbc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">摺線：紙盒折疊的位置。</li></ul><ul id="4174ce22-6f10-8079-83ed-ed43ec788037" class="bulleted-list" dir="auto"><li style="list-style-type:disc">出血：印刷裁切時預留的延伸範圍。</li></ul><ul id="4174ce22-6f10-8036-b87e-ee59fd175500" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黏貼區：包裝組裝時需要黏合的位置。</li></ul><ul id="4174ce22-6f10-80fe-af4c-f8ffcdeb6b71" class="bulleted-list" dir="auto"><li style="list-style-type:disc">展開圖：將立體包裝攤平成平面，呈現各個面的設計。</li></ul><p id="4174ce22-6f10-80b0-b50b-e8e6630e7fba" class="" dir="auto">曾提及的設計工具：</p><ul id="4174ce22-6f10-802d-ade1-c04173a6f774" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Canva：初步排版與視覺設計。</li></ul><ul id="4174ce22-6f10-80ff-921c-c6a67180b2e8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Illustrator：向量圖形、Logo、包裝平面設計。</li></ul><ul id="4174ce22-6f10-809b-ac52-e3ab6af48e2d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Procreate：手繪插畫。</li></ul><ul id="4174ce22-6f10-80fc-8c1c-d0f806e96071" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Blender 或 Mockup 工具：後續立體包裝展示。</li></ul><p id="4174ce22-6f10-806e-aaa4-e3aee686c26c" class="" dir="auto">後來設計方向逐漸轉向月餅單顆包裝，因此目前以月餅系列作為主要創作專案。</p><hr id="4174ce22-6f10-809e-a3e1-d0ef7bb1d1f0" dir="auto"/><h2 id="4174ce22-6f10-8008-8e28-e560932781b7" class="" dir="auto">三、2026 年 TISDC 得獎作品分析：果乾包裝設計</h2><h3 id="4174ce22-6f10-8061-a6ae-d966a5aec57e" class="" dir="auto">1. 作品基本資料</h3><p id="4174ce22-6f10-80ba-a913-c9c6f7bf4c25" class="" dir="auto">作品名稱：Packaging design for the dried fruit</p><p id="4174ce22-6f10-8085-809b-c640f391fee4" class="" dir="auto">作者：Wei-Li Luo（羅維利）</p><p id="4174ce22-6f10-8067-8590-dd51a74e143d" class="" dir="auto">獲獎：日本平面設計協會特別獎</p><p id="4174ce22-6f10-80b5-a0bd-d2f0d185f6d7" class="" dir="auto">作品以四種水果乾作為包裝系列，分別為：</p><ul id="4174ce22-6f10-8043-be12-f461164f7aa0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">火龍果乾</li></ul><ul id="4174ce22-6f10-80ed-874a-d98f9cbdfbfd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">西瓜乾</li></ul><ul id="4174ce22-6f10-809c-bf34-e01a800260cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">奇異果乾</li></ul><ul id="4174ce22-6f10-80c0-b073-cb0ebf451600" class="bulleted-list" dir="auto"><li style="list-style-type:disc">草莓乾</li></ul><p id="4174ce22-6f10-805b-bde5-c008a7b99195" class="" dir="auto">官方作品頁面：</p><p id="4174ce22-6f10-80af-a308-f04fa652688d" class="" dir="auto"><a href="https://www.tisdc.org/en/winners/packaging-design-for-the-dried-fruit/">https://www.tisdc.org/en/winners/packaging-design-for-the-dried-fruit/</a></p><h3 id="4174ce22-6f10-8002-a92e-c2f58bbdea37" class="" dir="auto">. 視覺設計特色</h3><h4 id="4174ce22-6f10-8022-8604-f4ab5d9f3a4c" class="" dir="auto">（1）文字圖像化</h4><p id="4174ce22-6f10-80e6-b0a1-d50af4420ae3" class="" dir="auto">作品最有特色的地方，是將中文字「干」轉化成視覺圖形。</p><p id="4174ce22-6f10-800e-bedd-cda4323016e1" class="" dir="auto">透過字形設計，讓文字不只是產品名稱，也成為包裝上的主要視覺元素。</p><p id="4174ce22-6f10-80f4-b5a7-fe809c248b4a" class="" dir="auto">英文字母散布在字形中，形成類似水果種子的效果，使文字與水果的概念產生連結。</p><h4 id="4174ce22-6f10-804a-a700-e1586259a704" class="" dir="auto">（2）色彩運用</h4><p id="4174ce22-6f10-8078-835a-e5f6c740def5" class="" dir="auto">四種口味分別使用不同的顏色，讓消費者能透過色彩快速辨識產品。</p><p id="4174ce22-6f10-8000-b9aa-ed6121849a12" class="" dir="auto">色彩與水果本身的切面及外觀產生呼應。</p><h4 id="4174ce22-6f10-8012-a757-c2c556797c0c" class="" dir="auto">（3）包裝材質與形式</h4><p id="4174ce22-6f10-80a0-bf0a-ef3a86fe4d02" class="" dir="auto">使用牛皮紙色的夾鏈立袋，整體帶有自然、簡潔的感覺。</p><h4 id="4174ce22-6f10-80e1-ad9d-ec68e7a709b6" class="" dir="auto">（4）系列一致性</h4><p id="4174ce22-6f10-80ce-80ea-c533fd864d3b" class="" dir="auto">四款包裝使用相同的版型與視覺邏輯，透過顏色及水果圖像的變化區分口味。</p><h4 id="4174ce22-6f10-804e-85e6-d045d305123d" class="" dir="auto">（5）資訊配置</h4><p id="4174ce22-6f10-809a-bcc2-c36b48c3e371" class="" dir="auto">正面清楚呈現產品名稱及口味，背面則安排營養標示、條碼、生產日期、保存期限等資訊。</p><h3 id="4174ce22-6f10-80d3-847c-f174b25dd3bd" class="" dir="auto">3. 從作品得到的設計啟發</h3><p id="4174ce22-6f10-8020-9688-e60f1f6f32ff" class="" dir="auto">這件作品讓我注意到，包裝設計不只是將產品圖片與文字放在包裝上，也可以從文字本身發展創意。</p><p id="4174ce22-6f10-8082-be61-c9e57568dfde" class="" dir="auto">其設計方法可以整理成：</p><p id="4174ce22-6f10-80e1-a20c-c2cb6faa3d47" class="" dir="auto"><strong>產品特徵 → 視覺轉化 → 系列發展 → 完整包裝</strong></p><p id="4174ce22-6f10-8079-b42d-f12ce3e7e3a9" class="" dir="auto">例如：</p><ul id="4174ce22-6f10-80b0-83e3-ceaab8422a33" class="bulleted-list" dir="auto"><li style="list-style-type:disc">找出產品具有代表性的文字或特徵。</li></ul><ul id="4174ce22-6f10-80eb-a372-d4f7e222e59a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將它轉化為具有辨識度的圖像。</li></ul><ul id="4174ce22-6f10-8088-8167-c988027c9b75" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立不同口味的變化規則。</li></ul><ul id="4174ce22-6f10-80b5-bcc6-f44842f1fe3d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">延伸至完整的系列包裝。</li></ul><p id="4174ce22-6f10-8007-b293-d5340d45a5c6" class="" dir="auto">這個概念也成為後來月餅包裝設計的重要啟發。</p><hr id="4174ce22-6f10-80c7-8e17-d10e6982673b" dir="auto"/><h2 id="4174ce22-6f10-80f5-999f-c3908ddc8775" class="" dir="auto">四、月餅單顆包裝設計構想</h2><h3 id="4174ce22-6f10-8038-8253-f6396e965f7c" class="" dir="auto">1. 產品方向</h3><p id="4174ce22-6f10-8004-9c03-e84b7e207e8c" class="" dir="auto">後續將原本的食品包裝練習方向轉為月餅，希望設計一套四種口味的單顆月餅包裝。</p><p id="4174ce22-6f10-8069-8699-e960f37055f8" class="" dir="auto">設計的主要發想來自中文字「月」。</p><h3 id="4174ce22-6f10-805b-b7df-dc50d8e0c24d" class="" dir="auto">. 核心圖像：將「月」字轉化為圖形</h3><p id="4174ce22-6f10-80c8-bec7-e7d527d20e6a" class="" dir="auto">原始構想：</p><ul id="4174ce22-6f10-80c9-9005-e5e331c5e2d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">整體以圓形作為主要圖像。</li></ul><ul id="4174ce22-6f10-806f-af5b-fa4afb2afff6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">右半部設計成金黃色月亮。</li></ul><ul id="4174ce22-6f10-80b9-bef5-cc4eb30a269c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">左半部放置兩條橫線，取自「月」字中間的兩條橫筆畫。</li></ul><ul id="4174ce22-6f10-80f3-ae41-e9aca96b936e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過月亮與橫線的組合，形成具有「月」字意象的圖形。</li></ul><p id="4174ce22-6f10-8041-a386-c8af660120f6" class="" dir="auto">這個圖像希望同時具有月亮、月餅及品牌識別的意義。</p><p id="4174ce22-6f10-8040-a6c7-d62901389732" class="" dir="auto">核心設計概念：</p><p id="4174ce22-6f10-806b-a33b-d8c1d756a68f" class="" dir="auto"><strong>將文字拆解、重新組合，使中文字「月」轉化成具有品牌辨識度的圖像符號。</strong></p><h3 id="4174ce22-6f10-80c8-a088-d2eab11b99c6" class="" dir="auto">3. 四種口味與代表色</h3><table id="4174ce22-6f10-8014-8a8d-e3bb4d4a4f5b" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4174ce22-6f10-8010-b9c1-dd6906d6fea3" dir="ltr"><th id="AQyE" class="simple-table-header-color simple-table-header">口味</th><th id="AVHQ" class="simple-table-header-color simple-table-header">代表色</th><th id="JZ\O" class="simple-table-header-color simple-table-header">色彩方向</th></tr></thead><tbody><tr id="4174ce22-6f10-8098-90ed-dde1cc29551d" dir="ltr"><td id="AQyE" class="">豆沙</td><td id="AVHQ" class="">紅色</td><td id="JZ\O" class="">灰調磚紅</td></tr><tr id="4174ce22-6f10-80fe-93dd-d8fe88e53a00" dir="ltr"><td id="AQyE" class="">芋頭</td><td id="AVHQ" class="">紫色</td><td id="JZ\O" class="">灰調薰衣草紫</td></tr><tr id="4174ce22-6f10-8059-8f96-d2248711c0de" dir="ltr"><td id="AQyE" class="">奶黃流心</td><td id="AVHQ" class="">黃色</td><td id="JZ\O" class="">柔和奶油黃</td></tr><tr id="4174ce22-6f10-80b2-b6b8-f2cdf4540b5f" dir="ltr"><td id="AQyE" class="">抹茶</td><td id="AVHQ" class="">綠色</td><td id="JZ\O" class="">灰調鼠尾草綠</td></tr></tbody></table><p id="4174ce22-6f10-8063-9037-f3dcec8ad459" class="" dir="auto">初步色票建議：</p><ul id="4174ce22-6f10-80ba-a9e5-e640046de86b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">豆沙：#B87975</li></ul><ul id="4174ce22-6f10-8096-b0ea-f949b5d60055" class="bulleted-list" dir="auto"><li style="list-style-type:disc">芋頭：#A99AB8</li></ul><ul id="4174ce22-6f10-80ed-a2c1-c73081d9f974" class="bulleted-list" dir="auto"><li style="list-style-type:disc">奶黃流心：#D6BD80</li></ul><ul id="4174ce22-6f10-80cd-9111-da0d033d4cc7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">抹茶：#8FA58C</li></ul><p id="4174ce22-6f10-80a0-833a-ccab1c63730e" class="" dir="auto">這些色票是初步參考，後續可以再依照實際印刷及整體視覺調整。</p><h3 id="4174ce22-6f10-800d-ae65-c80ef8c06879" class="" dir="auto">4. 四款口味的餡料紋理</h3><p id="4174ce22-6f10-8086-bd6d-db2c30367e76" class="" dir="auto">後來進一步討論，決定可以將餡料紋理放進各自的口味色塊區域，讓色塊不只是單純的背景裝飾，也能表現不同口味的特色。</p><table id="4174ce22-6f10-80de-94bf-cdf8285877ed" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4174ce22-6f10-8018-9bc1-cff1d5047f78" dir="ltr"><th id="MZ`z" class="simple-table-header-color simple-table-header">口味</th><th id="sEJ|" class="simple-table-header-color simple-table-header">餡料紋理</th><th id="WB=q" class="simple-table-header-color simple-table-header">手繪符號</th></tr></thead><tbody><tr id="4174ce22-6f10-8077-bba3-f6a8457bec10" dir="ltr"><td id="MZ`z" class="">豆沙</td><td id="sEJ|" class="">細小顆粒、綿密豆沙質感</td><td id="WB=q" class="">豆子、紅豆剖面</td></tr><tr id="4174ce22-6f10-8050-a84b-ed9b889d0f9f" dir="ltr"><td id="MZ`z" class="">芋頭</td><td id="sEJ|" class="">柔和旋渦、不規則雲朵狀</td><td id="WB=q" class="">芋頭切面</td></tr><tr id="4174ce22-6f10-8068-aafa-f88cd55221f2" dir="ltr"><td id="MZ`z" class="">奶黃流心</td><td id="sEJ|" class="">流動曲線、液態暈染感</td><td id="WB=q" class="">流心線條</td></tr><tr id="4174ce22-6f10-8091-bb3f-c2b220221139" dir="ltr"><td id="MZ`z" class="">抹茶</td><td id="sEJ|" class="">細緻粉末、茶葉紋理</td><td id="WB=q" class="">茶葉、茶粉</td></tr></tbody></table><p id="4174ce22-6f10-80b3-8b72-e0d76d22429f" class="" dir="auto">紋理設計原則：</p><ul id="4174ce22-6f10-80a9-a541-f28db3523818" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不使用過度寫實的照片。</li></ul><ul id="4174ce22-6f10-80da-8131-e25fc8a170fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以簡化的手繪圖案呈現餡料特色。</li></ul><ul id="4174ce22-6f10-80cd-8b92-d10e6c3f7020" class="bulleted-list" dir="auto"><li style="list-style-type:disc">四款插畫維持一致的線條風格。</li></ul><ul id="4174ce22-6f10-80d1-9d06-dc32e3bba4fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紋理放在各自的口味色塊內。</li></ul><ul id="4174ce22-6f10-80b0-8d0d-f034c9be29b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免紋理過多而影響主視覺辨識度。</li></ul><h3 id="4174ce22-6f10-80a6-a0ba-c99c9f83bff1" class="" dir="auto">5. 背景色塊設計</h3><p id="4174ce22-6f10-8040-b812-f008ad66b7e4" class="" dir="auto">後續特別確定：</p><p id="4174ce22-6f10-8037-8155-f3993f8d4d7e" class="" dir="auto"><strong>每個口味的背景色塊不要填滿整個包裝。</strong></p><p id="4174ce22-6f10-805b-aa66-f9760623e773" class="" dir="auto">希望保留米白色背景與適當留白，讓整體看起來更輕盈、柔和。</p><p id="4174ce22-6f10-80f7-aec2-f5be8c5f2ade" class="" dir="auto">曾討論的呈現方式：</p><ol type="1" id="4174ce22-6f10-80f9-9f34-c79b67b27e9d" class="numbered-list" start="1" dir="auto"><li>不規則色塊：像雲朵一樣的柔和形狀。</li></ol><ol type="1" id="4174ce22-6f10-8004-8ea4-cddddf21edb5" class="numbered-list" start="2" dir="auto"><li>局部圓形色塊：以半圓、弧形或局部圓形襯托主視覺。</li></ol><ol type="1" id="4174ce22-6f10-801a-8a4d-d3a5af373734" class="numbered-list" start="3" dir="auto"><li>淡淡的紋理色塊：將餡料紋理放在小範圍色塊內。</li></ol><ol type="1" id="4174ce22-6f10-80fd-b187-fccc08e3e799" class="numbered-list" start="4" dir="auto"><li>分散式裝飾：讓色塊、小插畫與紋理分散在包裝不同位置。</li></ol><p id="4174ce22-6f10-8045-8ebf-d0498015fc5b" class="" dir="auto">目前較推薦的組合是：</p><p id="4174ce22-6f10-8069-aa95-ee0dbfa323ad" class="" dir="auto"><strong>不規則色塊＋餡料紋理＋米白色留白。</strong></p><hr id="4174ce22-6f10-805e-b505-faf22c9babbd" dir="auto"/><h2 id="4174ce22-6f10-8002-a039-ca58f2e2f8e0" class="" dir="auto">五、字體與文字排版設計</h2><h3 id="4174ce22-6f10-8011-b9f0-f5985ce324d7" class="" dir="auto">1. 整體字體風格</h3><p id="4174ce22-6f10-808d-aa0c-cc179871d7a4" class="" dir="auto">最後確定的字體方向：</p><p id="4174ce22-6f10-8087-b61a-fcf7b4bd222d" class="" dir="auto"><strong>溫柔療癒：筆畫柔和，有一點日系感。</strong></p><p id="4174ce22-6f10-802a-9b7a-f5172484373b" class="" dir="auto">希望整體看起來可愛、親切，但不過度童趣。</p><h3 id="4174ce22-6f10-80f6-930a-f5d286b1fd39" class="" dir="auto">. 中文口味名稱</h3><p id="4174ce22-6f10-806a-a131-fd6d98070270" class="" dir="auto">使用較大的手寫體，放在包裝下半部。</p><p id="4174ce22-6f10-8026-b147-e17945aeba3b" class="" dir="auto">文字內容為：</p><ul id="4174ce22-6f10-80b0-ba68-e6990ab1cee7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">豆沙月餅</li></ul><ul id="4174ce22-6f10-807a-bb59-c0f61d117c96" class="bulleted-list" dir="auto"><li style="list-style-type:disc">芋頭月餅</li></ul><ul id="4174ce22-6f10-80b9-b5e2-fc7ae0875110" class="bulleted-list" dir="auto"><li style="list-style-type:disc">奶黃流心月餅</li></ul><ul id="4174ce22-6f10-802a-8998-f06cce77757d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">抹茶月餅</li></ul><p id="4174ce22-6f10-8062-acdc-fd99156299b9" class="" dir="auto">手寫體希望呈現柔和、自然、可愛的感覺，並具有一點個性。</p><h3 id="4174ce22-6f10-800e-a466-df64b7aa2ecf" class="" dir="auto">3. 英文文字</h3><p id="4174ce22-6f10-80f3-bb76-c2b50f6fc6ed" class="" dir="auto">在主視覺圖形上方加入英文：</p><p id="4174ce22-6f10-802a-8bf5-f29d2d552d78" class="" dir="auto"><code>moon cake</code></p><p id="4174ce22-6f10-80ee-a951-eda4d32b40d5" class="" dir="auto">使用圓體，並沿著圖形上方的弧線排列。</p><p id="4174ce22-6f10-805a-8355-d729c2f37ff0" class="" dir="auto">讓英文與中央圓形圖案產生連結，也增加整體的設計完整度。</p><h3 id="4174ce22-6f10-80f4-8d61-ede5be8c9b94" class="" dir="auto">4. 文字配置</h3><p id="4174ce22-6f10-80fb-a156-ce8d856ad2b4" class="" dir="auto">目前確定的正面版面配置：</p><ol type="1" id="4174ce22-6f10-8000-b7b7-f5122211bb29" class="numbered-list" start="1" dir="auto"><li>上方：英文 <code>moon cake</code>，使用圓體，沿圖形上方弧線排列。</li></ol><ol type="1" id="4174ce22-6f10-80a5-92c8-e89c103b166a" class="numbered-list" start="2" dir="auto"><li>中央：圓形月亮圖像。</li></ol><ol type="1" id="4174ce22-6f10-8013-8312-f8b52209d08a" class="numbered-list" start="3" dir="auto"><li>下方：較大的中文手寫口味名稱及「月餅」。</li></ol><ol type="1" id="4174ce22-6f10-8063-84a4-cb11415a2d0a" class="numbered-list" start="4" dir="auto"><li>周圍：搭配小型手繪符號、餡料紋理及裝飾線條。</li></ol><p id="4174ce22-6f10-80d8-a767-f17bf644d627" class="" dir="auto">口味名稱也可以搭配小型手繪符號，例如豆子、芋頭切面、流心線條、茶葉等，增加細節。</p><hr id="4174ce22-6f10-803e-bbe5-f984fae17ec4" dir="auto"/><h2 id="4174ce22-6f10-802f-803f-f70beb19dab4" class="" dir="auto">六、月餅包裝視覺範例</h2><p id="4174ce22-6f10-8093-a57f-f18ecb403d04" class="" dir="auto">依照上述討論，曾生成一張四款月餅包裝的視覺範例。</p><h3 id="4174ce22-6f10-800c-8374-dab02e1d4698" class="" dir="auto">1. 四款系列包裝</h3><p id="4174ce22-6f10-8075-8404-ee09b3cba250" class="" dir="auto">四款皆採用：</p><ul id="4174ce22-6f10-80b9-ad3b-dbc863781cdb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">米白色紙材背景。</li></ul><ul id="4174ce22-6f10-80a2-9497-c65b498c57ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">低飽和口味色彩。</li></ul><ul id="4174ce22-6f10-80f7-8025-f14e808893cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中央金黃色月亮符號。</li></ul><ul id="4174ce22-6f10-8055-b46e-f72131ebd68f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">上方弧形英文 <code>moon cake</code>。</li></ul><ul id="4174ce22-6f10-802d-b309-c6df145132b1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">下方較大的中文手寫口味名稱。</li></ul><ul id="4174ce22-6f10-807b-a838-e67566015d3a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">局部不規則色塊。</li></ul><ul id="4174ce22-6f10-8093-8883-cd8b9785d0e4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">各口味專屬的餡料紋理與手繪符號。</li></ul><p id="4174ce22-6f10-8002-81d5-d13010644740" class="" dir="auto">四款分別呈現：</p><ul id="4174ce22-6f10-809b-a5db-cc426d896ef6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">豆沙：磚紅色、紅豆圖案。</li></ul><ul id="4174ce22-6f10-8048-a49e-f0625857e1d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">芋頭：薰衣草紫、芋頭切面。</li></ul><ul id="4174ce22-6f10-8091-b230-c9a628ed050e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">奶黃流心：奶油黃、流心線條。</li></ul><ul id="4174ce22-6f10-80ab-bbff-f81e883c7869" class="bulleted-list" dir="auto"><li style="list-style-type:disc">抹茶：鼠尾草綠、茶葉圖案。</li></ul><h3 id="4174ce22-6f10-8000-a546-d8798b32318d" class="" dir="auto">. 範例圖的設計啟發</h3><p id="4174ce22-6f10-80c8-a0c3-cf25c5ae3f25" class="" dir="auto">目前生成的範例可以作為初步視覺參考，但不應直接視為最終設計。</p><p id="4174ce22-6f10-80c1-ae21-cd454d0bc905" class="" dir="auto">後續仍需要調整：</p><ul id="4174ce22-6f10-8009-b1d0-c5a56e5b0b8e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">月亮圖形與兩條橫線的比例。</li></ul><ul id="4174ce22-6f10-8050-84a9-d31f6cf353f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">四款包裝的版面一致性。</li></ul><ul id="4174ce22-6f10-8065-aa05-e06b986ce516" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文手寫字的造型與辨識度。</li></ul><ul id="4174ce22-6f10-8031-ab51-f7e32f6db1da" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色塊與紋理的分布。</li></ul><ul id="4174ce22-6f10-8034-b3dd-c807bb4bf8f7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手繪插畫的線條風格。</li></ul><ul id="4174ce22-6f10-80f6-97f3-e3e18095e039" class="bulleted-list" dir="auto"><li style="list-style-type:disc">實際包裝的尺寸及結構。</li></ul><hr id="4174ce22-6f10-805f-ab8c-d78c9e790b96" dir="auto"/><h2 id="4174ce22-6f10-8070-9221-c58e01b4917d" class="" dir="auto">七、TISDC 參賽企劃：月・拾光 MOONLIGHT MOMENTS</h2><h3 id="4174ce22-6f10-8074-8788-e9f039cf404f" class="" dir="auto">1. 作品基本資料</h3><table id="4174ce22-6f10-8098-956f-c40cec7f0a42" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4174ce22-6f10-806c-b92a-ec11ea99c3c5" dir="ltr"><th id="`lvp" class="simple-table-header-color simple-table-header">項目</th><th id="F[@y" class="simple-table-header-color simple-table-header">內容</th></tr></thead><tbody><tr id="4174ce22-6f10-802c-970d-f707a518a55e" dir="ltr"><td id="`lvp" class="">作品名稱</td><td id="F[@y" class="">月・拾光</td></tr><tr id="4174ce22-6f10-802e-8404-fe1c6ac2360e" dir="ltr"><td id="`lvp" class="">英文名稱</td><td id="F[@y" class="">MOONLIGHT MOMENTS</td></tr><tr id="4174ce22-6f10-80f1-8d9d-c03394221b7f" dir="ltr"><td id="`lvp" class="">參賽類別</td><td id="F[@y" class="">視覺設計類</td></tr><tr id="4174ce22-6f10-804d-979a-e490b0813593" dir="ltr"><td id="`lvp" class="">設計領域</td><td id="F[@y" class="">包裝設計、品牌識別、插畫與字體應用</td></tr><tr id="4174ce22-6f10-8061-b3dd-dd952a81b02a" dir="ltr"><td id="`lvp" class="">設計產品</td><td id="F[@y" class="">四款口味的單顆月餅包裝</td></tr><tr id="4174ce22-6f10-803e-b119-e89482895eeb" dir="ltr"><td id="`lvp" class="">設計風格</td><td id="F[@y" class="">溫柔療癒、日系、手繪插畫</td></tr><tr id="4174ce22-6f10-80e3-9de1-cb92699ffc7e" dir="ltr"><td id="`lvp" class="">核心意象</td><td id="F[@y" class="">月亮、月相、團圓、餡料特色</td></tr></tbody></table><p id="4174ce22-6f10-807f-8000-e9f0ff65296c" class="" dir="auto">品牌名稱「月・拾光」是暫定名稱，後續仍可修改。</p><h3 id="4174ce22-6f10-80eb-ab1c-f7b6d9fba9f7" class="" dir="auto">. 設計理念</h3><p id="4174ce22-6f10-8083-8089-d9c5612bf409" class="" dir="auto">以月亮作為共同符號，將不同口味轉化成四種溫柔的味覺風景。</p><p id="4174ce22-6f10-8035-bca9-e13cc123d51a" class="" dir="auto">月餅與月亮具有密切的文化連結，圓形象徵團圓，也讓人聯想到中秋節的相聚時刻。</p><p id="4174ce22-6f10-80af-b7f9-ede199c83ae9" class="" dir="auto">本作品以「月」字作為視覺發想，將文字拆解、重新組合成圖像符號：</p><ul id="4174ce22-6f10-80a4-887c-fad30ba169ed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">右半部以金黃色月亮呈現月亮意象。</li></ul><ul id="4174ce22-6f10-80e2-901c-f552bc31f78d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">左半部以兩條橫線取自「月」字的中間筆畫。</li></ul><ul id="4174ce22-6f10-80a9-97c1-f103c9fa4aa3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">兩者結合成具有辨識度的圓形品牌圖像。</li></ul><p id="4174ce22-6f10-8029-9b17-ef423d474dce" class="" dir="auto">接著，將四種月餅餡料的顏色與質地融入包裝，讓每一款都有自己的視覺個性，同時保留共同的月亮識別。</p><p id="4174ce22-6f10-80c5-bcbf-d6078ee4da1a" class="" dir="auto">設計希望傳達：</p><p id="4174ce22-6f10-80ee-a63f-e13e832922f3" class="" dir="auto">月餅不只是節慶食品，也是一份能透過味道、色彩與包裝，傳遞溫暖與相聚情感的禮物。</p><h3 id="4174ce22-6f10-808f-a153-f353dd76f3eb" class="" dir="auto">3. 品牌視覺識別系統</h3><table id="4174ce22-6f10-807c-b106-edcac544b452" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4174ce22-6f10-8084-88d7-c5efe7386482" dir="ltr"><th id="qTYW" class="simple-table-header-color simple-table-header">視覺項目</th><th id="&gt;IRN" class="simple-table-header-color simple-table-header">設計設定</th></tr></thead><tbody><tr id="4174ce22-6f10-804a-be6a-ebc4960a7620" dir="ltr"><td id="qTYW" class="">Logo</td><td id="&gt;IRN" class="">月亮＋兩條橫線構成的圓形符號</td></tr><tr id="4174ce22-6f10-80b9-a712-f4def36a5055" dir="ltr"><td id="qTYW" class="">英文字體</td><td id="&gt;IRN" class="">圓體 <code>moon cake</code>，沿主圖形上方弧線排列</td></tr><tr id="4174ce22-6f10-801a-bac1-dec1c63524e9" dir="ltr"><td id="qTYW" class="">中文字體</td><td id="&gt;IRN" class="">溫柔可愛的手寫體</td></tr><tr id="4174ce22-6f10-802d-bb40-ffdaabcce076" dir="ltr"><td id="qTYW" class="">背景</td><td id="&gt;IRN" class="">米白色為主，保留大量留白</td></tr><tr id="4174ce22-6f10-80e1-9cf6-e3e512523913" dir="ltr"><td id="qTYW" class="">色塊</td><td id="&gt;IRN" class="">局部不規則口味色塊</td></tr><tr id="4174ce22-6f10-807d-8f3f-cd05d27b9039" dir="ltr"><td id="qTYW" class="">紋理</td><td id="&gt;IRN" class="">各口味專屬的餡料手繪紋理</td></tr><tr id="4174ce22-6f10-8041-b383-dc12993e0ac7" dir="ltr"><td id="qTYW" class="">裝飾</td><td id="&gt;IRN" class="">豆子、芋頭、流心、茶葉等小插畫</td></tr></tbody></table><h3 id="4174ce22-6f10-80dc-bb54-e4fa889b4945" class="" dir="auto">4. 包裝形式</h3><p id="4174ce22-6f10-809c-a414-d0420f9f0f9d" class="" dir="auto">目前建議從單顆月餅紙盒開始，再延伸成四入禮盒。</p><p id="4174ce22-6f10-80c1-94f5-cb9be33fa7b1" class="" dir="auto">預計發展的項目：</p><p id="4174ce22-6f10-8092-bb05-e474b0d5bfe8" class="" dir="auto"><strong>A. 單顆包裝</strong></p><ul id="4174ce22-6f10-80ad-ae88-e0b48191d997" class="bulleted-list" dir="auto"><li style="list-style-type:disc">四種口味各自獨立。</li></ul><ul id="4174ce22-6f10-8085-a240-d71561b8f1d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以月亮 Logo 作為共同識別。</li></ul><ul id="4174ce22-6f10-8050-8622-f0e8d15936bc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">口味名稱與顏色清楚區分。</li></ul><p id="4174ce22-6f10-80b8-88f7-d6ac0ff040e6" class="" dir="auto"><strong>B. 四入禮盒</strong></p><ul id="4174ce22-6f10-8062-8bf7-d02a6c7f5097" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將四種口味組合在一起。</li></ul><ul id="4174ce22-6f10-8003-a039-fa86c6ac7fba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設計四個獨立區隔。</li></ul><ul id="4174ce22-6f10-802b-a3a2-f800b8e49f69" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓四款包裝呈現完整系列感。</li></ul><p id="4174ce22-6f10-8081-ac10-dd1b4c100264" class="" dir="auto"><strong>C. 月餅外包裝紙套</strong></p><ul id="4174ce22-6f10-8047-bf3e-ef89a1dff7bf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">延伸品牌視覺。</li></ul><ul id="4174ce22-6f10-804e-a4c6-c8d9f6a3a800" class="bulleted-list" dir="auto"><li style="list-style-type:disc">呈現品牌名稱與口味資訊。</li></ul><p id="4174ce22-6f10-8052-a72c-cdaa1c77c08a" class="" dir="auto"><strong>D. 品牌提袋</strong></p><ul id="4174ce22-6f10-8040-a709-ec12ae32714e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">延伸品牌識別。</li></ul><ul id="4174ce22-6f10-809e-9cc4-fbf15e6691b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">增加送禮情境的完整性。</li></ul><h3 id="4174ce22-6f10-80ce-90ec-d7d288173b31" class="" dir="auto">5. 包裝結構與永續設計</h3><p id="4174ce22-6f10-8008-9804-fcf1360a11a1" class="" dir="auto">除了視覺設計，也需要考慮實際包裝功能。</p><p id="4174ce22-6f10-807c-9bc7-f7da7d32e580" class="" dir="auto">可以研究：</p><ul id="4174ce22-6f10-80df-b7c9-dd3b46913aac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紙盒的尺寸及結構。</li></ul><ul id="4174ce22-6f10-8014-a82d-f2882ea13d60" class="bulleted-list" dir="auto"><li style="list-style-type:disc">包裝開啟與組裝方式。</li></ul><ul id="4174ce22-6f10-8093-9aad-e1026f1133f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">月餅的保護需求。</li></ul><ul id="4174ce22-6f10-8033-9988-fbc6812881c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">包裝材料的選擇。</li></ul><ul id="4174ce22-6f10-80c0-9e20-c995450d70e8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">是否能減少不必要的包裝材料。</li></ul><ul id="4174ce22-6f10-80d5-8405-e14fd7f6b855" class="bulleted-list" dir="auto"><li style="list-style-type:disc">材料是否容易分類與回收。</li></ul><p id="4174ce22-6f10-804c-a3a0-da9752efbbda" class="" dir="auto">設計不能只寫「環保包裝」，而應具體說明材料、結構及使用方式如何減少浪費。</p><h3 id="4174ce22-6f10-8062-a5c6-ed2891f916f8" class="" dir="auto">6. 參賽作品應呈現的內容</h3><p id="4174ce22-6f10-800f-a597-d8032db2102f" class="" dir="auto">最後建議整理成完整的設計提案，而不只是四張包裝正面圖。</p><table id="4174ce22-6f10-8020-8654-e9a2f78ff4e0" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4174ce22-6f10-80f4-9135-e612805b07ef" dir="ltr"><th id="[szU" class="simple-table-header-color simple-table-header">項目</th><th id="sgeb" class="simple-table-header-color simple-table-header">呈現內容</th></tr></thead><tbody><tr id="4174ce22-6f10-80db-aad5-d5e5fd0031f9" dir="ltr"><td id="[szU" class="">品牌識別</td><td id="sgeb" class="">Logo、品牌名稱、色彩、字體</td></tr><tr id="4174ce22-6f10-8064-b604-d46b7c961ff3" dir="ltr"><td id="[szU" class="">系列包裝</td><td id="sgeb" class="">四款口味正面、側面、背面</td></tr><tr id="4174ce22-6f10-8063-9281-ec5d29fe71d8" dir="ltr"><td id="[szU" class="">包裝展開圖</td><td id="sgeb" class="">刀模、摺線、黏貼位置</td></tr><tr id="4174ce22-6f10-8089-a17e-e08864b3fb19" dir="ltr"><td id="[szU" class="">立體 Mockup</td><td id="sgeb" class="">包裝盒的實際立體效果</td></tr><tr id="4174ce22-6f10-80cb-b05e-ce52ea69e0fe" dir="ltr"><td id="[szU" class="">情境展示</td><td id="sgeb" class="">四入禮盒、提袋、送禮情境</td></tr></tbody></table><hr id="4174ce22-6f10-8063-87f1-da16a1d8ef1b" dir="auto"/><h2 id="4174ce22-6f10-809a-a04a-cbee1860ef35" class="" dir="auto">八、作品競爭力分析與後續深化方向</h2><p id="4174ce22-6f10-8026-9411-f8286ef88008" class="" dir="auto">目前作品已有完整的視覺方向，但如果希望參加國際學生設計競賽，仍需要加強創意深度與實際應用。</p><table id="4174ce22-6f10-800e-b3ce-ffa9fbc630ba" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4174ce22-6f10-809d-b016-c7d50ba9ecd4" dir="ltr"><th id="b=Vl" class="simple-table-header-color simple-table-header">評估面向</th><th id="mA&lt;p" class="simple-table-header-color simple-table-header">目前優勢</th><th id="F|p~" class="simple-table-header-color simple-table-header">後續加強方向</th></tr></thead><tbody><tr id="4174ce22-6f10-806d-9705-e34726d0ad71" dir="ltr"><td id="b=Vl" class="">創意概念</td><td id="mA&lt;p" class="">月字圖像化，具有辨識度</td><td id="F|p~" class="">深化月亮符號的設計邏輯</td></tr><tr id="4174ce22-6f10-809a-becd-c4797f379f34" dir="ltr"><td id="b=Vl" class="">系列識別</td><td id="mA&lt;p" class="">四款共享共同視覺元素</td><td id="F|p~" class="">建立完整品牌識別規範</td></tr><tr id="4174ce22-6f10-8072-ace5-dd020e1ab1c6" dir="ltr"><td id="b=Vl" class="">插畫應用</td><td id="mA&lt;p" class="">四種餡料有不同紋理</td><td id="F|p~" class="">統一插畫筆觸與線條粗細</td></tr><tr id="4174ce22-6f10-80c9-a087-d413f698e507" dir="ltr"><td id="b=Vl" class="">字體設計</td><td id="mA&lt;p" class="">手寫體與圓體搭配</td><td id="F|p~" class="">嘗試設計專屬口味字樣</td></tr><tr id="4174ce22-6f10-802e-8f53-d4b97d63b4be" dir="ltr"><td id="b=Vl" class="">包裝結構</td><td id="mA&lt;p" class="">已有單顆與禮盒方向</td><td id="F|p~" class="">完成展開圖及結構測試</td></tr><tr id="4174ce22-6f10-805d-87a5-e66289b4d7b5" dir="ltr"><td id="b=Vl" class="">永續性</td><td id="mA&lt;p" class="">可以使用紙材</td><td id="F|p~" class="">研究材料減量、回收與保護功能</td></tr></tbody></table><h3 id="4174ce22-6f10-80ab-aec2-cca53393928d" class="" dir="auto">特別值得深化的部分：月字圖像化</h3><p id="4174ce22-6f10-80f2-b757-f874591e0e46" class="" dir="auto">目前包裝中的柔和色彩、手寫字、餡料插畫，都可以在其他食品包裝中看到。</p><p id="4174ce22-6f10-8015-aa1c-f8fbd8ad1c96" class="" dir="auto">因此，真正能讓作品被記住的，可能是如何把「月」這個中文字轉化成具有辨識度的品牌符號。</p><p id="4174ce22-6f10-801b-844b-e504a03ae893" class="" dir="auto">後續可以思考：</p><ol type="1" id="4174ce22-6f10-8066-b8d5-d06bfc62f204" class="numbered-list" start="1" dir="auto"><li>兩條橫線的長度、粗細與位置，如何與月亮形成平衡？</li></ol><ol type="1" id="4174ce22-6f10-804e-bff1-fdb546aa1b12" class="numbered-list" start="2" dir="auto"><li>金黃色月亮是否可以延伸成四種口味共同的識別元素？</li></ol><ol type="1" id="4174ce22-6f10-80e7-bb7d-d08e8f017aa0" class="numbered-list" start="3" dir="auto"><li>四種餡料紋理能否與圓形主視覺產生互動？</li></ol><ol type="1" id="4174ce22-6f10-80a6-b891-de0811eb2cfc" class="numbered-list" start="4" dir="auto"><li>包裝展開、開啟或排列時，能否呈現「月相」的變化？</li></ol><hr id="4174ce22-6f10-8095-995b-c7262dcc6fd0" dir="auto"/><h2 id="4174ce22-6f10-806f-a6c1-cc1a2f4022c6" class="" dir="auto">九、整體創作方向總結</h2><h3 id="4174ce22-6f10-8012-b8fc-ee7d8dea412b" class="" dir="auto">月・拾光 MOONLIGHT MOMENTS</h3><p id="4174ce22-6f10-802c-8d01-e5a27df0cbf4" class="" dir="auto"><strong>以月亮為核心的四款月餅系列包裝設計</strong></p><p id="4174ce22-6f10-8032-b911-cc6d7062048b" class="" dir="auto">本作品以中文字「月」作為品牌視覺發想，將文字筆畫與月亮意象結合，發展成具有辨識度的圓形圖像符號。再以豆沙、芋頭、奶黃流心及抹茶四種口味為基礎，透過低飽和色彩、餡料紋理與手繪插畫，呈現不同口味的特色。</p><p id="4174ce22-6f10-804c-8fca-c365cf33ebfd" class="" dir="auto">整體以米白色作為主要背景，搭配局部不規則色塊，並結合溫柔的中文手寫體與圓潤英文圓體，營造療癒、細膩且帶有日系感的視覺風格。</p><p id="4174ce22-6f10-8068-9bb8-f5eb6213f92d" class="" dir="auto">透過四款包裝的共同識別與個別變化，將傳統月餅的團圓意象轉化為現代的品牌包裝設計。</p><p id="4174ce22-6f10-80e3-98b8-fcea2a41ad59" class="" dir="auto"><strong>核心設計關鍵字：</strong></p><p id="4174ce22-6f10-80b4-aa87-cfa34157e08b" class="" dir="auto">月亮意象、文字圖像化、品牌識別、系列包裝、低飽和配色、餡料紋理、手繪插畫、溫柔療癒、日系風格。</p><hr id="4174ce22-6f10-80a9-8acf-e75b81f209a5" dir="auto"/><h1 id="4174ce22-6f10-80c3-b32c-fe029f11d163" class="" dir="auto">生成圖卡</h1><p id="4174ce22-6f10-80a0-bdf5-eae8ad990a32" class="" dir="auto">
+</p><figure id="4174ce22-6f10-802f-a293-fcc08ffb9d26" class="image" data-notion-image="%E6%9C%88%E6%8B%BE%E5%85%89%EF%BC%9A%E6%9C%88%E9%A4%85%E5%93%81%E7%89%8C%E8%A8%AD%E8%A8%88%E4%BC%81%E5%8A%83.png" dir="ltr"><a href="%E6%9C%88%E6%8B%BE%E5%85%89%EF%BC%9A%E6%9C%88%E9%A4%85%E5%93%81%E7%89%8C%E8%A8%AD%E8%A8%88%E4%BC%81%E5%8A%83.png"><img style="width:703.9896240234375px" src="%E6%9C%88%E6%8B%BE%E5%85%89%EF%BC%9A%E6%9C%88%E9%A4%85%E5%93%81%E7%89%8C%E8%A8%AD%E8%A8%88%E4%BC%81%E5%8A%83.png"/></a></figure><hr id="4174ce22-6f10-80af-8a47-f9f51457a53a" dir="auto"/><h1 id="4174ce22-6f10-8080-bb62-e130c4032aaa" class="" dir="auto">原始對話連結</h1><p id="4174ce22-6f10-8089-876d-c6de56b30d49" class="" dir="auto"><a href="https://chatgpt.com/share/6af75737-891c-83ee-85d2-4da6c3142f5c">https://chatgpt.com/share/6af75737-891c-83ee-85d2-4da6c3142f5c</a></p><p id="4174ce22-6f10-80bc-95cd-e3b39af95d7a" class="" dir="auto"><a href="https://chatgpt.com/share/6af75760-94e4-83ec-9298-c68a8f4dfc1d">https://chatgpt.com/share/6af75760-94e4-83ec-9298-c68a8f4dfc1d</a></p><hr id="4174ce22-6f10-807f-9b35-ebfae21cad5e" dir="auto"/><h1 id="4174ce22-6f10-803f-a96c-e278fb47eed3" class="" dir="auto">心得</h1><p id="4174ce22-6f10-801e-a177-d2eb394761d4" class="" dir="auto">這次跟AI討論參加視覺設計類競賽可以如何準備，先了解到參賽的基本資訊，接著提供我可以練習的案例。不過，我在看官網上的得獎作品時，發現一件比較喜歡的作品，因此就跟AI一起分析此作品的概念核心，以及在文字、色彩運用和排版等視覺元素的設計，以此為啟發，進一步練習設計出自己的作品。我認為從模仿優秀作品的形式和設計思考流程開始，再逐漸加入自己的想法，能夠讓我更清楚知道可以從何開始練習，以及大概的設計模式與方向，而不會只有一個簡單的想法，卻不知道如何將它實際呈現出來。這個過程不是完全複製原作品的視覺風格，而是從中學習其創作方式與設計邏輯，我認為這樣的學習過程效果更好、也更有效率。</p><p id="4184ce22-6f10-80f7-9718-e5d38bd1002c" class="" dir="auto">我選擇以產品包裝設計為主題，從學習範例的果乾包裝中，聯想到可以做月餅包裝的設計。我參考該作品的設計理念，將文字轉換為圖像表達，形成品牌符號。因此，我以「月」這個字設計成圖像符號，作為主要概念，並且做出系列發展，範例作品是以不同水果的果乾作為系列延伸，而我是以不同口味的月餅去延伸，在設計的思考與形式上進行模仿與學習。但在視覺風格方面，我運用先前學過的視覺傳達設計的知識，發展出符合自己想法的風格，並透過跟AI不斷進行討論、修改，逐漸創作出最終的版本。我先請AI生成圖片做為參考範例，接著再到Canva試著自己做出來，也有在一些地方進行小調整，可以將AI產出未符合我預想的部分自行修改，讓作品更貼近原本的設計構想。並且過程中也感受到，從看著生成的範例到實際從頭開始一步步做出來，沒有那麼容易，但也因親自操作而學習到更多功能，對Canva工具的運用更加熟悉，讓我覺得這次的學習過程相當有收穫。最後，我覺得透過跟AI共學可以更完整、深入的理解與完成作品，不只是完全依賴AI單方面的產出，而是由我向AI提出自己的想法，再透過與AI反覆討論，慢慢調整到最理想的樣子，並且更好的創造出屬於自己的風格，是個非常好的學習方法。</p><p id="4184ce22-6f10-80b4-9083-e1b79121dd62" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
