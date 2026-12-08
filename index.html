@@ -92,13 +92,35 @@ header{position:sticky;top:0;z-index:20;background:rgba(248,245,239,.94);backdro
  .contact-box{grid-template-columns:1fr;padding:25px}.footer{gap:12px;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+.learning-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.learning-card{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:145px;padding:21px 22px;background:#F1EDE5;border:1px solid #e7dfd3;transition:.25s}
+.learning-card:nth-child(even){background:#E9EEF1}
+.learning-card:hover{transform:translateY(-4px);box-shadow:0 10px 24px #51432c15}
+.learning-card .num{font-family:Georgia,serif;font-size:12px;color:#948778;letter-spacing:2px}
+.learning-card h3{font-family:Georgia,serif;font-size:21px;font-weight:400;margin:0}
+.learning-card p{font-size:12px;color:#777168;line-height:1.8;margin:0}
+.learning-card .arrow{align-self:flex-end;font-size:19px}
+.calendar-feature{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:stretch}
+.calendar-feature .learning-card{min-height:190px;background:#EAEBDD}
+.learning-card:focus-visible{outline:2px solid #81796f;outline-offset:3px}
+
+
+.simple-links{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.simple-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;background:#F1EDE5;border:1px solid #e7dfd3;font-size:13px;letter-spacing:.6px;transition:.25s}
+.simple-links a:nth-child(even){background:#E9EEF1}
+.simple-links a:hover{transform:translateY(-3px);box-shadow:0 8px 20px #51432c12;color:#8b715a}
+.simple-links a span{font-size:18px}
+.calendar-link{grid-template-columns:minmax(220px,1fr) 3fr}
+@media(max-width:700px){.simple-links{grid-template-columns:repeat(2,1fr)}.calendar-link{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 <header><nav class="wrap nav" aria-label="網站導覽">
 <a href="#home" class="brand script">Alice.</a>
 <div class="navlinks" id="navlinks">
-<a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#skills">SKILLS</a><a href="#portfolio">PORTFOLIO</a><a href="#contact">CONTACT</a>
+<a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#skills">SKILLS</a><a href="#portfolio">PORTFOLIO</a><a href="#ai-learning">AI共學</a><a href="#calendar-design">桌曆設計</a><a href="#contact">CONTACT</a>
 </div>
 <button class="menu" id="menu" aria-label="開啟選單" aria-expanded="false">☰</button>
 </nav></header>
@@ -139,8 +161,33 @@ header{position:sticky;top:0;z-index:20;background:rgba(248,245,239,.94);backdro
 <button class="project" data-project="type"><span class="num">03 / TYPOGRAPHY</span><h3>字體與配色探索</h3><p>觀察字體個性及色彩搭配，研究不同的視覺氛圍。</p><span class="arrow">↗</span></button>
 <button class="project" data-project="illustration"><span class="num">04 / ILLUSTRATION</span><h3>插畫與個人創作</h3><p>透過圖像、線條與構圖，將觀察與想法轉化成作品。</p><span class="arrow">↗</span></button>
 </div></div></section>
+
+
+<section class="section" id="ai-learning"><div class="wrap">
+ <div class="section-head"><h2>AI Learning</h2><span>AI共學 / 04</span></div>
+ <div class="simple-links">
+  <a href="https://113405016-byte.github.io/file/work01.html" target="_blank" rel="noopener noreferrer">WORK 01 <span>↗</span></a>
+  <a href="https://113405016-byte.github.io/file/work02.html" target="_blank" rel="noopener noreferrer">WORK 02 <span>↗</span></a>
+  <a href="https://113405016-byte.github.io/file/work03.html" target="_blank" rel="noopener noreferrer">WORK 03 <span>↗</span></a>
+  <a href="https://113405016-byte.github.io/file/work04.html" target="_blank" rel="noopener noreferrer">WORK 04 <span>↗</span></a>
+  <a href="https://113405016-byte.github.io/file/work05.html" target="_blank" rel="noopener noreferrer">WORK 05 <span>↗</span></a>
+  <a href="https://113405016-byte.github.io/file/work06.html" target="_blank" rel="noopener noreferrer">WORK 06 <span>↗</span></a>
+  <a href="https://113405016-byte.github.io/file/work07.html" target="_blank" rel="noopener noreferrer">WORK 07 <span>↗</span></a>
+  <a href="https://113405016-byte.github.io/file/work08.html" target="_blank" rel="noopener noreferrer">WORK 08 <span>↗</span></a>
+ </div>
+</div></section>
+
+
+<section class="section" id="calendar-design"><div class="wrap">
+ <div class="section-head"><h2>Calendar Design</h2><span>桌曆設計 / 05</span></div>
+ <div class="simple-links calendar-link">
+  <a href="https://113405016-byte.github.io/file/work09.html" target="_blank" rel="noopener noreferrer">水果料理桌曆 <span>↗</span></a>
+ </div>
+</div></section>
+
+
 <section class="section" id="contact"><div class="wrap">
-<div class="section-head"><h2>Contact</h2><span>保持聯繫 / 04</span></div>
+<div class="section-head"><h2>Contact</h2><span>保持聯繫 / 06</span></div>
 <div class="contact-box"><div><h3>Let's connect.</h3><p>歡迎交流設計、創意與各種有趣的想法。<br>期待一起探索更多可能！</p></div>
 <div><div style="font-size:11px;letter-spacing:2px;color:#7D7A73">EMAIL / 聯絡信箱</div><a class="email-link" href="mailto:113405016@g.nccu.edu.tw"><span style="font-size:21px">✉</span>113405016@g.nccu.edu.tw ↗</a></div></div>
 <footer class="footer"><span>© 2026 張又臻 Alice. All rights reserved.</span><span class="script">Thank you for visiting ♡</span></footer>
