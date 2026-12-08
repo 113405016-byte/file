@@ -1,0 +1,817 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>與AI共學：主題桌曆設計</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="42f4ce22-6f10-80d1-a5b4-fc4d487235d2" class="page sans"><header><h1 class="page-title" dir="auto">與AI共學：主題桌曆設計</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="42f4ce22-6f10-8020-893b-f91eb770e712" class="" dir="auto">2027 台灣水果料理主題桌曆｜設計企劃</h1><h2 id="42f4ce22-6f10-80f6-99a6-dcbeb1f7318e" class="" dir="auto">一、設計基本資料</h2><ul id="42f4ce22-6f10-806e-845f-fec32b55a8fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>作品名稱：</strong> 2027 台灣水果料理主題桌曆</li></ul><ul id="42f4ce22-6f10-804e-84c2-cdae7b702720" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>設計主題：</strong> 台灣當季代表水果與延伸料理</li></ul><ul id="42f4ce22-6f10-8027-aba1-f02426629698" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>成品尺寸：</strong> A5 直式（148 × 210 mm）</li></ul><ul id="42f4ce22-6f10-80f7-97a9-e6f2e0529ed5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>裝訂方式：</strong> 側邊活頁裝訂</li></ul><ul id="42f4ce22-6f10-804c-9924-dcf3958dcd0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>製作形式：</strong> 每個月份一張，正反雙面設計，共12張</li></ul><ul id="42f4ce22-6f10-8053-9129-ca78e8318d55" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>設計內容：</strong> 水果介紹、品種與產地、特色料理、料理介紹及月曆日期</li></ul><h3 id="42f4ce22-6f10-802c-9063-e0e4b37cb4af" class="" dir="auto">設計理念</h3><p id="42f4ce22-6f10-8094-9770-ddd912e63cc8" class="" dir="auto">以台灣每個月份較具代表性或推薦的水果為主題，介紹水果的品種、產地，並延伸出一道以該水果製作的料理。</p><p id="42f4ce22-6f10-80f7-835c-f166d1446806" class="" dir="auto">本作品並非限定水果只能在該月份出現，而是以當季較具代表性或具有推薦價值的水果作為選擇依據。</p><p id="42f4ce22-6f10-800c-a53e-fbeeb234b5e3" class="" dir="auto">透過手繪水果及料理插畫、低飽和度的季節色彩，以及生活感的手寫字體，將水果圖鑑與日常月曆結合，打造兼具知識性、視覺美感與實用性的桌曆。</p><hr id="42f4ce22-6f10-80e0-827a-d6a0b9a91e22" dir="auto"/><h2 id="42f4ce22-6f10-80b6-afa6-dfc5319de323" class="" dir="auto">二、整體視覺風格</h2><h3 id="42f4ce22-6f10-8031-9a4e-cddb684d4d94" class="" dir="auto">1. 設計風格</h3><p id="42f4ce22-6f10-808c-88ee-c8d9fdd1fdc3" class="" dir="auto"><strong>可愛手繪 × 日系雜誌 × 手寫食譜感</strong></p><ul id="42f4ce22-6f10-80de-a188-f3961c888af0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">整體呈現自然、輕鬆、溫暖的感覺。</li></ul><ul id="42f4ce22-6f10-80ec-9413-cd8801c455a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字體偏向隨性、自然的手寫風格，類似日系食譜或生活雜誌。</li></ul><ul id="42f4ce22-6f10-8068-ac75-e15d238c23ef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">插畫以目前草莓頁的風格為基準，保留色鉛筆、淡水彩及手繪紙感。</li></ul><ul id="42f4ce22-6f10-8046-a059-e3ae6234745a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">版面清楚簡約，避免過多裝飾造成資訊擁擠。</li></ul><h3 id="42f4ce22-6f10-800d-8640-fe57bfa031a9" class="" dir="auto">2. 色彩規劃</h3><p id="42f4ce22-6f10-80f9-820b-c087825ad6b6" class="" dir="auto">以當月水果的代表顏色作為主要配色，採用較淡、低飽和度的色彩。</p><ul id="42f4ce22-6f10-80e7-b619-eb3a32d29998" class="bulleted-list" dir="auto"><li style="list-style-type:disc">上半部：當月水果代表色。</li></ul><ul id="42f4ce22-6f10-80fb-9b55-db8d78f7e523" class="bulleted-list" dir="auto"><li style="list-style-type:disc">下半部：米白色或奶油白。</li></ul><ul id="42f4ce22-6f10-8075-87cf-fa5e01eb6d04" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字：使用主色較深的色階，提高辨識度。</li></ul><ul id="42f4ce22-6f10-80a8-855c-e95b3b5b344d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">插畫：保留水果及料理本身的自然色彩。</li></ul><p id="42f4ce22-6f10-806f-a511-e56210225aa2" class="" dir="auto">每個月份依照水果特色更換主色，但整體明度與飽和度維持一致。</p><h3 id="42f4ce22-6f10-8096-a086-e68370457564" class="" dir="auto">3. 初步色彩方向</h3><table id="42f4ce22-6f10-8093-93d1-e88f5a4c9ea4" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42f4ce22-6f10-80bf-bc5c-e9c548ed5d90" dir="ltr"><th id="&gt;s`i" class="simple-table-header-color simple-table-header">月份</th><th id="EWf]" class="simple-table-header-color simple-table-header">水果</th><th id="`t=O" class="simple-table-header-color simple-table-header">主色調方向</th></tr></thead><tbody><tr id="42f4ce22-6f10-8041-b9b7-c3f19a1aef16" dir="ltr"><td id="&gt;s`i" class="">1月</td><td id="EWf]" class="">草莓</td><td id="`t=O" class="">柔霧粉紅</td></tr><tr id="42f4ce22-6f10-800e-a650-d86cd70908eb" dir="ltr"><td id="&gt;s`i" class="">2月</td><td id="EWf]" class="">柑橘</td><td id="`t=O" class="">淡奶油橘</td></tr><tr id="42f4ce22-6f10-801b-9541-fd037730a2db" dir="ltr"><td id="&gt;s`i" class="">3月</td><td id="EWf]" class="">枇杷</td><td id="`t=O" class="">蜜桃米黃</td></tr><tr id="42f4ce22-6f10-80fb-a1f8-d7bebd34fe04" dir="ltr"><td id="&gt;s`i" class="">4月</td><td id="EWf]" class="">鳳梨</td><td id="`t=O" class="">淡鳳梨黃</td></tr><tr id="42f4ce22-6f10-80d6-b1dd-f5a0106b5234" dir="ltr"><td id="&gt;s`i" class="">5月</td><td id="EWf]" class="">荔枝</td><td id="`t=O" class="">淡荔枝粉</td></tr><tr id="42f4ce22-6f10-8084-b935-f2e4df50b71f" dir="ltr"><td id="&gt;s`i" class="">6月</td><td id="EWf]" class="">西瓜</td><td id="`t=O" class="">柔和瓜綠</td></tr><tr id="42f4ce22-6f10-8016-bd5b-c0646026df03" dir="ltr"><td id="&gt;s`i" class="">7月</td><td id="EWf]" class="">芒果</td><td id="`t=O" class="">淡芒果黃</td></tr><tr id="42f4ce22-6f10-80ae-877b-c6614e9b6d6a" dir="ltr"><td id="&gt;s`i" class="">8月</td><td id="EWf]" class="">酪梨</td><td id="`t=O" class="">灰調酪梨綠</td></tr><tr id="42f4ce22-6f10-8026-a5f6-d367655fb3ec" dir="ltr"><td id="&gt;s`i" class="">9月</td><td id="EWf]" class="">柚子</td><td id="`t=O" class="">淡柚子黃綠</td></tr><tr id="42f4ce22-6f10-8032-8bcb-e9788aff80d0" dir="ltr"><td id="&gt;s`i" class="">10月</td><td id="EWf]" class="">柿子</td><td id="`t=O" class="">柔霧柿橘</td></tr><tr id="42f4ce22-6f10-80c7-bb0a-eba19d35bc1d" dir="ltr"><td id="&gt;s`i" class="">11月</td><td id="EWf]" class="">葡萄</td><td id="`t=O" class="">淡葡萄紫</td></tr><tr id="42f4ce22-6f10-8044-a4a8-f30948170fb2" dir="ltr"><td id="&gt;s`i" class="">12月</td><td id="EWf]" class="">小番茄</td><td id="`t=O" class="">柔霧番茄紅</td></tr></tbody></table><p id="42f4ce22-6f10-80cf-bb8d-f309684dd49c" class="" dir="auto">以上為初步配色方向，實際顏色可依插畫及整體版面再微調。</p><hr id="42f4ce22-6f10-8088-bbb4-edba57ea3b97" dir="auto"/><h2 id="42f4ce22-6f10-802b-92cd-e16e6f5e01c9" class="" dir="auto">三、正面設計規劃</h2><h3 id="42f4ce22-6f10-804b-b137-cab2d039e0d7" class="" dir="auto">1. 整體版面</h3><p id="42f4ce22-6f10-804e-9229-c487ea921eee" class="" dir="auto">正面主要呈現當月水果與料理的介紹，搭配大型插畫及小型日期表格。</p><p id="42f4ce22-6f10-8036-b1a3-d7c0385d7e44" class="" dir="auto">沿用目前草莓頁的原始排版，不大幅改動構圖。</p><h3 id="42f4ce22-6f10-802b-913f-e939a706fc2c" class="" dir="auto">2. 版面區域</h3><p id="42f4ce22-6f10-804f-aebe-e134520460f1" class="" dir="auto"><strong>（1）上方水果標題區</strong></p><ul id="42f4ce22-6f10-8060-8b09-cf6285f6ba0a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用大型英文水果名稱作為背景裝飾。</li></ul><ul id="42f4ce22-6f10-80bd-a3fb-e96789952a29" class="bulleted-list" dir="auto"><li style="list-style-type:disc">英文以大寫粗體呈現，與中文標題形成層次。</li></ul><ul id="42f4ce22-6f10-8004-acba-f6a3fcdc54ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文水果名稱放在英文前方，作為主要標題。</li></ul><ul id="42f4ce22-6f10-8072-a0a5-d5ae241dd03e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文標題使用隨性、自然的手寫字體。</li></ul><ul id="42f4ce22-6f10-80ff-9c9b-d2697cc83f39" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以搭配少量當月水果插畫。</li></ul><p id="42f4ce22-6f10-80f6-b743-eb340a9b25bf" class="" dir="auto"><strong>（2）左側水果資訊區</strong></p><p id="42f4ce22-6f10-806b-83cc-e0dccd726fcd" class="" dir="auto">固定使用「水果資訊」作為小標題。</p><p id="42f4ce22-6f10-8032-a3a5-f919da2129b6" class="" dir="auto">內容分為：</p><ul id="42f4ce22-6f10-8025-ac8d-c0758a113e91" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品種</li></ul><ul id="42f4ce22-6f10-8000-a046-d4c016d507d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">產地</li></ul><p id="42f4ce22-6f10-8088-a582-e0ff89e91594" class="" dir="auto">文字使用清楚、自然的手寫字體，避免過度裝飾。</p><p id="42f4ce22-6f10-805a-94be-e2812f504b3a" class="" dir="auto"><strong>（3）中央料理主視覺</strong></p><ul id="42f4ce22-6f10-80f8-9c4e-ef8d06633dff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以當月水果或水果料理作為主要插畫。</li></ul><ul id="42f4ce22-6f10-8016-b993-d849cf5770dc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">插畫位置大致維持在中央偏右。</li></ul><ul id="42f4ce22-6f10-806d-bf00-ccb780b801e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">依照料理形狀調整構圖，不必每個月份完全相同。</li></ul><ul id="42f4ce22-6f10-80bc-b8a5-c4924d552f17" class="bulleted-list" dir="auto"><li style="list-style-type:disc">插畫風格統一採用目前草莓頁的手繪色鉛筆與淡水彩質感。</li></ul><ul id="42f4ce22-6f10-8009-b4c0-cfe44240abcf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保持主體清楚，避免過多背景裝飾。</li></ul><p id="42f4ce22-6f10-80ee-ae94-f1415f63ec17" class="" dir="auto"><strong>（4）右側料理名稱</strong></p><ul id="42f4ce22-6f10-8067-b0b3-d64113d6314c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">料理名稱以直排為主要呈現方式。</li></ul><ul id="42f4ce22-6f10-8025-88a1-d35e1f5848fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用較大的手寫字體。</li></ul><ul id="42f4ce22-6f10-80e0-aea4-e125b4a8b5a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字體顏色與當月主色搭配。</li></ul><ul id="42f4ce22-6f10-8011-99fd-c3e6d9b5ff94" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以依照料理名稱長度微調位置與大小。</li></ul><p id="42f4ce22-6f10-8091-9d8e-ca662f65b579" class="" dir="auto"><strong>（5）料理特色區</strong></p><ul id="42f4ce22-6f10-80af-bcd6-e98a98b5b262" class="bulleted-list" dir="auto"><li style="list-style-type:disc">固定放在主要插畫下方。</li></ul><ul id="42f4ce22-6f10-8056-ae85-dc8cc08e0264" class="bulleted-list" dir="auto"><li style="list-style-type:disc">「料理特色」作為小標題。</li></ul><ul id="42f4ce22-6f10-8090-98ad-c77dc2f64b32" class="bulleted-list" dir="auto"><li style="list-style-type:disc">料理介紹以一整排橫向文字呈現。</li></ul><ul id="42f4ce22-6f10-801c-9ae3-e65dafa0e3ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">內容簡潔，保留製作方式、味道特色或相關故事。</li></ul><ul id="42f4ce22-6f10-80e2-bef0-d83669ab7fa8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免文字過長造成版面擁擠。</li></ul><p id="42f4ce22-6f10-80fa-a3f0-feee363c8817" class="" dir="auto"><strong>（6）下方日期區</strong></p><p id="42f4ce22-6f10-8003-a3f9-f74329d846e3" class="" dir="auto">維持原本的日期設計形式：</p><ul id="42f4ce22-6f10-809d-a2a1-d3fcbdc6e1d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">左側放置大型月份數字，例如「01」。</li></ul><ul id="42f4ce22-6f10-8078-9199-ef1b85df418e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">數字下方放置小型英文月份，例如「JANUARY」。</li></ul><ul id="42f4ce22-6f10-8093-be5b-d55c2c948968" class="bulleted-list" dir="auto"><li style="list-style-type:disc">只保留這一組月份標示，不重複出現。</li></ul><ul id="42f4ce22-6f10-80ca-a55e-e1606cef89e4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">右側放置小型月曆。</li></ul><ul id="42f4ce22-6f10-80e1-b8ec-fd29e6add5ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以搭配少量水果插畫裝飾。</li></ul><h3 id="42f4ce22-6f10-801a-b334-e37611f54551" class="" dir="auto">3. 字體規範</h3><p id="42f4ce22-6f10-80ab-a435-d66ea6d90231" class="" dir="auto">整體採用隨性、自然、像手寫食譜或日系雜誌的字體風格。</p><table id="42f4ce22-6f10-8046-a4af-db6ab5986588" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42f4ce22-6f10-80b1-aa82-ee5ec6b71477" dir="ltr"><th id="\?UB" class="simple-table-header-color simple-table-header">文字項目</th><th id="|ub`" class="simple-table-header-color simple-table-header">建議字級</th><th id="I][M" class="simple-table-header-color simple-table-header">字體方向</th></tr></thead><tbody><tr id="42f4ce22-6f10-806c-bc25-f09be22a62ac" dir="ltr"><td id="\?UB" class="">中文水果名稱</td><td id="|ub`" class="">28–34 pt</td><td id="I][M" class="">手寫、自然、略粗</td></tr><tr id="42f4ce22-6f10-8099-9b6a-de9639b515a3" dir="ltr"><td id="\?UB" class="">月份數字</td><td id="|ub`" class="">26–32 pt</td><td id="I][M" class="">粗筆畫、手寫感</td></tr><tr id="42f4ce22-6f10-8099-9a4c-dca7f4d276b5" dir="ltr"><td id="\?UB" class="">英文水果名稱</td><td id="|ub`" class="">30–40 pt</td><td id="I][M" class="">大型粗體大寫</td></tr><tr id="42f4ce22-6f10-8053-8839-fd4f9c9e9e1f" dir="ltr"><td id="\?UB" class="">料理名稱</td><td id="|ub`" class="">18–23 pt</td><td id="I][M" class="">手寫、略粗</td></tr><tr id="42f4ce22-6f10-801d-806a-f32219cef5f8" dir="ltr"><td id="\?UB" class="">水果資訊標題</td><td id="|ub`" class="">12–14 pt</td><td id="I][M" class="">手寫、粗體</td></tr><tr id="42f4ce22-6f10-808a-8e67-c387dc1839b7" dir="ltr"><td id="\?UB" class="">料理特色標題</td><td id="|ub`" class="">12–14 pt</td><td id="I][M" class="">手寫、粗體</td></tr><tr id="42f4ce22-6f10-802d-9416-c573af792109" dir="ltr"><td id="\?UB" class="">水果資訊內文</td><td id="|ub`" class="">9.5–11 pt</td><td id="I][M" class="">自然、清楚的手寫體</td></tr><tr id="42f4ce22-6f10-804f-8e6e-ef445a734e3e" dir="ltr"><td id="\?UB" class="">料理特色內文</td><td id="|ub`" class="">9–10.5 pt</td><td id="I][M" class="">自然、清楚的手寫體</td></tr><tr id="42f4ce22-6f10-8023-8d3a-d5a15a6dbd9a" dir="ltr"><td id="\?UB" class="">英文月份</td><td id="|ub`" class="">8–9 pt</td><td id="I][M" class="">簡潔、小型大寫</td></tr><tr id="42f4ce22-6f10-80e5-baa2-f20f219e4fd8" dir="ltr"><td id="\?UB" class="">日期與星期</td><td id="|ub`" class="">8–10 pt</td><td id="I][M" class="">清楚易讀</td></tr></tbody></table><p id="42f4ce22-6f10-802b-ba6e-ffbd26ab7664" class="" dir="auto">字級為初步參考，實際排版時依字體特性及可讀性調整。</p><p id="42f4ce22-6f10-80bd-8bb0-ef9b13e7da45" class="" dir="auto"><strong>字體使用原則：</strong></p><ul id="42f4ce22-6f10-8036-bf21-d4d44931e92d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文標題：具有手寫感。</li></ul><ul id="42f4ce22-6f10-8097-94bf-f03fa0c50bdb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文內文：筆畫清楚，避免影響閱讀。</li></ul><ul id="42f4ce22-6f10-80dc-a7be-e9312a0ae5b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">水果英文：保留大型粗體大寫的視覺特色。</li></ul><ul id="42f4ce22-6f10-80da-a733-cb195f51ac87" class="bulleted-list" dir="auto"><li style="list-style-type:disc">英文月份：小型、簡潔，作為輔助資訊。</li></ul><ul id="42f4ce22-6f10-801d-ab2b-edc2f461690e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免使用過多不同字體，維持整體一致性。</li></ul><h3 id="42f4ce22-6f10-80e0-a40d-c1c859ed89c7" class="" dir="auto">4. 插畫規範</h3><ul id="42f4ce22-6f10-8097-98de-dd68f8ba0915" class="bulleted-list" dir="auto"><li style="list-style-type:disc">沿用草莓頁的手繪風格。</li></ul><ul id="42f4ce22-6f10-8099-9f2b-d4cbe192e92f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以色鉛筆、淡水彩質感為主。</li></ul><ul id="42f4ce22-6f10-8080-9f4f-cd710c97fee0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留自然的線條與輕微紙張質感。</li></ul><ul id="42f4ce22-6f10-80da-bafe-f6e2160e2dbd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">水果及料理需容易辨識。</li></ul><ul id="42f4ce22-6f10-80a0-b0d3-d989df700990" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以搭配少量水果本身的插畫作為裝飾。</li></ul><ul id="42f4ce22-6f10-802e-a6a0-f49e7324f7a4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不添加花朵、枝葉等額外花草裝飾。</li></ul><ul id="42f4ce22-6f10-806f-b2cf-e9f94b87b207" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不要讓裝飾圖案搶過主要料理插畫。</li></ul><h3 id="42f4ce22-6f10-8079-ad0b-c9b82dc7a544" class="" dir="auto">5. 裝訂與安全範圍</h3><ul id="42f4ce22-6f10-8012-a504-efaa1d59c976" class="bulleted-list" dir="auto"><li style="list-style-type:disc">左側預留約12–15 mm的裝訂安全空間，最後依實際活頁環與打孔尺寸確認。</li></ul><ul id="42f4ce22-6f10-80c4-af6f-cf06d1ed41f7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不需要繪製裝訂孔圖案。</li></ul><ul id="42f4ce22-6f10-80b1-b155-f420b1676406" class="bulleted-list" dir="auto"><li style="list-style-type:disc">重要文字、日期及主要插畫避開裝訂區。</li></ul><ul id="42f4ce22-6f10-8059-9ffe-d77eab5d6f9c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">正反面都需保留一致的安全範圍。</li></ul><hr id="42f4ce22-6f10-8015-bad0-f400e3914edf" dir="auto"/><h2 id="42f4ce22-6f10-80b8-94ba-fbf47774afe9" class="" dir="auto">四、背面設計規劃</h2><p id="42f4ce22-6f10-8022-9e2c-cda279cfd50e" class="" dir="auto">背面以月曆的實用功能為主，與正面保持相同的色彩及視覺風格。</p><h3 id="42f4ce22-6f10-8041-8534-f2255bfd4ff1" class="" dir="auto">版面配置</h3><p id="42f4ce22-6f10-809b-add9-f031875e2ec2" class="" dir="auto"><strong>（1）上方月份標示</strong></p><ul id="42f4ce22-6f10-8016-9edb-d0d9704ef944" class="bulleted-list" dir="auto"><li style="list-style-type:disc">放置英文月份及年份。</li></ul><ul id="42f4ce22-6f10-806a-9f3e-c7b8119cfb80" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以搭配小型水果插畫。</li></ul><ul id="42f4ce22-6f10-80ab-b663-f2c3f637fc6a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不需要過多裝飾。</li></ul><p id="42f4ce22-6f10-8064-b634-e74e4b37930a" class="" dir="auto"><strong>（2）中央日期表格</strong></p><ul id="42f4ce22-6f10-8055-bcd7-df7c4ffc0e21" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將日期表格放大。</li></ul><ul id="42f4ce22-6f10-80ec-a4b2-cacdf4ca4e4b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每週以星期日到星期六排列。</li></ul><ul id="42f4ce22-6f10-80fa-a2df-c26644e09b66" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日期格保留足夠空間，方便閱讀及書寫。</li></ul><ul id="42f4ce22-6f10-807f-b46e-d535650cabdd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用淡色線條或簡單區隔。</li></ul><p id="42f4ce22-6f10-80a6-b4d7-d76d2a06e96b" class="" dir="auto"><strong>（3）下方 NOTE 區域</strong></p><ul id="42f4ce22-6f10-8028-a085-e9a914f43af8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">預留較大的空白書寫空間。</li></ul><ul id="42f4ce22-6f10-80f6-9358-d04a79a5f08c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以加入 NOTE 標題及少量水果圖案。</li></ul><ul id="42f4ce22-6f10-80fa-a42c-c77d0f3ffcfd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不要讓裝飾影響實際書寫功能。</li></ul><h3 id="42f4ce22-6f10-803b-bc85-c99c467523a0" class="" dir="auto">背面設計原則</h3><ul id="42f4ce22-6f10-80aa-bd57-ed404a391b53" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以米白色為主要背景。</li></ul><ul id="42f4ce22-6f10-80a3-b6ee-e3e95c82426d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">延續正面的低飽和度配色。</li></ul><ul id="42f4ce22-6f10-809e-9341-fabc0a20c46f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日期表格比正面大。</li></ul><ul id="42f4ce22-6f10-8026-927a-cade89d901f9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留足夠的留白。</li></ul><ul id="42f4ce22-6f10-80a8-8a44-dcfed6999593" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免過度裝飾，強調實用性。</li></ul><hr id="42f4ce22-6f10-8053-8be8-d67734fb62c4" dir="auto"/><h2 id="42f4ce22-6f10-80f7-870f-d1f9ef286d9b" class="" dir="auto">五、12個月份的水果料理內容</h2><p id="42f4ce22-6f10-806b-90a4-d78fec45c9b7" class="" dir="auto">以下保留原先規劃的12種水果及料理，不因月份更換而調整主題。</p><h3 id="42f4ce22-6f10-80e7-a7f3-e8820b2f7228" class="" dir="auto">01｜January｜草莓</h3><p id="42f4ce22-6f10-8041-9256-fe7401a4bea3" class="" dir="auto"><strong>水果資訊</strong></p><ul id="42f4ce22-6f10-80a8-82d4-e3cbebec4899" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品種：香水草莓、豐香草莓（桃園1號）、紅冠草莓（桃園4號）等</li></ul><ul id="42f4ce22-6f10-8056-a18e-f15ddcf57ed0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">產地：苗栗大湖為主</li></ul><p id="42f4ce22-6f10-8045-80d5-cd618ad12a9a" class="" dir="auto"><strong>水果料理：草莓三明治</strong></p><p id="42f4ce22-6f10-80f7-bad2-f91f8c81b5ae" class="" dir="auto"><strong>料理特色：</strong></p><p id="42f4ce22-6f10-805c-90c7-f4fa83e09449" class="" dir="auto">以柔軟的吐司夾入鮮奶油與新鮮草莓，味覺上微酸的草莓與香甜的鮮奶油相互搭配，加上草莓排列出的漂亮剖面，為兼具美味與視覺特色的甜點。</p><p id="42f4ce22-6f10-8020-aada-e8c75ccb675b" class="" dir="auto"><strong>插畫方向：</strong></p><ul id="42f4ce22-6f10-8047-bc96-e62ef86aa887" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中央呈現切開的草莓三明治。</li></ul><ul id="42f4ce22-6f10-8026-b7ce-d8f579fbe2cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以草莓排列出的剖面作為視覺重點。</li></ul><ul id="42f4ce22-6f10-8043-a06c-dc354928ba2e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用柔霧粉紅色作為主色調。</li></ul><h3 id="42f4ce22-6f10-804a-aae8-f7d0be0153bc" class="" dir="auto">02｜February｜柑橘</h3><p id="42f4ce22-6f10-8088-af1f-c46fc7ba98c3" class="" dir="auto"><strong>水果資訊</strong></p><ul id="42f4ce22-6f10-8078-ae33-e14f1fa16351" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品種：桶柑、茂谷柑</li></ul><ul id="42f4ce22-6f10-8075-b601-e09563a3df69" class="bulleted-list" dir="auto"><li style="list-style-type:disc">產地：中南部</li></ul><p id="42f4ce22-6f10-80ab-adb9-cc095911e34b" class="" dir="auto"><strong>水果料理：橘香雞腿排</strong></p><p id="42f4ce22-6f10-800b-b6f7-deb2fa4b5629" class="" dir="auto"><strong>料理特色：</strong></p><p id="42f4ce22-6f10-8011-aca6-e91b05a93ec7" class="" dir="auto">主要以煎至金黃雞腿排，加入調好的柑橘醬汁燒煮，使醬汁濃縮並附著在雞肉表面，柑橘酸甜的滋味為雞肉增添清爽的果香。</p><p id="42f4ce22-6f10-8014-973d-fe706ef61a92" class="" dir="auto"><strong>插畫方向：</strong></p><ul id="42f4ce22-6f10-8016-a6df-c541b5a5c77f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以金黃雞腿排搭配柑橘醬汁作為主視覺。</li></ul><ul id="42f4ce22-6f10-804b-91d4-dc2434f0d300" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以搭配切開的柑橘。</li></ul><ul id="42f4ce22-6f10-8042-9ff4-d4f70b518996" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用淡奶油橘色。</li></ul><h3 id="42f4ce22-6f10-8084-adab-f88f51d10925" class="" dir="auto">03｜March｜枇杷</h3><p id="42f4ce22-6f10-802f-af19-cf7ada89c836" class="" dir="auto"><strong>水果資訊</strong></p><ul id="42f4ce22-6f10-807c-83a1-dbdb561136ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品種：茂木枇杷、金鑲白玉（台農1號）</li></ul><ul id="42f4ce22-6f10-8017-b11f-f979d7098b7a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">產地：台中、南投</li></ul><p id="42f4ce22-6f10-80df-b5bb-d64306514606" class="" dir="auto"><strong>水果料理：冰糖枇杷銀耳湯</strong></p><p id="42f4ce22-6f10-8090-92a8-ffb63d54190e" class="" dir="auto"><strong>料理特色：</strong></p><p id="42f4ce22-6f10-80ec-ab71-cafd4e736e53" class="" dir="auto">銀耳泡發後與冰糖、紅棗一起燉煮，再加入去皮去籽的枇杷果肉稍微燉煮。銀耳的滑嫩口感搭配枇杷的清甜，形成一道清爽的養生甜湯。</p><p id="42f4ce22-6f10-800b-8a79-db6ef38dddab" class="" dir="auto"><strong>插畫方向：</strong></p><ul id="42f4ce22-6f10-80a0-ac20-e0f4aea82d67" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以一碗枇杷銀耳湯作為主視覺。</li></ul><ul id="42f4ce22-6f10-804a-b2db-de6a2664df83" class="bulleted-list" dir="auto"><li style="list-style-type:disc">搭配新鮮枇杷果實及剖面。</li></ul><ul id="42f4ce22-6f10-80b2-94d8-ed5b9446f986" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用蜜桃米黃色。</li></ul><h3 id="42f4ce22-6f10-80d0-8abb-f94004d7f255" class="" dir="auto">04｜April｜鳳梨</h3><p id="42f4ce22-6f10-80ee-9e86-c8a3c0eee411" class="" dir="auto"><strong>水果資訊</strong></p><ul id="42f4ce22-6f10-80a9-9d0d-d351018eb0ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品種：金鑽鳳梨、牛奶鳳梨</li></ul><ul id="42f4ce22-6f10-806a-bb08-fca564c383d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">產地：中南部，台南關廟為重要產地</li></ul><p id="42f4ce22-6f10-805d-b0ae-e2f5fece327f" class="" dir="auto"><strong>水果料理：鳳梨酥</strong></p><p id="42f4ce22-6f10-80ce-9041-cff03572655b" class="" dir="auto"><strong>料理特色：</strong></p><p id="42f4ce22-6f10-80ab-8b55-da9489a5afc5" class="" dir="auto">以麵粉、奶油搭配冬瓜、鳳梨內餡製作而成的傳統糕點，口感香酥鬆軟、風味酸甜，是台灣具代表性的特產之一。</p><p id="42f4ce22-6f10-8065-9424-cc4162810f79" class="" dir="auto"><strong>插畫方向：</strong></p><ul id="42f4ce22-6f10-80b2-a617-f11d480c6230" class="bulleted-list" dir="auto"><li style="list-style-type:disc">呈現數個鳳梨酥，可以搭配剖面展示內餡。</li></ul><ul id="42f4ce22-6f10-80ae-9945-c1952976267d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">搭配鳳梨果實。</li></ul><ul id="42f4ce22-6f10-80fa-9ee2-f53c4543c386" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用淡鳳梨黃色。</li></ul><h3 id="42f4ce22-6f10-8028-b820-d6c8e1ad8580" class="" dir="auto">05｜May｜荔枝</h3><p id="42f4ce22-6f10-8073-bd07-f781be458c71" class="" dir="auto"><strong>水果資訊</strong></p><ul id="42f4ce22-6f10-80eb-9a57-dfa1016887bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品種：黑葉、玉荷包</li></ul><ul id="42f4ce22-6f10-80ec-895f-f3b88af27086" class="bulleted-list" dir="auto"><li style="list-style-type:disc">產地：中南部，高雄產地最大</li></ul><p id="42f4ce22-6f10-8049-839e-e9c5d84443b1" class="" dir="auto"><strong>水果料理：荔枝蒟蒻</strong></p><p id="42f4ce22-6f10-8024-b1cd-e8004f4f074c" class="" dir="auto"><strong>料理特色：</strong></p><p id="42f4ce22-6f10-8007-aaec-c5ac357ab4d3" class="" dir="auto">台灣荔枝的清甜果香搭配蒟蒻的Q彈口感，是一款清爽無負擔的小零食。</p><p id="42f4ce22-6f10-8037-8ebd-f2f88980b4d1" class="" dir="auto"><strong>插畫方向：</strong></p><ul id="42f4ce22-6f10-807c-bab9-c3dbabd1c4ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">呈現荔枝蒟蒻的透明、Q彈質感。</li></ul><ul id="42f4ce22-6f10-8013-a145-dc987a8804cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">搭配帶殼荔枝與剝開的果肉。</li></ul><ul id="42f4ce22-6f10-8045-bb02-c5767a9941df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用淡荔枝粉色。</li></ul><h3 id="42f4ce22-6f10-801b-b8d0-f350dbe98922" class="" dir="auto">06｜June｜西瓜</h3><p id="42f4ce22-6f10-806d-8a7b-e3d87f3cff03" class="" dir="auto"><strong>水果資訊</strong></p><ul id="42f4ce22-6f10-80fa-9a13-e59a420f7110" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品種：華寶、甜美人</li></ul><ul id="42f4ce22-6f10-80e5-bc6f-e1faeef08823" class="bulleted-list" dir="auto"><li style="list-style-type:disc">產地：花蓮、雲林</li></ul><p id="42f4ce22-6f10-80ed-83cb-f67b7997da3f" class="" dir="auto"><strong>水果料理：西瓜冰沙</strong></p><p id="42f4ce22-6f10-80c9-8bf2-d3569edc0e66" class="" dir="auto"><strong>料理特色：</strong></p><p id="42f4ce22-6f10-80b8-baa5-c13ee0b4e939" class="" dir="auto">將西瓜去皮、去籽並切成小塊，與冰塊一起放入果汁機攪打，是一款炎炎夏日的消暑飲品。</p><p id="42f4ce22-6f10-806a-b5fc-c48120b27476" class="" dir="auto"><strong>插畫方向：</strong></p><ul id="42f4ce22-6f10-804d-baf1-d03f90cdcb41" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以一杯西瓜冰沙作為主視覺。</li></ul><ul id="42f4ce22-6f10-801f-9d58-d7e7a534ea7a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">搭配西瓜切片。</li></ul><ul id="42f4ce22-6f10-8084-bfb1-e6565f8df9f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用柔和瓜綠色。</li></ul><h3 id="42f4ce22-6f10-80cb-8747-feb66e72ef53" class="" dir="auto">07｜July｜芒果</h3><p id="42f4ce22-6f10-8096-9b37-e72b22d2b009" class="" dir="auto"><strong>水果資訊</strong></p><ul id="42f4ce22-6f10-809d-ba0b-c69d5773921f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品種：愛文、金煌</li></ul><ul id="42f4ce22-6f10-80c2-af54-d7dfeee735f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">產地：南部，台南玉井</li></ul><p id="42f4ce22-6f10-8044-8b7c-e9291b023b40" class="" dir="auto"><strong>水果料理：芒果冰</strong></p><p id="42f4ce22-6f10-8024-bb9c-e7243862be7f" class="" dir="auto"><strong>料理特色：</strong></p><p id="42f4ce22-6f10-8082-962b-ec92fe97e3c8" class="" dir="auto">將新鮮的芒果切丁覆蓋在傳統剉冰上，並淋上煉乳與加入配料，為台灣夏季具代表性的冰品之一，吸引許多觀光客。</p><p id="42f4ce22-6f10-80de-ae1f-d933d2979d4b" class="" dir="auto"><strong>插畫方向：</strong></p><ul id="42f4ce22-6f10-8045-ad2f-e373633de641" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以一碗芒果冰作為主視覺。</li></ul><ul id="42f4ce22-6f10-8001-81a0-d0297054ac33" class="bulleted-list" dir="auto"><li style="list-style-type:disc">呈現芒果切丁、剉冰及煉乳。</li></ul><ul id="42f4ce22-6f10-806b-a3ef-f814e9602549" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用淡芒果黃色。</li></ul><h3 id="42f4ce22-6f10-80f5-b758-c3e6d824b827" class="" dir="auto">08｜August｜酪梨</h3><p id="42f4ce22-6f10-800d-a300-f822eae23c6c" class="" dir="auto"><strong>水果資訊</strong></p><ul id="42f4ce22-6f10-8018-aea9-c0f7fedf14d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品種：黑美人、嘉選2號</li></ul><ul id="42f4ce22-6f10-8066-ae63-f4d2e2b6d069" class="bulleted-list" dir="auto"><li style="list-style-type:disc">產地：台南、嘉義</li></ul><p id="42f4ce22-6f10-802d-af3f-df3d30190f7b" class="" dir="auto"><strong>水果料理：酪梨牛奶</strong></p><p id="42f4ce22-6f10-80db-bb4b-d928a0c237d3" class="" dir="auto"><strong>料理特色：</strong></p><p id="42f4ce22-6f10-8003-b3f1-fa72345daa71" class="" dir="auto">以酪梨本身具有綿密、滑順的質地，加入牛奶後能呈現濃厚口感，不僅好喝，也富有營養價值，成為相當受歡迎的飲品。</p><p id="42f4ce22-6f10-80d4-a037-d4aa8c44e78e" class="" dir="auto"><strong>插畫方向：</strong></p><ul id="42f4ce22-6f10-807b-9804-e6779c5717d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以一杯酪梨牛奶作為主視覺。</li></ul><ul id="42f4ce22-6f10-80f8-99d2-c8a4684aa4f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">搭配酪梨剖面及果核。</li></ul><ul id="42f4ce22-6f10-80d4-86d5-d44894cc65cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用灰調酪梨綠。</li></ul><h3 id="42f4ce22-6f10-802f-a163-dae73765bbe0" class="" dir="auto">09｜September｜柚子</h3><p id="42f4ce22-6f10-8079-a229-cf814241b680" class="" dir="auto"><strong>水果資訊</strong></p><ul id="42f4ce22-6f10-80ad-b7f5-d92262549abc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品種：麻豆文旦、麻豆白柚、麻豆紅柚</li></ul><ul id="42f4ce22-6f10-800f-b019-f32149d8b507" class="bulleted-list" dir="auto"><li style="list-style-type:disc">產地：台南麻豆、花蓮</li></ul><p id="42f4ce22-6f10-80f0-8546-c24dc17a78c0" class="" dir="auto"><strong>水果料理：柚子蝦沙拉</strong></p><p id="42f4ce22-6f10-80b2-bc80-fe4ec4192592" class="" dir="auto"><strong>料理特色：</strong></p><p id="42f4ce22-6f10-80f1-b6f3-dee66ea49574" class="" dir="auto">將柚子果肉剝成小塊，搭配蝦仁、洋蔥、香菜、花生，再淋上魚露、檸檬汁與辣椒調製的醬汁。柚子的清甜與醬汁的酸辣相互融合，形成豐富的味覺層次。</p><p id="42f4ce22-6f10-8062-a6c5-c662c1d6dbe4" class="" dir="auto"><strong>插畫方向：</strong></p><ul id="42f4ce22-6f10-8018-bee2-e2de4fb06163" class="bulleted-list" dir="auto"><li style="list-style-type:disc">呈現一盤柚子蝦沙拉。</li></ul><ul id="42f4ce22-6f10-808a-9ee6-c12b2b3c836e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">搭配柚子果肉、蝦仁及剖開的柚子。</li></ul><ul id="42f4ce22-6f10-8089-a324-d37fcec7be10" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用淡柚子黃綠色。</li></ul><h3 id="42f4ce22-6f10-8079-9865-ebfca2513d7a" class="" dir="auto">10｜October｜柿子</h3><p id="42f4ce22-6f10-8041-b90e-c964572df5a7" class="" dir="auto"><strong>水果資訊</strong></p><ul id="42f4ce22-6f10-8052-92f0-cb4bd233cc18" class="bulleted-list" dir="auto"><li style="list-style-type:disc">甜柿：富有、次郎</li></ul><ul id="42f4ce22-6f10-8098-a290-e73de0a58c5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">澀柿：牛心柿、石柿</li></ul><ul id="42f4ce22-6f10-80ae-bf9b-dec1c01c4fe1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">產地：台中、苗栗、嘉義</li></ul><p id="42f4ce22-6f10-801f-9316-eacc5ae5b724" class="" dir="auto"><strong>水果料理：柿餅</strong></p><p id="42f4ce22-6f10-80f5-b4e4-e7c709c9b31e" class="" dir="auto"><strong>料理特色：</strong></p><p id="42f4ce22-6f10-8027-80da-c5ed3b8cb725" class="" dir="auto">將柿子去皮，再經過日曬、乾燥及人工捻壓，使果肉逐漸脫水、變得柔軟濃甜。新竹新埔利用當地秋季的風與陽光製作柿餅，形成具有地方特色的柿餅文化。</p><p id="42f4ce22-6f10-807e-8dd3-edd216dd4533" class="" dir="auto"><strong>插畫方向：</strong></p><ul id="42f4ce22-6f10-80ce-8239-eb0eea2eb75b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">呈現柿餅及新鮮柿子。</li></ul><ul id="42f4ce22-6f10-801b-b0cd-dd82add02b16" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以利用柿餅的排列增加畫面層次。</li></ul><ul id="42f4ce22-6f10-808e-bf9e-f45ddd5aae1c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用柔霧柿橘色。</li></ul><h3 id="42f4ce22-6f10-80bf-b3a3-f6be8226ac12" class="" dir="auto">11｜November｜葡萄</h3><p id="42f4ce22-6f10-8086-b464-e8652841eb7d" class="" dir="auto"><strong>水果資訊</strong></p><ul id="42f4ce22-6f10-8064-9afb-cc49f164520e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品種：巨峰、蜜紅</li></ul><ul id="42f4ce22-6f10-806b-84c1-ec5063643d77" class="bulleted-list" dir="auto"><li style="list-style-type:disc">產地：彰化、台中、苗栗</li></ul><p id="42f4ce22-6f10-8002-b76f-c70a9965c731" class="" dir="auto"><strong>水果料理：葡萄塔</strong></p><p id="42f4ce22-6f10-802f-a944-d4f52856fdf6" class="" dir="auto"><strong>料理特色：</strong></p><p id="42f4ce22-6f10-8064-8779-e5b8d539ecdb" class="" dir="auto">以酥脆的外殼塔皮，內部填入滑順的卡士達醬，最後排列滿滿的葡萄。讓果香與奶香相互搭配，視覺與味覺皆為亮點的一款甜品。</p><p id="42f4ce22-6f10-806b-a67c-c9885372be55" class="" dir="auto"><strong>插畫方向：</strong></p><ul id="42f4ce22-6f10-8068-8989-feca1e3a253b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以葡萄塔作為主視覺。</li></ul><ul id="42f4ce22-6f10-804f-a0c9-cc4788f76d8a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">呈現塔皮、卡士達醬及葡萄排列。</li></ul><ul id="42f4ce22-6f10-80ec-95c9-deb6eded2008" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用淡葡萄紫色。</li></ul><h3 id="42f4ce22-6f10-80c6-b285-cb02b5fd78f6" class="" dir="auto">12｜December｜小番茄</h3><p id="42f4ce22-6f10-801b-9227-d0e12e9a9dd1" class="" dir="auto"><strong>水果資訊</strong></p><ul id="42f4ce22-6f10-8048-bae9-dee516a64701" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品種：玉女、聖女</li></ul><ul id="42f4ce22-6f10-806f-8d40-c0fb324694a9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">產地：嘉義、台南</li></ul><p id="42f4ce22-6f10-8052-8004-d3196a6ef550" class="" dir="auto"><strong>水果料理：醃製小番茄</strong></p><p id="42f4ce22-6f10-80ea-b299-f67f2d92723a" class="" dir="auto"><strong>料理特色：</strong></p><p id="42f4ce22-6f10-8025-a27f-e3fdb8dcf56e" class="" dir="auto">將小番茄洗淨，在表面劃十字並以熱水稍微汆燙，方便去除外皮。接著泡入梅子糖汁，冷藏一段時間，為酸甜開胃的小點心。</p><p id="42f4ce22-6f10-8016-b627-fd5753fe1770" class="" dir="auto"><strong>插畫方向：</strong></p><ul id="42f4ce22-6f10-808c-b8b7-f84dd5b74535" class="bulleted-list" dir="auto"><li style="list-style-type:disc">呈現玻璃罐中的醃製小番茄。</li></ul><ul id="42f4ce22-6f10-8046-8b90-ea303a3dcad7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">搭配新鮮小番茄。</li></ul><ul id="42f4ce22-6f10-809b-bd0d-faa280c9f806" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用柔霧番茄紅。</li></ul><hr id="42f4ce22-6f10-8095-bfb2-d152b1ea3b4e" dir="auto"/><h2 id="42f4ce22-6f10-8025-bd2b-ef083ce2013a" class="" dir="auto">六、2027年日期校正規範</h2><p id="42f4ce22-6f10-80ef-8a7a-ddb9d189dd18" class="" dir="auto">所有月份的日期都必須依照2027年實際日曆製作。</p><ul id="42f4ce22-6f10-809d-b192-ca133bf0f46c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">星期排列：星期日、一、二、三、四、五、六。</li></ul><ul id="42f4ce22-6f10-806c-b116-c87f6293a7b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">正面使用小型月曆。</li></ul><ul id="42f4ce22-6f10-8039-a2b3-f65174c8c4d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">背面使用放大的日期表格。</li></ul><ul id="42f4ce22-6f10-80e6-b501-c72efd4e8be8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每個月份需確認第一天的星期位置、當月天數及最後一天的星期位置。</li></ul><ul id="42f4ce22-6f10-8070-bd61-f34e8e33df61" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日期應使用排版軟體重新輸入，不直接依賴AI生成圖片中的日期文字。</li></ul><p id="42f4ce22-6f10-80dd-911b-ee05ba7100d2" class="" dir="auto"><strong>2027年1月校正資訊：</strong></p><ul id="42f4ce22-6f10-80c7-8b14-ca15602ffc82" class="bulleted-list" dir="auto"><li style="list-style-type:disc">1月1日：星期五</li></ul><ul id="42f4ce22-6f10-8072-bb7d-d01e57507cde" class="bulleted-list" dir="auto"><li style="list-style-type:disc">1月31日：星期日</li></ul><ul id="42f4ce22-6f10-80c9-b35f-f9a8f2377147" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日期表格需要6個橫列（包含跨月空格）。</li></ul><p id="42f4ce22-6f10-805a-97c2-fcd39d656f60" class="" dir="auto"><strong>重要提醒：</strong> 先前生成的部分月份示意圖曾出現日期錯誤，因此不能直接作為正式日期依據。正式定稿前，12個月份都需要逐一校正。</p><hr id="42f4ce22-6f10-805d-be19-e2ac2d049a18" dir="auto"/><h2 id="42f4ce22-6f10-80f6-8d11-d6a427701cc9" class="" dir="auto">七、後續圖像生成規範</h2><h3 id="42f4ce22-6f10-8095-a6ed-c66256403187" class="" dir="auto">1. 生成方式</h3><ul id="42f4ce22-6f10-80af-851c-c4269cafaa7e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每個月份必須獨立生成一張圖片。</li></ul><ul id="42f4ce22-6f10-8095-afa6-c0cff5114663" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不要將多個月份合併成一張拼貼圖。</li></ul><ul id="42f4ce22-6f10-80b5-b4c8-c386783f0022" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每張圖片均以A5直式構圖為基礎。</li></ul><ul id="42f4ce22-6f10-80fe-856c-ca97c4a0e7d4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每次只處理一個月份，方便檢查與修改。</li></ul><h3 id="42f4ce22-6f10-8039-9cfc-daab9aba6ee8" class="" dir="auto">2. 固定參考風格</h3><p id="42f4ce22-6f10-80f9-b650-ce6a1c200f03" class="" dir="auto">以已選定的1月草莓桌曆原版作為主要視覺參考。</p><p id="42f4ce22-6f10-8093-bd54-e83ca4d5dc33" class="" dir="auto"><strong>必須保留：</strong></p><ul id="42f4ce22-6f10-802e-b5ac-d245e1c24215" class="bulleted-list" dir="auto"><li style="list-style-type:disc">上方粉色、下方米白色的分區概念。</li></ul><ul id="42f4ce22-6f10-8054-9da2-c1f8224d2f1c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大型英文水果名稱作為背景。</li></ul><ul id="42f4ce22-6f10-80b6-91a4-e03535d9b66f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文水果名稱作為主要標題。</li></ul><ul id="42f4ce22-6f10-804f-88f7-c79d3761a4fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">左側水果資訊。</li></ul><ul id="42f4ce22-6f10-8063-aba3-f5a697c323ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中央偏右的大型料理插畫。</li></ul><ul id="42f4ce22-6f10-8092-bc67-c85787b12924" class="bulleted-list" dir="auto"><li style="list-style-type:disc">右側直排料理名稱。</li></ul><ul id="42f4ce22-6f10-80a0-b6fa-cee9f638617f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">插畫下方一整排料理特色。</li></ul><ul id="42f4ce22-6f10-80b2-9eb6-fbb0f7445551" class="bulleted-list" dir="auto"><li style="list-style-type:disc">下方左側「月份數字／英文月份」。</li></ul><ul id="42f4ce22-6f10-809d-ba5c-c6d40f75da2f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">下方右側小型日期表格。</li></ul><ul id="42f4ce22-6f10-80f1-8d08-c9f1d7bd3db6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">隨性、自然的日系手寫食譜字體。</li></ul><ul id="42f4ce22-6f10-80ef-bf0b-e6a2e6aae0fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">低飽和度水果主色。</li></ul><ul id="42f4ce22-6f10-8000-8306-ca80c8555e98" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色鉛筆及淡水彩手繪質感。</li></ul><p id="42f4ce22-6f10-8085-8a12-ea709dfaa542" class="" dir="auto"><strong>避免出現：</strong></p><ul id="42f4ce22-6f10-807d-8f17-f0ff8449784e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">裝訂孔圖案。</li></ul><ul id="42f4ce22-6f10-806d-b0ce-e864d8943ac6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">花朵、花草等額外裝飾。</li></ul><ul id="42f4ce22-6f10-80ba-a801-c2d74e4f96d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">過多背景圖案。</li></ul><ul id="42f4ce22-6f10-805d-98d2-c12aa7f6c962" class="bulleted-list" dir="auto"><li style="list-style-type:disc">過度鮮豔的色彩。</li></ul><ul id="42f4ce22-6f10-8046-af56-f6638b2cad03" class="bulleted-list" dir="auto"><li style="list-style-type:disc">重複的月份標示。</li></ul><ul id="42f4ce22-6f10-8001-9e09-c4bb65e73cf9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">過度擁擠的文字。</li></ul><ul id="42f4ce22-6f10-80fe-827e-cd67cc7880ee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">多個月份拼貼在同一張圖。</li></ul><h3 id="42f4ce22-6f10-8081-93ae-e155e89c847e" class="" dir="auto">3. 插畫位置</h3><p id="42f4ce22-6f10-8007-9ad5-e28c0d1e7cab" class="" dir="auto">水果與料理插畫的位置大致一致，以中央偏右為主要區域，但可以依料理形狀微調。</p><p id="42f4ce22-6f10-804b-a5a9-d65f3f5495c1" class="" dir="auto">例如：</p><ul id="42f4ce22-6f10-807c-b3a0-d1fab4f30a62" class="bulleted-list" dir="auto"><li style="list-style-type:disc">湯品、飲料：以碗或杯子作為直向主體。</li></ul><ul id="42f4ce22-6f10-80c6-a8f8-c9d27b8486d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鳳梨酥、葡萄塔：可以橫向或堆疊呈現。</li></ul><ul id="42f4ce22-6f10-8020-82c1-f9ebf73db5ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">芒果冰、柚子蝦沙拉：以碗盤作為主要構圖。</li></ul><ul id="42f4ce22-6f10-808d-8962-c92e35430dea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">醃製小番茄：可以玻璃罐作為主要視覺。</li></ul><hr id="42f4ce22-6f10-80e2-bf06-f8b3ccc147db" dir="auto"/><h2 id="42f4ce22-6f10-80c9-903d-d59c28667422" class="" dir="auto">八、目前已確定的設計決策</h2><table id="42f4ce22-6f10-8064-9fcc-dcac1721efe8" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42f4ce22-6f10-807a-bc4f-de73cdde7f09" dir="ltr"><th id="&gt;]H&gt;" class="simple-table-header-color simple-table-header">項目</th><th id="yrHE" class="simple-table-header-color simple-table-header">最終方向</th></tr></thead><tbody><tr id="42f4ce22-6f10-803f-8fbb-f939b63e6db6" dir="ltr"><td id="&gt;]H&gt;" class="">尺寸</td><td id="yrHE" class="">A5直式</td></tr><tr id="42f4ce22-6f10-80ac-bd4b-e5d9ac3e26ad" dir="ltr"><td id="&gt;]H&gt;" class="">裝訂</td><td id="yrHE" class="">左側活頁裝訂</td></tr><tr id="42f4ce22-6f10-803b-acba-d31e1666a8b4" dir="ltr"><td id="&gt;]H&gt;" class="">裝訂圖案</td><td id="yrHE" class="">不需要畫出孔洞</td></tr><tr id="42f4ce22-6f10-80a3-bfa7-ec82ac2483fd" dir="ltr"><td id="&gt;]H&gt;" class="">版面</td><td id="yrHE" class="">正反雙面</td></tr><tr id="42f4ce22-6f10-80c4-81e9-fbf8d16c3b88" dir="ltr"><td id="&gt;]H&gt;" class="">正面配色</td><td id="yrHE" class="">上方水果色、下方米白色</td></tr><tr id="42f4ce22-6f10-80d8-8f58-f32bcb09de39" dir="ltr"><td id="&gt;]H&gt;" class="">字體</td><td id="yrHE" class="">隨性、自然、日系手寫食譜風格</td></tr><tr id="42f4ce22-6f10-80bf-9fed-c66241ac00f5" dir="ltr"><td id="&gt;]H&gt;" class="">水果英文</td><td id="yrHE" class="">大型粗體大寫，作為背景</td></tr><tr id="42f4ce22-6f10-80a5-99f2-cf4e2672eca4" dir="ltr"><td id="&gt;]H&gt;" class="">中文標題</td><td id="yrHE" class="">手寫風格</td></tr><tr id="42f4ce22-6f10-806e-97ce-f0e175416791" dir="ltr"><td id="&gt;]H&gt;" class="">插畫</td><td id="yrHE" class="">色鉛筆、淡水彩手繪風格</td></tr><tr id="42f4ce22-6f10-80c5-923a-f84abbc823b6" dir="ltr"><td id="&gt;]H&gt;" class="">主色</td><td id="yrHE" class="">當月水果的低飽和度代表色</td></tr><tr id="42f4ce22-6f10-80ea-bcb6-f3ba3f542975" dir="ltr"><td id="&gt;]H&gt;" class="">正面日期</td><td id="yrHE" class="">維持原本左大右小的形式</td></tr><tr id="42f4ce22-6f10-80bb-97f3-f288aaad90ae" dir="ltr"><td id="&gt;]H&gt;" class="">月份標示</td><td id="yrHE" class="">只保留下方「01 / JANUARY」形式</td></tr><tr id="42f4ce22-6f10-8058-b5aa-eb609cddaaf5" dir="ltr"><td id="&gt;]H&gt;" class="">料理名稱</td><td id="yrHE" class="">右側直排為主要形式</td></tr><tr id="42f4ce22-6f10-80f4-94f6-e1a4ec932a50" dir="ltr"><td id="&gt;]H&gt;" class="">料理特色</td><td id="yrHE" class="">主插畫下方橫向一整排</td></tr><tr id="42f4ce22-6f10-801c-b504-e732d6bea248" dir="ltr"><td id="&gt;]H&gt;" class="">裝飾</td><td id="yrHE" class="">少量水果圖案，不加花草</td></tr><tr id="42f4ce22-6f10-803c-8b3f-fc24fddcc56c" dir="ltr"><td id="&gt;]H&gt;" class="">日期</td><td id="yrHE" class="">依2027年實際日曆校正</td></tr><tr id="42f4ce22-6f10-80e6-89be-cef0e47637c8" dir="ltr"><td id="&gt;]H&gt;" class="">圖像生成</td><td id="yrHE" class="">每個月份單張獨立生成</td></tr></tbody></table><hr id="42f4ce22-6f10-80f0-985b-db7f727c64ea" dir="auto"/><p id="42f4ce22-6f10-8056-8d1d-d3c3c3d587b4" class="" dir="auto"><strong>整體設計核心：</strong></p><p id="42f4ce22-6f10-8008-a7c4-de02a8534bec" class="" dir="auto">以台灣當季代表水果及延伸料理為內容，搭配低飽和度季節色彩、自然手寫字體與手繪料理插畫，呈現如同日系生活食譜雜誌般的溫暖風格。正面強調水果料理的視覺與知識介紹，背面則保留實際使用的日期與筆記空間，讓桌曆兼具收藏價值與生活實用性。</p><hr id="42f4ce22-6f10-80f9-83cf-c4adc9b69758" dir="auto"/><h1 id="42f4ce22-6f10-80a7-a338-c62c76b24b70" class="" dir="auto">生成圖卡</h1><p id="42f4ce22-6f10-8022-ae22-ef93e285676e" class="" dir="auto">
+</p><figure id="42f4ce22-6f10-8052-a317-ecb90ceb3561" class="image" data-notion-image="2027%E5%8F%B0%E7%81%A3%E6%B0%B4%E6%9E%9C%E6%A1%8C%E6%9B%86%E8%A8%AD%E8%A8%88%E6%8C%87%E5%8D%97.png" dir="ltr"><a href="2027%E5%8F%B0%E7%81%A3%E6%B0%B4%E6%9E%9C%E6%A1%8C%E6%9B%86%E8%A8%AD%E8%A8%88%E6%8C%87%E5%8D%97.png"><img style="width:703.9896240234375px" src="2027%E5%8F%B0%E7%81%A3%E6%B0%B4%E6%9E%9C%E6%A1%8C%E6%9B%86%E8%A8%AD%E8%A8%88%E6%8C%87%E5%8D%97.png"/></a></figure><hr id="42f4ce22-6f10-8099-ad88-e889cbc8032a" dir="auto"/><h1 id="42f4ce22-6f10-800f-8dfb-c8077c6a45b8" class="" dir="auto">原始對話連結</h1><p id="42f4ce22-6f10-8011-b690-d9b1e9366dc9" class="" dir="auto"><a href="https://chatgpt.com/share/6b165d57-0914-83ec-a9c2-988e527aa13d">https://chatgpt.com/share/6b165d57-0914-83ec-a9c2-988e527aa13d</a></p><hr id="42f4ce22-6f10-804b-b32d-cec69526b2d1" dir="auto"/><h1 id="42f4ce22-6f10-80e2-8a6f-ea3a22564918" class="" dir="auto">心得</h1><p id="42f4ce22-6f10-809f-8135-f9440fbe7ca5" class="" dir="auto">這次在與AI一起討論桌曆的設計過程中，一開始發想的時候，我考慮過不同的主題，透過跟AI討論後，我決定以台灣當季水果與特色料理為核心主題。接著，我開始選擇每個月份具有代表性的水果，以及利用該水果製作的特色料理，並整理水果的品種、產地、料理特色等資訊，再加入相關的節日或活動，作為桌曆中延伸介紹的知識點。將這些內容整理好提供給AI，再提出具體的需求與規範，經過討論幫助我補足一些細節。接著，開始討論排版設計，我先試著用Canva大致排出自己想要的樣子，再讓AI根據初步排版進行分析，並提出可以如何調整，接著我進一步提出想要的風格、字體與色彩搭配，讓AI協助整理成十二個月份統一的模板與視覺風格，作為後續生成圖片的依據。</p><p id="42f4ce22-6f10-80e8-9da5-ce601a26c60f" class="" dir="auto">然而，這次在圖片生成上遇到比較大的困難，儘管已經先討論過並確定了呈現的形式，但實際生成的圖片還是跟我的預期有落差。即使反覆提出如何調整，還是很難完全產出理想中的效果，加上生成次數的限制，因此最後決定用Canva自行調整細微的地方。我認為結合AI生成與Canva後續編輯的方式更加方便且有效率。AI能夠快速產出圖片，並維持整體風格的一致性，而我則可以在生成的基礎上進行微調，同時也能解決AI生成圖片中文字不夠清楚的問題。</p><p id="42f4ce22-6f10-801f-a9e8-c26f6910e6ff" class="" dir="auto">在這次的共學過程中，我發現AI會提出各種不同的建議，但並非每一個都符合自己的需求，所以仍要自行判斷、選擇並清楚自己的想法，再與AI進行討論。這也讓我體會到，最終的作品並不是單純交由AI直接完成，而是透過自己的思考與AI提供的協助，不斷嘗試、比較和修正，且仍保留自己的創意與設計想法。這次的經驗讓我學習到如何更有效地運用AI，使它成為設計過程中的輔助夥伴。整體而言，這次的桌曆設計讓我學習到很多，從最初的發想到實際設計出來，過程中遇到了不少問題，也嘗試運用不同AI，或是搭配Canva等設計軟體去解決。雖然過程比原先預期的更加複雜，但也讓我累積了解決問題的經驗，對未來的設計創作有所幫助。最後能夠將原本的構想完成，也讓我很有成就感。</p><p id="42f4ce22-6f10-8074-9c30-e8dce003180e" class="" dir="auto">
+</p><p id="42f4ce22-6f10-80d6-b223-d7f9818a3563" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
